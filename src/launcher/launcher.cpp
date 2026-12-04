@@ -474,14 +474,66 @@ static bool read_pad(pad::XState& s, int& index)
 static std::string g_status;
 static DWORD g_waitGame = 0;  // GetTickCount() of Play: waiting for the game's window (wait_game)
 static void game_save();
+// A Steam install (<library>\steamapps\common\<installdir>\): its MaxPayne.exe is wrapped by Steam's DRM (a .bind
+// section) and started directly it fails ("Application load error 5:0000065434"). Returns the app id of the
+// steamapps\appmanifest_<id>.acf whose installdir is this folder, or 0 when the game is not a Steam install.
+static int steam_app_id()
+{
+    std::string dir = g_dir.substr(0, g_dir.size() - 1);  // without the trailing backslash
+    size_t s = dir.rfind('\\');
+    if (s == std::string::npos) return 0;
+    std::string folder = dir.substr(s + 1), common = dir.substr(0, s);
+    size_t c = common.rfind('\\');
+    if (c == std::string::npos || _stricmp(common.substr(c + 1).c_str(), "common")) return 0;
+    std::string apps = common.substr(0, c + 1);  // the steamapps folder, with its backslash
+    WIN32_FIND_DATAA fd;
+    HANDLE h = FindFirstFileA((apps + "appmanifest_*.acf").c_str(), &fd);
+    if (h == INVALID_HANDLE_VALUE) return 0;
+    int id = 0;
+    do {
+        FILE* f = fopen((apps + fd.cFileName).c_str(), "rb");
+        if (!f) continue;
+        char line[1024];
+        while (!id && fgets(line, sizeof line, f)) {  // "installdir"		"Max Payne IT"
+            char* k = strstr(line, "\"installdir\"");
+            if (!k) continue;
+            char* v = strchr(k + 12, '"');
+            char* e = v ? strchr(v + 1, '"') : nullptr;
+            if (e && !_stricmp(std::string(v + 1, e).c_str(), folder.c_str())) id = atoi(fd.cFileName + 12);
+        }
+        fclose(f);
+    } while (!id && FindNextFileA(h, &fd));
+    FindClose(h);
+    return id;
+}
+static std::string steam_exe()
+{
+    char b[MAX_PATH] = {};
+    DWORD sz = sizeof b - 1;
+    if (RegGetValueA(HKEY_CURRENT_USER, "Software\\Valve\\Steam", "SteamExe", RRF_RT_REG_SZ, nullptr, b, &sz)) return "";
+    for (char* p = b; *p; ++p)
+        if (*p == '/') *p = '\\';
+    return GetFileAttributesA(b) == INVALID_FILE_ATTRIBUTES ? "" : b;
+}
+
 static void play()
 {
     g_cfg.save();
     g_saved = g_cfg;
     game_save();  // also makes the video settings complete, which -nodialog needs
-    std::string exe = g_dir + "MaxPayne.exe";
-    std::string cmd = "\"" + exe + "\"" + (g_cfg.skipStartup ? " -nodialog" : "") + (g_cfg.skipIntro ? " -skipstartup" : "");
-    if (g_cfg.extraArgs[0]) cmd += std::string(" ") + g_cfg.extraArgs;  // the GAME tab's "Command line", as typed
+    std::string args = std::string(g_cfg.skipStartup ? " -nodialog" : "") + (g_cfg.skipIntro ? " -skipstartup" : "");
+    if (g_cfg.extraArgs[0]) args += std::string(" ") + g_cfg.extraArgs;  // the GAME tab's "Command line", as typed
+    std::string exe = g_dir + "MaxPayne.exe", cmd = "\"" + exe + "\"" + args;
+    // Steam's copy: Steam starts it, with the options (Steam adds the game's own Launch Options set in Steam)
+    if (int app = steam_app_id()) {
+        std::string steam = steam_exe();
+        if (steam.empty()) {
+            g_status = "Steam not found: start Steam, or the game from Steam";
+            return;
+        }
+        exe = steam;
+        cmd = "\"" + steam + "\" -applaunch " + std::to_string(app) + args;
+    }
     STARTUPINFOA si = {sizeof si};
     PROCESS_INFORMATION pi = {};
     if (CreateProcessA(exe.c_str(), &cmd[0], nullptr, nullptr, FALSE, 0, nullptr, g_dir.c_str(), &si, &pi)) {

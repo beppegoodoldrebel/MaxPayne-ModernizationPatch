@@ -9,7 +9,8 @@ INSTALL
 2. Copy everything in this archive into the game's folder (the one with MaxPayne.exe), merging the
    e2driver folder.
 3. Start MaxPayneLauncher.exe, check the settings, press PLAY. The first time it selects the DirectX 11
-   driver by itself. Steam / GOG shortcuts still start the game; the launcher only sets things up.
+   driver by itself. With the Steam version PLAY starts the game through Steam (Steam must be installed;
+   it adds the Launch Options set for the game in Steam). Steam / GOG shortcuts still start the game too.
 
 All the new features are optional: with the default settings the game looks and sounds as the original.
 Every setting is in the launcher, or in e2driver\e2_d3d11.ini and sndmfc.ini (with comments).
