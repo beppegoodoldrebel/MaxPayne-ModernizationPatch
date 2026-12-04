@@ -1,0 +1,563 @@
+class	vtable	this_offset	slot	entry	target	name
+P_D3DVertexShader	0x10063020	0	0	0x100013cf	0x10002e80	
+P_DeviceDependentVertexShader	0x1006302c	0	0	0x10001212	0x10007660	
+P_D3DPixelShader	0x10063038	0	0	0x10001307	0x10002ff0	
+P_DeviceDependentPixelShader	0x10063044	0	0	0x10001929	0x10007690	
+P_D3DMaterialInfo	0x10063050	0	0	0x100019c9	0x100031b0	
+P_D3DMaterialInfo	0x10063050	0	1	0x100011a4	0x10004750	?validate@P_D3DMaterialInfo@@UAEXPAVP_LayerArray@@@Z
+P_D3DMaterialInfo	0x10063050	0	2	0x10001906	0x10003830	?validate@P_D3DMaterialInfo@@UAE_NH@Z
+P_D3DMaterialInfo	0x10063050	0	3	0x10001d20	0x10003a40	?endValidation@P_D3DMaterialInfo@@UAEXHQAK00@Z
+P_D3DMaterialInfo	0x10063050	0	4	0x10001b27	0x100032b0	?setTexture@P_D3DMaterialInfo@@UAEXHHHHQAK0KW4FILTER_MODE@P_MaterialDefinitions@@@Z
+P_D3DMaterialInfo	0x10063050	0	5	0x10001c03	0x10003270	?convertToDeviceDependentFormat@P_D3DMaterialInfo@@UAEXXZ
+P_D3DMaterialInfo	0x10063050	0	6	0x10001b22	0x10003290	?deleteDeviceDependentData@P_D3DMaterialInfo@@UAEXXZ
+P_D3DMaterialInfo	0x10063050	0	7	0x10001c62	0x10003df0	?getD3DPassInfo@P_D3DMaterialInfo@@UAEAAUD3DPassInfo@1@H@Z
+P_MaterialDefinitions	0x1006307c	0	0	0x10001893	0x10007630	
+P_DriverException_Failed	0x10063088	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+P_DriverException_Failed	0x10063088	0	1	0x100012f3	0x100075b0	
+P_DriverException_Failed	0x10063088	0	2	0x10001b31	0x10005f00	
+P_DriverException_Failed	0x10063088	0	3	0x1000102d	0x10005f20	
+P_DriverException_Failed	0x10063088	0	4	0x100017f8	0x10005f40	
+P_DriverException_Failed	0x10063088	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+P_DriverException_Failed	0x10063088	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+P_DriverException_Failed	0x10063088	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+P_DriverException_DirectDrawError	0x100630b4	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+P_DriverException_DirectDrawError	0x100630b4	0	1	0x1000153c	0x100067c0	
+P_DriverException_DirectDrawError	0x100630b4	0	2	0x10001b31	0x10005f00	
+P_DriverException_DirectDrawError	0x100630b4	0	3	0x1000102d	0x10005f20	
+P_DriverException_DirectDrawError	0x100630b4	0	4	0x100017f8	0x10005f40	
+P_DriverException_DirectDrawError	0x100630b4	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+P_DriverException_DirectDrawError	0x100630b4	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+P_DriverException_DirectDrawError	0x100630b4	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+R_MemoryException_Allocation	0x100630e0	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+R_MemoryException_Allocation	0x100630e0	0	1	0x10001050	0x100074b0	
+R_MemoryException_Allocation	0x100630e0	0	2	0x10001b31	0x10005f00	
+R_MemoryException_Allocation	0x100630e0	0	3	0x1000102d	0x10005f20	
+R_MemoryException_Allocation	0x100630e0	0	4	0x100017f8	0x10005f40	
+R_MemoryException_Allocation	0x100630e0	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+R_MemoryException_Allocation	0x100630e0	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+R_MemoryException_Allocation	0x100630e0	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+P_D3DMap	0x1006310c	0	0	0x100016f9	0x10006dc0	
+P_TextureFormat	0x10063118	0	0	0x10001785	0x10007600	
+P_DriverMap	0x10063124	0	0	0x10001cbc	0x10006e10	
+R_MemoryException	0x10063130	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+R_MemoryException	0x10063130	0	1	0x1000173a	0x100073e0	
+R_MemoryException	0x10063130	0	2	0x10001b31	0x10005f00	
+R_MemoryException	0x10063130	0	3	0x1000102d	0x10005f20	
+R_MemoryException	0x10063130	0	4	0x100017f8	0x10005f40	
+R_MemoryException	0x10063130	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+R_MemoryException	0x10063130	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+R_MemoryException	0x10063130	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+P_DriverException	0x1006315c	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+P_DriverException	0x1006315c	0	1	0x10001168	0x10007530	
+P_DriverException	0x1006315c	0	2	0x10001b31	0x10005f00	
+P_DriverException	0x1006315c	0	3	0x1000102d	0x10005f20	
+P_DriverException	0x1006315c	0	4	0x100017f8	0x10005f40	
+P_DriverException	0x1006315c	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+P_DriverException	0x1006315c	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+P_DriverException	0x1006315c	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+P_D3DVertexBuffer	0x10063188	0	0	0x10001541	0x1000a160	
+P_D3DVertexBuffer	0x10063188	0	1	0x100013d4	0x1000a130	?isDeviceDependentValidated@P_D3DVertexBuffer@@UBE_NXZ
+P_D3DVertexBuffer	0x10063188	0	2	0x10001799	0x10013560	
+P_D3DVertexBuffer	0x10063188	0	3	0x100012d5	0x10013810	
+P_D3DVertexBuffer	0x10063188	0	4	0x10001bef	0x10013940	
+P_D3DVertexBuffer	0x10063188	0	5	0x1000181b	0x10013bf0	
+P_D3DVertexBuffer	0x10063188	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_D3DVertexBuffer	0x10063188	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_D3DVertexBuffer	0x10063188	0	8	0x10001749	0x10013f80	
+P_D3DVertexBuffer	0x10063188	0	9	0x10001532	0x10014950	
+P_D3DVertexBuffer	0x10063188	0	10	0x1000126c	0x10009740	?setPosition@P_D3DVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	11	0x10055484	0x10055484	e2mfc.dll!?setTransformedPosition@P_VertexBuffer@@UAEXHABV?$M_Vector4Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	12	0x10001cda	0x10009780	?setVertexNormal@P_D3DVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	13	0x10001055	0x100097c0	?setDiffuseRGBA@P_D3DVertexBuffer@@UAEXHABVG_Color@@@Z
+P_D3DVertexBuffer	0x10063188	0	14	0x1000157d	0x10009800	?setSpecularRGBA@P_D3DVertexBuffer@@UAEXHABVG_Color@@@Z
+P_D3DVertexBuffer	0x10063188	0	15	0x10001811	0x10009840	?setDiffuseRGB@P_D3DVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	16	0x100018f2	0x10009870	?setSpecularRGB@P_D3DVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	17	0x100013f7	0x100098b0	?setAlpha@P_D3DVertexBuffer@@UAEXHM@Z
+P_D3DVertexBuffer	0x10063188	0	18	0x10001b86	0x10009940	?setFog@P_D3DVertexBuffer@@UAEXHM@Z
+P_D3DVertexBuffer	0x10063188	0	19	0x10001adc	0x100099d0	?setTextureCoordinate2D@P_D3DVertexBuffer@@UAEXHHABV?$M_Vector2Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	20	0x100010eb	0x10009a10	?setTextureCoordinate3D@P_D3DVertexBuffer@@UAEXHHABV?$M_Vector3Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	21	0x10001073	0x10009a50	?setTextureCoordinate4D@P_D3DVertexBuffer@@UAEXHHABV?$M_Vector4Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	22	0x10001aaf	0x10009af0	?setWeight@P_D3DVertexBuffer@@UAEXHHM@Z
+P_D3DVertexBuffer	0x10063188	0	23	0x10001262	0x10009aa0	?setMatrixIndex@P_D3DVertexBuffer@@UAEXHHH@Z
+P_D3DVertexBuffer	0x10063188	0	24	0x1005547e	0x1005547e	e2mfc.dll!?setVSVector1@P_VertexBuffer@@UAEXHHAAM@Z
+P_D3DVertexBuffer	0x10063188	0	25	0x100013de	0x10009ba0	?setVSVector2@P_D3DVertexBuffer@@UAEXHHABV?$M_Vector2Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	26	0x10001807	0x10009bf0	?setVSVector3@P_D3DVertexBuffer@@UAEXHHABV?$M_Vector3Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	27	0x10001686	0x10009c40	?setVSVector4@P_D3DVertexBuffer@@UAEXHHABV?$M_Vector4Template@M@@@Z
+P_D3DVertexBuffer	0x10063188	0	28	0x10001451	0x10009c90	?getPosition@P_D3DVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DVertexBuffer	0x10063188	0	29	0x10055478	0x10055478	e2mfc.dll!?getTransformedPosition@P_VertexBuffer@@UBE?AV?$M_Vector4Template@M@@H@Z
+P_D3DVertexBuffer	0x10063188	0	30	0x10001a73	0x10009cd0	?getVertexNormal@P_D3DVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DVertexBuffer	0x10063188	0	31	0x10001b4f	0x10009d10	?getDiffuseRGBA@P_D3DVertexBuffer@@UBE?AVG_Color@@H@Z
+P_D3DVertexBuffer	0x10063188	0	32	0x10001357	0x10009d50	?getSpecularRGBA@P_D3DVertexBuffer@@UBE?AVG_Color@@H@Z
+P_D3DVertexBuffer	0x10063188	0	33	0x1000163b	0x10009d90	?getDiffuseRGB@P_D3DVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DVertexBuffer	0x10063188	0	34	0x10001c17	0x10009e10	?getSpecularRGB@P_D3DVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DVertexBuffer	0x10063188	0	35	0x10001c9e	0x10009e90	?getAlpha@P_D3DVertexBuffer@@UBEMH@Z
+P_D3DVertexBuffer	0x10063188	0	36	0x10001cb7	0x10009ec0	?getFog@P_D3DVertexBuffer@@UBEMH@Z
+P_D3DVertexBuffer	0x10063188	0	37	0x1000131b	0x10009ef0	?getTextureCoordinate2D@P_D3DVertexBuffer@@UBE?AV?$M_Vector2Template@M@@HH@Z
+P_D3DVertexBuffer	0x10063188	0	38	0x10001618	0x10009f30	?getTextureCoordinate3D@P_D3DVertexBuffer@@UBE?AV?$M_Vector3Template@M@@HH@Z
+P_D3DVertexBuffer	0x10063188	0	39	0x10001762	0x10009f70	?getTextureCoordinate4D@P_D3DVertexBuffer@@UBE?AV?$M_Vector4Template@M@@HH@Z
+P_D3DVertexBuffer	0x10063188	0	40	0x100016f4	0x10009ff0	?getWeight@P_D3DVertexBuffer@@UBEMHH@Z
+P_D3DVertexBuffer	0x10063188	0	41	0x10001271	0x10009fc0	?getMatrixIndex@P_D3DVertexBuffer@@UBEHHH@Z
+P_D3DVertexBuffer	0x10063188	0	42	0x1000128a	0x1000a020	?getVSVector1@P_D3DVertexBuffer@@UBEMHH@Z
+P_D3DVertexBuffer	0x10063188	0	43	0x1000124e	0x1000a050	?getVSVector2@P_D3DVertexBuffer@@UBE?AV?$M_Vector2Template@M@@HH@Z
+P_D3DVertexBuffer	0x10063188	0	44	0x10001938	0x1000a090	?getVSVector3@P_D3DVertexBuffer@@UBE?AV?$M_Vector3Template@M@@HH@Z
+P_D3DVertexBuffer	0x10063188	0	45	0x10001cd5	0x1000a0e0	?getVSVector4@P_D3DVertexBuffer@@UBE?AV?$M_Vector4Template@M@@HH@Z
+P_D3DVertexBuffer	0x10063188	0	46	0x10001794	0x10009b60	?setVSVector1@P_D3DVertexBuffer@@UAEXHHM@Z
+P_VertexBuffer	0x10063270	0	0	0x100014bf	0x1000d050	
+P_VertexBuffer	0x10063270	0	1	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	3	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	4	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_VertexBuffer	0x10063270	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_VertexBuffer	0x10063270	0	8	0x10055472	0x10055472	e2mfc.dll!?allocDeviceDependent@P_Buffer@@MAEXABVP_VertexFormat@@@Z
+P_VertexBuffer	0x10063270	0	9	0x1005546c	0x1005546c	e2mfc.dll!?deallocDeviceDependent@P_Buffer@@MAEXXZ
+P_VertexBuffer	0x10063270	0	10	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	11	0x10055484	0x10055484	e2mfc.dll!?setTransformedPosition@P_VertexBuffer@@UAEXHABV?$M_Vector4Template@M@@@Z
+P_VertexBuffer	0x10063270	0	12	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	13	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	14	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	15	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	16	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	17	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	18	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	19	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	20	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	21	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	22	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	23	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	24	0x1005547e	0x1005547e	e2mfc.dll!?setVSVector1@P_VertexBuffer@@UAEXHHAAM@Z
+P_VertexBuffer	0x10063270	0	25	0x10055466	0x10055466	e2mfc.dll!?setVSVector2@P_VertexBuffer@@UAEXHHABV?$M_Vector2Template@M@@@Z
+P_VertexBuffer	0x10063270	0	26	0x10055460	0x10055460	e2mfc.dll!?setVSVector3@P_VertexBuffer@@UAEXHHABV?$M_Vector3Template@M@@@Z
+P_VertexBuffer	0x10063270	0	27	0x1005545a	0x1005545a	e2mfc.dll!?setVSVector4@P_VertexBuffer@@UAEXHHABV?$M_Vector4Template@M@@@Z
+P_VertexBuffer	0x10063270	0	28	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	29	0x10055478	0x10055478	e2mfc.dll!?getTransformedPosition@P_VertexBuffer@@UBE?AV?$M_Vector4Template@M@@H@Z
+P_VertexBuffer	0x10063270	0	30	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	31	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	32	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	33	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	34	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	35	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	36	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	37	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	38	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	39	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	40	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	41	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_VertexBuffer	0x10063270	0	42	0x10055454	0x10055454	e2mfc.dll!?getVSVector1@P_VertexBuffer@@UBEMHH@Z
+P_VertexBuffer	0x10063270	0	43	0x1005544e	0x1005544e	e2mfc.dll!?getVSVector2@P_VertexBuffer@@UBE?AV?$M_Vector2Template@M@@HH@Z
+P_VertexBuffer	0x10063270	0	44	0x10055448	0x10055448	e2mfc.dll!?getVSVector3@P_VertexBuffer@@UBE?AV?$M_Vector3Template@M@@HH@Z
+P_VertexBuffer	0x10063270	0	45	0x10055442	0x10055442	e2mfc.dll!?getVSVector4@P_VertexBuffer@@UBE?AV?$M_Vector4Template@M@@HH@Z
+P_D3DTriangleBuffer	0x10063354	0	0	0x10001325	0x1000a390	
+P_D3DTriangleBuffer	0x10063354	0	1	0x100012fd	0x1000a360	?isDeviceDependentValidated@P_D3DTriangleBuffer@@UBE_NXZ
+P_D3DTriangleBuffer	0x10063354	0	2	0x100017b7	0x100131e0	
+P_D3DTriangleBuffer	0x10063354	0	3	0x1000169f	0x10013210	
+P_D3DTriangleBuffer	0x10063354	0	4	0x10001992	0x10013300	
+P_D3DTriangleBuffer	0x10063354	0	5	0x100019f6	0x10013340	
+P_D3DTriangleBuffer	0x10063354	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_D3DTriangleBuffer	0x10063354	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_D3DTriangleBuffer	0x10063354	0	8	0x10001190	0x10013390	
+P_D3DTriangleBuffer	0x10063354	0	9	0x100013e3	0x100134b0	
+P_D3DTriangleBuffer	0x10063354	0	10	0x100016db	0x1000a280	?setVertexIndices@P_D3DTriangleBuffer@@UAEXHHHH@Z
+P_D3DTriangleBuffer	0x10063354	0	11	0x100011bd	0x1000a2f0	?setVertexIndex@P_D3DTriangleBuffer@@UAEXHHH@Z
+P_D3DTriangleBuffer	0x10063354	0	12	0x100017b2	0x1000a330	?getVertexIndex@P_D3DTriangleBuffer@@UBEHHH@Z
+P_TriangleBuffer	0x10063398	0	0	0x10001433	0x1000d0a0	
+P_TriangleBuffer	0x10063398	0	1	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	3	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	4	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_TriangleBuffer	0x10063398	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_TriangleBuffer	0x10063398	0	8	0x10055472	0x10055472	e2mfc.dll!?allocDeviceDependent@P_Buffer@@MAEXABVP_VertexFormat@@@Z
+P_TriangleBuffer	0x10063398	0	9	0x1005546c	0x1005546c	e2mfc.dll!?deallocDeviceDependent@P_Buffer@@MAEXXZ
+P_TriangleBuffer	0x10063398	0	10	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	11	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleBuffer	0x10063398	0	12	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_D3DTriangleMesh	0x100633dc	0	0	0x10001550	0x1000a4d0	
+P_D3DTriangleMesh	0x100633dc	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_D3DTriangleMesh	0x100633dc	0	2	0x10001d39	0x1001c880	?createDuplicate@P_D3DTriangleMesh@@UAEPAVP_Primitive@@XZ
+P_D3DTriangleMesh	0x100633dc	0	3	0x100554cc	0x100554cc	e2mfc.dll!?createOutputPrimitive@P_TriangleMeshBase@@UAEPAVP_OutputPrimitive@@XZ
+P_D3DTriangleMesh	0x100633dc	0	4	0x100554c6	0x100554c6	e2mfc.dll!?deleteOutputPrimitive@P_TriangleMeshBase@@UAEXPAVP_OutputPrimitive@@@Z
+P_D3DTriangleMesh	0x100633dc	0	5	0x10001181	0x1001c9f0	?process@P_D3DTriangleMesh@@UAEXPBVP_VirtualObject@@HPAVP_SortBuffer@@@Z
+P_D3DTriangleMesh	0x100633dc	0	6	0x100554c0	0x100554c0	e2mfc.dll!?render@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_D3DTriangleMesh	0x100633dc	0	7	0x100554ba	0x100554ba	e2mfc.dll!?recycle@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@H@Z
+P_D3DTriangleMesh	0x100633dc	0	8	0x100554b4	0x100554b4	e2mfc.dll!?calculateBoundingVolumes@P_TriangleMesh@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_D3DTriangleMesh	0x100633dc	0	9	0x10001825	0x1001c8c0	?preload@P_D3DTriangleMesh@@UAEXXZ
+P_D3DTriangleMesh	0x100633dc	0	10	0x100554ae	0x100554ae	e2mfc.dll!?deleteDeviceDependent@P_TriangleMeshBase@@UAE_NXZ
+P_D3DTriangleMesh	0x100633dc	0	11	0x100554a8	0x100554a8	e2mfc.dll!?duplicate@P_TriangleMeshBase@@UAEXABV1@@Z
+P_TriangleMesh	0x1006341c	0	0	0x100014d3	0x1000d0f0	
+P_TriangleMesh	0x1006341c	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_TriangleMesh	0x1006341c	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleMesh	0x1006341c	0	3	0x100554cc	0x100554cc	e2mfc.dll!?createOutputPrimitive@P_TriangleMeshBase@@UAEPAVP_OutputPrimitive@@XZ
+P_TriangleMesh	0x1006341c	0	4	0x100554c6	0x100554c6	e2mfc.dll!?deleteOutputPrimitive@P_TriangleMeshBase@@UAEXPAVP_OutputPrimitive@@@Z
+P_TriangleMesh	0x1006341c	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_TriangleMesh	0x1006341c	0	6	0x100554c0	0x100554c0	e2mfc.dll!?render@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_TriangleMesh	0x1006341c	0	7	0x100554ba	0x100554ba	e2mfc.dll!?recycle@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@H@Z
+P_TriangleMesh	0x1006341c	0	8	0x100554b4	0x100554b4	e2mfc.dll!?calculateBoundingVolumes@P_TriangleMesh@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_TriangleMesh	0x1006341c	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_TriangleMesh	0x1006341c	0	10	0x100554ae	0x100554ae	e2mfc.dll!?deleteDeviceDependent@P_TriangleMeshBase@@UAE_NXZ
+P_TriangleMesh	0x1006341c	0	11	0x100554a8	0x100554a8	e2mfc.dll!?duplicate@P_TriangleMeshBase@@UAEXABV1@@Z
+P_D3DSkinMesh	0x1006345c	0	0	0x100017d5	0x1000a5a0	
+P_D3DSkinMesh	0x1006345c	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_D3DSkinMesh	0x1006345c	0	2	0x100015aa	0x1001b230	?createDuplicate@P_D3DSkinMesh@@UAEPAVP_Primitive@@XZ
+P_D3DSkinMesh	0x1006345c	0	3	0x100554cc	0x100554cc	e2mfc.dll!?createOutputPrimitive@P_TriangleMeshBase@@UAEPAVP_OutputPrimitive@@XZ
+P_D3DSkinMesh	0x1006345c	0	4	0x100554c6	0x100554c6	e2mfc.dll!?deleteOutputPrimitive@P_TriangleMeshBase@@UAEXPAVP_OutputPrimitive@@@Z
+P_D3DSkinMesh	0x1006345c	0	5	0x100015a0	0x1001b290	?process@P_D3DSkinMesh@@UAEXPBVP_VirtualObject@@HPAVP_SortBuffer@@@Z
+P_D3DSkinMesh	0x1006345c	0	6	0x100554c0	0x100554c0	e2mfc.dll!?render@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_D3DSkinMesh	0x1006345c	0	7	0x100554ba	0x100554ba	e2mfc.dll!?recycle@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@H@Z
+P_D3DSkinMesh	0x1006345c	0	8	0x100554e4	0x100554e4	e2mfc.dll!?calculateBoundingVolumes@P_SkinMesh@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_D3DSkinMesh	0x1006345c	0	9	0x1000193d	0x1001b270	?preload@P_D3DSkinMesh@@UAEXXZ
+P_D3DSkinMesh	0x1006345c	0	10	0x100554ae	0x100554ae	e2mfc.dll!?deleteDeviceDependent@P_TriangleMeshBase@@UAE_NXZ
+P_D3DSkinMesh	0x1006345c	0	11	0x100554a8	0x100554a8	e2mfc.dll!?duplicate@P_TriangleMeshBase@@UAEXABV1@@Z
+P_D3DSkinMesh	0x1006345c	0	12	0x100554de	0x100554de	e2mfc.dll!?debugGetBoundingVolumes@P_SkinMesh@@UBEXAAMAAV?$M_Vector3Template@M@@1ABV?$rv@PBV?$M_Matrix4x3Template@M@@@std@@@Z
+P_SkinMesh	0x100634a0	0	0	0x1000101e	0x1000d120	
+P_SkinMesh	0x100634a0	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_SkinMesh	0x100634a0	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_SkinMesh	0x100634a0	0	3	0x100554cc	0x100554cc	e2mfc.dll!?createOutputPrimitive@P_TriangleMeshBase@@UAEPAVP_OutputPrimitive@@XZ
+P_SkinMesh	0x100634a0	0	4	0x100554c6	0x100554c6	e2mfc.dll!?deleteOutputPrimitive@P_TriangleMeshBase@@UAEXPAVP_OutputPrimitive@@@Z
+P_SkinMesh	0x100634a0	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_SkinMesh	0x100634a0	0	6	0x100554c0	0x100554c0	e2mfc.dll!?render@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_SkinMesh	0x100634a0	0	7	0x100554ba	0x100554ba	e2mfc.dll!?recycle@P_TriangleMeshBase@@UAEXPAVP_VirtualObject@@H@Z
+P_SkinMesh	0x100634a0	0	8	0x100554e4	0x100554e4	e2mfc.dll!?calculateBoundingVolumes@P_SkinMesh@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_SkinMesh	0x100634a0	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_SkinMesh	0x100634a0	0	10	0x100554ae	0x100554ae	e2mfc.dll!?deleteDeviceDependent@P_TriangleMeshBase@@UAE_NXZ
+P_SkinMesh	0x100634a0	0	11	0x100554a8	0x100554a8	e2mfc.dll!?duplicate@P_TriangleMeshBase@@UAEXABV1@@Z
+P_SkinMesh	0x100634a0	0	12	0x100554de	0x100554de	e2mfc.dll!?debugGetBoundingVolumes@P_SkinMesh@@UBEXAAMAAV?$M_Vector3Template@M@@1ABV?$rv@PBV?$M_Matrix4x3Template@M@@@std@@@Z
+P_D3DParticlePrimitive	0x100634e4	0	0	0x1000141f	0x1000aa80	
+P_D3DParticlePrimitive	0x100634e4	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_D3DParticlePrimitive	0x100634e4	0	2	0x10001695	0x100193c0	?createDuplicate@P_D3DParticlePrimitive@@UAEPAVP_Primitive@@XZ
+P_D3DParticlePrimitive	0x100634e4	0	3	0x10055514	0x10055514	e2mfc.dll!?createOutputPrimitive@P_ParticlePrimitive@@UAEPAVP_OutputPrimitive@@XZ
+P_D3DParticlePrimitive	0x100634e4	0	4	0x1005550e	0x1005550e	e2mfc.dll!?deleteOutputPrimitive@P_ParticlePrimitive@@UAEXPAVP_OutputPrimitive@@@Z
+P_D3DParticlePrimitive	0x100634e4	0	5	0x100019b5	0x10019400	?process@P_D3DParticlePrimitive@@UAEXPBVP_VirtualObject@@HPAVP_SortBuffer@@@Z
+P_D3DParticlePrimitive	0x100634e4	0	6	0x10055508	0x10055508	e2mfc.dll!?render@P_ParticlePrimitive@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_D3DParticlePrimitive	0x100634e4	0	7	0x10055502	0x10055502	e2mfc.dll!?recycle@P_ParticlePrimitive@@UAEXPAVP_VirtualObject@@H@Z
+P_D3DParticlePrimitive	0x100634e4	0	8	0x100554fc	0x100554fc	e2mfc.dll!?calculateBoundingVolumes@P_ParticlePrimitive@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_D3DParticlePrimitive	0x100634e4	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_D3DParticlePrimitive	0x100634e4	0	10	0x100554f6	0x100554f6	e2mfc.dll!?deleteDeviceDependent@P_ParticlePrimitive@@UAE_NXZ
+P_D3DParticlePrimitive	0x100634e4	0	11	0x100554f0	0x100554f0	e2mfc.dll!?duplicate@P_ParticlePrimitive@@UAEXABV1@@Z
+P_ParticlePrimitive	0x10063524	0	0	0x100017fd	0x1000d020	
+P_ParticlePrimitive	0x10063524	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_ParticlePrimitive	0x10063524	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticlePrimitive	0x10063524	0	3	0x10055514	0x10055514	e2mfc.dll!?createOutputPrimitive@P_ParticlePrimitive@@UAEPAVP_OutputPrimitive@@XZ
+P_ParticlePrimitive	0x10063524	0	4	0x1005550e	0x1005550e	e2mfc.dll!?deleteOutputPrimitive@P_ParticlePrimitive@@UAEXPAVP_OutputPrimitive@@@Z
+P_ParticlePrimitive	0x10063524	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticlePrimitive	0x10063524	0	6	0x10055508	0x10055508	e2mfc.dll!?render@P_ParticlePrimitive@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_ParticlePrimitive	0x10063524	0	7	0x10055502	0x10055502	e2mfc.dll!?recycle@P_ParticlePrimitive@@UAEXPAVP_VirtualObject@@H@Z
+P_ParticlePrimitive	0x10063524	0	8	0x100554fc	0x100554fc	e2mfc.dll!?calculateBoundingVolumes@P_ParticlePrimitive@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_ParticlePrimitive	0x10063524	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_ParticlePrimitive	0x10063524	0	10	0x100554f6	0x100554f6	e2mfc.dll!?deleteDeviceDependent@P_ParticlePrimitive@@UAE_NXZ
+P_ParticlePrimitive	0x10063524	0	11	0x100554f0	0x100554f0	e2mfc.dll!?duplicate@P_ParticlePrimitive@@UAEXABV1@@Z
+P_Primitive	0x10063564	0	0	0x100017e4	0x1000cff0	
+P_Primitive	0x10063564	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_Primitive	0x10063564	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	3	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	4	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	6	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	7	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	8	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_Primitive	0x10063564	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_Primitive	0x10063564	0	10	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_D3DLineBuffer	0x100635a0	0	0	0x10001b3b	0x1000b190	
+P_D3DLineBuffer	0x100635a0	0	1	0x100014dd	0x1000b160	?isDeviceDependentValidated@P_D3DLineBuffer@@UBE_NXZ
+P_D3DLineBuffer	0x100635a0	0	2	0x1000146a	0x100127c0	
+P_D3DLineBuffer	0x100635a0	0	3	0x1000121c	0x10012800	
+P_D3DLineBuffer	0x100635a0	0	4	0x10001c8f	0x10012920	
+P_D3DLineBuffer	0x100635a0	0	5	0x10001b5e	0x10012970	
+P_D3DLineBuffer	0x100635a0	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_D3DLineBuffer	0x100635a0	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_D3DLineBuffer	0x100635a0	0	8	0x1000120d	0x100129c0	
+P_D3DLineBuffer	0x100635a0	0	9	0x100012d0	0x10012af0	
+P_D3DLineBuffer	0x100635a0	0	10	0x10001276	0x1000ab80	?setStartPosition@P_D3DLineBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DLineBuffer	0x100635a0	0	11	0x1000189d	0x1000abc0	?setStartDiffuseRGBA@P_D3DLineBuffer@@UAEXHABVG_FColor@@@Z
+P_D3DLineBuffer	0x100635a0	0	12	0x100014e7	0x1000ac00	?setStartDiffuseRGB@P_D3DLineBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DLineBuffer	0x100635a0	0	13	0x1000113b	0x1000ac40	?setStartAlpha@P_D3DLineBuffer@@UAEXHM@Z
+P_D3DLineBuffer	0x100635a0	0	14	0x10001a50	0x1000acd0	?setEndPosition@P_D3DLineBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DLineBuffer	0x100635a0	0	15	0x10001393	0x1000ad10	?setEndDiffuseRGBA@P_D3DLineBuffer@@UAEXHABVG_FColor@@@Z
+P_D3DLineBuffer	0x100635a0	0	16	0x100010a0	0x1000ad50	?setEndDiffuseRGB@P_D3DLineBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DLineBuffer	0x100635a0	0	17	0x1000188e	0x1000ad90	?setEndAlpha@P_D3DLineBuffer@@UAEXHM@Z
+P_D3DLineBuffer	0x100635a0	0	18	0x10001145	0x1000ae20	?getStartPosition@P_D3DLineBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DLineBuffer	0x100635a0	0	19	0x10001578	0x1000ae60	?getStartDiffuseRGBA@P_D3DLineBuffer@@UBE?AVG_FColor@@H@Z
+P_D3DLineBuffer	0x100635a0	0	20	0x10001d57	0x1000af00	?getStartDiffuseRGB@P_D3DLineBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DLineBuffer	0x100635a0	0	21	0x1000173f	0x1000af90	?getStartAlpha@P_D3DLineBuffer@@UBEMH@Z
+P_D3DLineBuffer	0x100635a0	0	22	0x100015b9	0x1000afc0	?getEndPosition@P_D3DLineBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DLineBuffer	0x100635a0	0	23	0x100012ad	0x1000b000	?getEndDiffuseRGBA@P_D3DLineBuffer@@UBE?AVG_FColor@@H@Z
+P_D3DLineBuffer	0x100635a0	0	24	0x100015f5	0x1000b0a0	?getEndDiffuseRGB@P_D3DLineBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DLineBuffer	0x100635a0	0	25	0x10001339	0x1000b130	?getEndAlpha@P_D3DLineBuffer@@UBEMH@Z
+P_LineBuffer	0x10063624	0	0	0x10001979	0x1000ab30	
+P_LineBuffer	0x10063624	0	1	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	3	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	4	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_LineBuffer	0x10063624	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_LineBuffer	0x10063624	0	8	0x10055472	0x10055472	e2mfc.dll!?allocDeviceDependent@P_Buffer@@MAEXABVP_VertexFormat@@@Z
+P_LineBuffer	0x10063624	0	9	0x1005546c	0x1005546c	e2mfc.dll!?deallocDeviceDependent@P_Buffer@@MAEXXZ
+P_LineBuffer	0x10063624	0	10	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	11	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	12	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	13	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	14	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	15	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	16	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	17	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	18	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	19	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	20	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	21	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	22	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	23	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	24	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LineBuffer	0x10063624	0	25	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_D3DLinePrimitive	0x100636a8	0	0	0x10001834	0x1000b360	
+P_D3DLinePrimitive	0x100636a8	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_D3DLinePrimitive	0x100636a8	0	2	0x1000144c	0x10012c50	?createDuplicate@P_D3DLinePrimitive@@UAEPAVP_Primitive@@XZ
+P_D3DLinePrimitive	0x100636a8	0	3	0x1005554a	0x1005554a	e2mfc.dll!?createOutputPrimitive@P_LinePrimitive@@UAEPAVP_OutputPrimitive@@XZ
+P_D3DLinePrimitive	0x100636a8	0	4	0x10055544	0x10055544	e2mfc.dll!?deleteOutputPrimitive@P_LinePrimitive@@UAEXPAVP_OutputPrimitive@@@Z
+P_D3DLinePrimitive	0x100636a8	0	5	0x100016e5	0x10012c90	?process@P_D3DLinePrimitive@@UAEXPBVP_VirtualObject@@HPAVP_SortBuffer@@@Z
+P_D3DLinePrimitive	0x100636a8	0	6	0x1005553e	0x1005553e	e2mfc.dll!?render@P_LinePrimitive@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_D3DLinePrimitive	0x100636a8	0	7	0x10055538	0x10055538	e2mfc.dll!?recycle@P_LinePrimitive@@UAEXPAVP_VirtualObject@@H@Z
+P_D3DLinePrimitive	0x100636a8	0	8	0x10055532	0x10055532	e2mfc.dll!?calculateBoundingVolumes@P_LinePrimitive@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_D3DLinePrimitive	0x100636a8	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_D3DLinePrimitive	0x100636a8	0	10	0x1005552c	0x1005552c	e2mfc.dll!?deleteDeviceDependent@P_LinePrimitive@@UAE_NXZ
+P_D3DLinePrimitive	0x100636a8	0	11	0x10055526	0x10055526	e2mfc.dll!?duplicate@P_LinePrimitive@@UAEXABV1@@Z
+P_LinePrimitive	0x100636e8	0	0	0x10001208	0x1000b2a0	
+P_LinePrimitive	0x100636e8	0	1	0x100554d2	0x100554d2	e2mfc.dll!?duplicate@P_Primitive@@UAEXABV1@@Z
+P_LinePrimitive	0x100636e8	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LinePrimitive	0x100636e8	0	3	0x1005554a	0x1005554a	e2mfc.dll!?createOutputPrimitive@P_LinePrimitive@@UAEPAVP_OutputPrimitive@@XZ
+P_LinePrimitive	0x100636e8	0	4	0x10055544	0x10055544	e2mfc.dll!?deleteOutputPrimitive@P_LinePrimitive@@UAEXPAVP_OutputPrimitive@@@Z
+P_LinePrimitive	0x100636e8	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_LinePrimitive	0x100636e8	0	6	0x1005553e	0x1005553e	e2mfc.dll!?render@P_LinePrimitive@@UAEXPAVP_VirtualObject@@HPBV?$rv@H@std@@@Z
+P_LinePrimitive	0x100636e8	0	7	0x10055538	0x10055538	e2mfc.dll!?recycle@P_LinePrimitive@@UAEXPAVP_VirtualObject@@H@Z
+P_LinePrimitive	0x100636e8	0	8	0x10055532	0x10055532	e2mfc.dll!?calculateBoundingVolumes@P_LinePrimitive@@UAEXAAMAAV?$M_Vector3Template@M@@1@Z
+P_LinePrimitive	0x100636e8	0	9	0x100554a2	0x100554a2	e2mfc.dll!?preload@P_Primitive@@UAEXXZ
+P_LinePrimitive	0x100636e8	0	10	0x1005552c	0x1005552c	e2mfc.dll!?deleteDeviceDependent@P_LinePrimitive@@UAE_NXZ
+P_LinePrimitive	0x100636e8	0	11	0x10055526	0x10055526	e2mfc.dll!?duplicate@P_LinePrimitive@@UAEXABV1@@Z
+P_D3DCPUDriver	0x10063728	0	0	0x1000140b	0x10009680	?supportsParticleSystems@P_D3DCPUDriver@@UAE_NXZ
+P_D3DCPUDriver	0x10063728	0	1	0x10001aa5	0x1000b4c0	?createDeviceDependentVirtualObject@P_D3DCPUDriver@@UAEPAVP_DeviceDependentVirtualObject@@PAVP_VirtualObject@@@Z
+P_D3DCPUDriver	0x10063728	0	2	0x10001960	0x1000b4e0	?createDeviceDependentBaseObject@P_D3DCPUDriver@@UAEPAVP_DeviceDependentBaseObject@@PAVP_BaseObject@@@Z
+P_D3DCPUDriver	0x10063728	0	3	0x100018ed	0x1000b500	?createTriangleMesh@P_D3DCPUDriver@@UAEPAVP_TriangleMesh@@ABVP_VertexFormat@@@Z
+P_D3DCPUDriver	0x10063728	0	4	0x100018bb	0x1000b530	?createSkinMesh@P_D3DCPUDriver@@UAEPAVP_SkinMesh@@ABVP_VertexFormat@@@Z
+P_D3DCPUDriver	0x10063728	0	5	0x10001983	0x1000b560	?createParticlePrimitive@P_D3DCPUDriver@@UAEPAVP_ParticlePrimitive@@XZ
+P_D3DCPUDriver	0x10063728	0	6	0x1000119a	0x1000b580	?createLinePrimitive@P_D3DCPUDriver@@UAEPAVP_LinePrimitive@@XZ
+P_D3DCPUDriver	0x10063728	0	7	0x10001343	0x1000b5a0	?createVertexBuffer@P_D3DCPUDriver@@UAEPAVP_VertexBuffer@@XZ
+P_D3DCPUDriver	0x10063728	0	8	0x100015c8	0x1000b5c0	?createTriangleBuffer@P_D3DCPUDriver@@UAEPAVP_TriangleBuffer@@XZ
+P_D3DCPUDriver	0x10063728	0	9	0x1000125d	0x1000b5e0	?createParticleBuffer@P_D3DCPUDriver@@UAEPAVP_ParticleBuffer@@XZ
+P_D3DCPUDriver	0x10063728	0	10	0x10001401	0x1000b600	?createLineBuffer@P_D3DCPUDriver@@UAEPAVP_LineBuffer@@XZ
+P_D3DCPUDriver	0x10063728	0	11	0x10001681	0x1000b620	?prepareSceneDirectionalLight@P_D3DCPUDriver@@UAEXPAVP_DirectionalLight@@H@Z
+P_D3DCPUDriver	0x10063728	0	12	0x100018e8	0x1000b990	?prepareScenePointLight@P_D3DCPUDriver@@UAEXPAVP_PointLight@@H@Z
+P_D3DCPUDriver	0x10063728	0	13	0x10001195	0x1000bba0	?prepareSceneSpotLight@P_D3DCPUDriver@@UAEXPAVP_SpotLight@@H@Z
+P_D3DCPUDriver	0x10063728	0	14	0x10001109	0x1000b410	
+P_D3DDDIndexBuffer	0x1006378c	0	0	0x100014b0	0x1000d1a0	
+P_D3DDDIndexBuffer	0x1006378c	0	1	0x10001a28	0x1000d180	
+P_D3DDDIndexBuffer	0x1006378c	0	2	0x100011db	0x1000d210	
+P_D3DDDIndexBuffer	0x1006378c	0	3	0x1000123f	0x1000d6a0	
+P_D3DDDIndexBuffer	0x1006378c	0	4	0x1000155f	0x1000d760	
+P_D3DDDIndexBuffer	0x1006378c	0	5	0x10001ce4	0x1000d7b0	
+P_D3DDDIndexBuffer	0x1006378c	0	6	0x1000172b	0x1000da00	
+P_D3DDDIndexBuffer	0x1006378c	0	7	0x1000184d	0x1000db40	
+P_D3DDDIndexBuffer	0x1006378c	0	8	0x10055472	0x10055472	e2mfc.dll!?allocDeviceDependent@P_Buffer@@MAEXABVP_VertexFormat@@@Z
+P_D3DDDIndexBuffer	0x1006378c	0	9	0x1005546c	0x1005546c	e2mfc.dll!?deallocDeviceDependent@P_Buffer@@MAEXXZ
+P_D3DDDIndexBuffer	0x1006378c	0	10	0x1000183e	0x1000db80	?setIndex@P_D3DDDIndexBuffer@@UAEXHH@Z
+P_D3DDDIndexBuffer	0x1006378c	0	11	0x10001730	0x1000dbb0	?getIndex@P_D3DDDIndexBuffer@@UBEHH@Z
+P_D3DDDIndexBuffer	0x1006378c	0	12	0x10001b9a	0x10002cd0	?getIndexAddress@P_D3DDDIndexBuffer@@UBEPAGXZ
+P_DriverException_OutOfMemory	0x100637d0	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+P_DriverException_OutOfMemory	0x100637d0	0	1	0x1000194c	0x10012750	
+P_DriverException_OutOfMemory	0x100637d0	0	2	0x10001b31	0x10005f00	
+P_DriverException_OutOfMemory	0x100637d0	0	3	0x1000102d	0x10005f20	
+P_DriverException_OutOfMemory	0x100637d0	0	4	0x100017f8	0x10005f40	
+P_DriverException_OutOfMemory	0x100637d0	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+P_DriverException_OutOfMemory	0x100637d0	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+P_DriverException_OutOfMemory	0x100637d0	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+P_DriverException_OutOfVideoMemory	0x100637fc	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+P_DriverException_OutOfVideoMemory	0x100637fc	0	1	0x10001023	0x10012700	
+P_DriverException_OutOfVideoMemory	0x100637fc	0	2	0x10001b31	0x10005f00	
+P_DriverException_OutOfVideoMemory	0x100637fc	0	3	0x1000102d	0x10005f20	
+P_DriverException_OutOfVideoMemory	0x100637fc	0	4	0x100017f8	0x10005f40	
+P_DriverException_OutOfVideoMemory	0x100637fc	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+P_DriverException_OutOfVideoMemory	0x100637fc	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+P_DriverException_OutOfVideoMemory	0x100637fc	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+P_D3DIndexBufferManager	0x10063828	0	0	0x100017ad	0x1000dcf0	
+P_D3DMeshImplementation	0x10063834	0	0	0x100011ae	0x100149d0	
+P_D3DOutputPrimitive	0x10063840	0	0	0x1000114f	0x10015b20	
+P_D3DOutputPrimitive	0x10063840	0	1	0x100018de	0x10016b30	?render@P_D3DOutputPrimitive@@UAEXPBV?$rv@H@std@@@Z
+P_D3DOutputPrimitive	0x10063840	0	2	0x10055634	0x10055634	e2mfc.dll!?recycle@P_OutputPrimitive@@UAEXXZ
+P_D3DOutputPrimitive	0x10063840	0	3	0x10001898	0x10002d30	?containsData@P_D3DOutputPrimitive@@UAE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	4	0x100016d6	0x10018370	?requestIndices@P_D3DOutputPrimitive@@UAEPAVP_DDIndexBuffer@@H_N0@Z
+P_D3DOutputPrimitive	0x10063840	0	5	0x100013a7	0x100184f0	?recycleIndices@P_D3DOutputPrimitive@@UAEXXZ
+P_D3DOutputPrimitive	0x10063840	0	6	0x10001285	0x10002d70	?getIndexBuffer@P_D3DOutputPrimitive@@UBEPAVP_DDIndexBuffer@@XZ
+P_D3DOutputPrimitive	0x10063840	0	7	0x100012ee	0x100182d0	?requestVertices@P_D3DOutputPrimitive@@UAEPAVP_DDVertexBuffer@@HABVP_VertexFormat@@@Z
+P_D3DOutputPrimitive	0x10063840	0	8	0x10001113	0x10018140	?requestVertices@P_D3DOutputPrimitive@@UAEPAVP_DDVertexBuffer@@HPBVP_Material@@_N@Z
+P_D3DOutputPrimitive	0x10063840	0	9	0x10001cfd	0x10017f40	?requestClipperVertices@P_D3DOutputPrimitive@@UAEPAVP_DDVertexBuffer@@HPBVP_Material@@@Z
+P_D3DOutputPrimitive	0x10063840	0	10	0x10001753	0x10002d90	?getVertexBuffer@P_D3DOutputPrimitive@@UBEPAVP_DDVertexBuffer@@XZ
+P_D3DOutputPrimitive	0x10063840	0	11	0x100015cd	0x10002db0	?getClipperVertexBuffer@P_D3DOutputPrimitive@@UBEPAVP_DDVertexBuffer@@XZ
+P_D3DOutputPrimitive	0x10063840	0	12	0x10001604	0x10018460	?recycleVertices@P_D3DOutputPrimitive@@UAEXXZ
+P_D3DOutputPrimitive	0x10063840	0	13	0x100016e0	0x100184b0	?recycleClipperVertices@P_D3DOutputPrimitive@@UAEXXZ
+P_D3DOutputPrimitive	0x10063840	0	14	0x1000132a	0x10015c20	?setD3DProcessing@P_D3DOutputPrimitive@@UAEX_N000000I@Z
+P_D3DOutputPrimitive	0x10063840	0	15	0x10001631	0x10015cb0	?usesD3DPipeline@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	16	0x10001b04	0x10015cf0	?usesD3DLighting@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	17	0x10001d8e	0x10015d10	?usesD3DFogging@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	18	0x10001780	0x10015d30	?usesD3DTexturePipeline@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	19	0x10001294	0x10015d50	?usesD3DClipping@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	20	0x100019e7	0x10015d70	?usesD3DTesselation@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	21	0x100014ab	0x10015cd0	?usesD3DSoftwareProcessing@P_D3DOutputPrimitive@@UBE_NXZ
+P_D3DOutputPrimitive	0x10063840	0	22	0x100012b2	0x10015d90	?getD3DSkinningMatrices@P_D3DOutputPrimitive@@UBEIXZ
+P_D3DParticleBuffer	0x100638b4	0	0	0x1000130c	0x10018b90	
+P_D3DParticleBuffer	0x100638b4	0	1	0x100019f1	0x1000a5d0	?isDeviceDependentValidated@P_D3DParticleBuffer@@UBE_NXZ
+P_D3DParticleBuffer	0x100638b4	0	2	0x10001a19	0x10018d80	
+P_D3DParticleBuffer	0x100638b4	0	3	0x100013f2	0x10018db0	
+P_D3DParticleBuffer	0x100638b4	0	4	0x10001a69	0x10018e80	
+P_D3DParticleBuffer	0x100638b4	0	5	0x10001c58	0x10018ec0	
+P_D3DParticleBuffer	0x100638b4	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_D3DParticleBuffer	0x100638b4	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_D3DParticleBuffer	0x100638b4	0	8	0x10001a0f	0x10018f30	
+P_D3DParticleBuffer	0x100638b4	0	9	0x10001861	0x100191b0	
+P_D3DParticleBuffer	0x100638b4	0	10	0x1000148d	0x10018ca0	?setParticleData@P_D3DParticleBuffer@@UAEXHABUParticleData@P_ParticleBuffer@@@Z
+P_ParticleBuffer	0x100638f0	0	0	0x100011ea	0x1001b0e0	
+P_ParticleBuffer	0x100638f0	0	1	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticleBuffer	0x100638f0	0	2	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticleBuffer	0x100638f0	0	3	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticleBuffer	0x100638f0	0	4	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticleBuffer	0x100638f0	0	5	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_ParticleBuffer	0x100638f0	0	6	0x10055490	0x10055490	e2mfc.dll!?internalLock@P_Buffer@@MAEXXZ
+P_ParticleBuffer	0x100638f0	0	7	0x1005548a	0x1005548a	e2mfc.dll!?internalUnlock@P_Buffer@@MAEXXZ
+P_ParticleBuffer	0x100638f0	0	8	0x10055472	0x10055472	e2mfc.dll!?allocDeviceDependent@P_Buffer@@MAEXABVP_VertexFormat@@@Z
+P_ParticleBuffer	0x100638f0	0	9	0x1005546c	0x1005546c	e2mfc.dll!?deallocDeviceDependent@P_Buffer@@MAEXXZ
+P_ParticleBuffer	0x100638f0	0	10	0x10055954	0x10055954	MSVCRT.dll!_purecall
+P_D3DDDVertexBuffer	0x10063930	0	0	0x10001aa0	0x1001ced0	
+P_D3DDDVertexBuffer	0x10063930	0	1	0x10001b63	0x1001ceb0	
+P_D3DDDVertexBuffer	0x10063930	0	2	0x100017d0	0x1001cf40	
+P_D3DDDVertexBuffer	0x10063930	0	3	0x10001901	0x1001d7f0	
+P_D3DDDVertexBuffer	0x10063930	0	4	0x1000104b	0x1001d8b0	
+P_D3DDDVertexBuffer	0x10063930	0	5	0x1000187a	0x1001d900	
+P_D3DDDVertexBuffer	0x10063930	0	6	0x10001032	0x1001dbb0	
+P_D3DDDVertexBuffer	0x10063930	0	7	0x100011f4	0x1001dd30	
+P_D3DDDVertexBuffer	0x10063930	0	8	0x10055472	0x10055472	e2mfc.dll!?allocDeviceDependent@P_Buffer@@MAEXABVP_VertexFormat@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	9	0x1005546c	0x1005546c	e2mfc.dll!?deallocDeviceDependent@P_Buffer@@MAEXXZ
+P_D3DDDVertexBuffer	0x10063930	0	10	0x10001b1d	0x1001dd70	?setPosition@P_D3DDDVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	11	0x10001587	0x1001ddb0	?setTransformedPosition@P_D3DDDVertexBuffer@@UAEXHABV?$M_Vector4Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	12	0x10001613	0x1001ddf0	?setVertexNormal@P_D3DDDVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	13	0x10001bd1	0x1001de30	?setDiffuseRGBA@P_D3DDDVertexBuffer@@UAEXHABVG_Color@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	14	0x10001479	0x1001df30	?setSpecularRGBA@P_D3DDDVertexBuffer@@UAEXHABVG_Color@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	15	0x100010e6	0x1001de70	?setDiffuseRGB@P_D3DDDVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	16	0x10001ad7	0x1001df70	?setSpecularRGB@P_D3DDDVertexBuffer@@UAEXHABV?$M_Vector3Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	17	0x10001cb2	0x1001def0	?setAlpha@P_D3DDDVertexBuffer@@UAEXHM@Z
+P_D3DDDVertexBuffer	0x10063930	0	18	0x100010aa	0x1001dff0	?setFog@P_D3DDDVertexBuffer@@UAEXHM@Z
+P_D3DDDVertexBuffer	0x10063930	0	19	0x100012cb	0x1001e030	?setTextureCoordinate2D@P_D3DDDVertexBuffer@@UAEXHHABV?$M_Vector2Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	20	0x10001442	0x1001e070	?setTextureCoordinate3D@P_D3DDDVertexBuffer@@UAEXHHABV?$M_Vector3Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	21	0x1000175d	0x1001e0c0	?setTextureCoordinate4D@P_D3DDDVertexBuffer@@UAEXHHABV?$M_Vector4Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	22	0x100015af	0x1001e110	?setWeight@P_D3DDDVertexBuffer@@UAEXHHM@Z
+P_D3DDDVertexBuffer	0x10063930	0	23	0x10001ab4	0x1001e160	?setMatrixIndex@P_D3DDDVertexBuffer@@UAEXHHH@Z
+P_D3DDDVertexBuffer	0x10063930	0	24	0x1005547e	0x1005547e	e2mfc.dll!?setVSVector1@P_VertexBuffer@@UAEXHHAAM@Z
+P_D3DDDVertexBuffer	0x10063930	0	25	0x10055466	0x10055466	e2mfc.dll!?setVSVector2@P_VertexBuffer@@UAEXHHABV?$M_Vector2Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	26	0x10055460	0x10055460	e2mfc.dll!?setVSVector3@P_VertexBuffer@@UAEXHHABV?$M_Vector3Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	27	0x1005545a	0x1005545a	e2mfc.dll!?setVSVector4@P_VertexBuffer@@UAEXHHABV?$M_Vector4Template@M@@@Z
+P_D3DDDVertexBuffer	0x10063930	0	28	0x10001c12	0x1001e1b0	?getPosition@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	29	0x1000141a	0x1001e240	?getTransformedPosition@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector4Template@M@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	30	0x10001438	0x1001e1f0	?getVertexNormal@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	31	0x10001c30	0x1001e290	?getDiffuseRGBA@P_D3DDDVertexBuffer@@UBE?AVG_Color@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	32	0x10001a05	0x1001e3b0	?getSpecularRGBA@P_D3DDDVertexBuffer@@UBE?AVG_Color@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	33	0x1000170d	0x1001e2e0	?getDiffuseRGB@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	34	0x10001758	0x1001e400	?getSpecularRGB@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector3Template@M@@H@Z
+P_D3DDDVertexBuffer	0x10063930	0	35	0x10001082	0x1001e370	?getAlpha@P_D3DDDVertexBuffer@@UBEMH@Z
+P_D3DDDVertexBuffer	0x10063930	0	36	0x10001d11	0x1001e490	?getFog@P_D3DDDVertexBuffer@@UBEMH@Z
+P_D3DDDVertexBuffer	0x10063930	0	37	0x100015d2	0x1001e4d0	?getTextureCoordinate2D@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector2Template@M@@HH@Z
+P_D3DDDVertexBuffer	0x10063930	0	38	0x10001064	0x1001e510	?getTextureCoordinate3D@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector3Template@M@@HH@Z
+P_D3DDDVertexBuffer	0x10063930	0	39	0x10001537	0x1001e560	?getTextureCoordinate4D@P_D3DDDVertexBuffer@@UBE?AV?$M_Vector4Template@M@@HH@Z
+P_D3DDDVertexBuffer	0x10063930	0	40	0x1000122b	0x1001e5b0	?getWeight@P_D3DDDVertexBuffer@@UBEMHH@Z
+P_D3DDDVertexBuffer	0x10063930	0	41	0x1000158c	0x1001e620	?getMatrixIndex@P_D3DDDVertexBuffer@@UBEHHH@Z
+P_D3DDDVertexBuffer	0x10063930	0	42	0x10055454	0x10055454	e2mfc.dll!?getVSVector1@P_VertexBuffer@@UBEMHH@Z
+P_D3DDDVertexBuffer	0x10063930	0	43	0x1005544e	0x1005544e	e2mfc.dll!?getVSVector2@P_VertexBuffer@@UBE?AV?$M_Vector2Template@M@@HH@Z
+P_D3DDDVertexBuffer	0x10063930	0	44	0x10055448	0x10055448	e2mfc.dll!?getVSVector3@P_VertexBuffer@@UBE?AV?$M_Vector3Template@M@@HH@Z
+P_D3DDDVertexBuffer	0x10063930	0	45	0x10055442	0x10055442	e2mfc.dll!?getVSVector4@P_VertexBuffer@@UBE?AV?$M_Vector4Template@M@@HH@Z
+P_D3DDDVertexBuffer	0x10063930	0	46	0x1000191a	0x10002b30	?getVertexSize@P_D3DDDVertexBuffer@@UBEHXZ
+P_D3DDDVertexBuffer	0x10063930	0	47	0x10001717	0x10002b50	?getVertexAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	48	0x100015a5	0x10002b70	?getPositionAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	49	0x10001771	0x10002b90	?getNormalAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	50	0x100014ba	0x10002bb0	?getDiffuseAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	51	0x10001140	0x10002bd0	?getSpecularAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	52	0x100016d1	0x10002bf0	?getTextureCoordinateAddress@P_D3DDDVertexBuffer@@UBEPAEH@Z
+P_D3DDDVertexBuffer	0x10063930	0	53	0x10001230	0x10002c30	?getWeightAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	54	0x1000114a	0x10002c50	?getMatrixIndexAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	55	0x100019ec	0x10002c10	?getVSVectorAddress@P_D3DDDVertexBuffer@@UBEPAEXZ
+P_D3DDDVertexBuffer	0x10063930	0	56	0x10001c67	0x10002c70	?getFVF@P_D3DDDVertexBuffer@@UBEKXZ
+P_D3DVertexBufferManager	0x10063a48	0	0	0x10001c7b	0x1001e770	
+P_D3DVirtualObject	0x10063a54	0	0	0x10001988	0x10023470	
+P_D3DVirtualObject	0x10063a54	0	1	0x1005572a	0x1005572a	e2mfc.dll!?duplicate@P_DeviceDependentVirtualObject@@UAEXABV1@@Z
+P_D3DVirtualObject	0x10063a54	0	2	0x10001b09	0x100235e0	?prepareProcess@P_D3DVirtualObject@@UAEXXZ
+P_D3DVirtualObject	0x10063a54	0	3	0x10001bcc	0x10023cb0	?prepareDirectionalLight@P_D3DVirtualObject@@UAEXPAVP_DirectionalLight@@@Z
+P_D3DVirtualObject	0x10063a54	0	4	0x10001249	0x10023ec0	?preparePointLight@P_D3DVirtualObject@@UAEXPAVP_PointLight@@@Z
+P_D3DVirtualObject	0x10063a54	0	5	0x100013b6	0x10024270	?prepareSpotLight@P_D3DVirtualObject@@UAEXPAVP_SpotLight@@@Z
+P_D3DVirtualObject	0x10063a54	0	6	0x100011b3	0x10023590	?duplicate@P_D3DVirtualObject@@UAEXABV1@@Z
+P_D3D	0x10063a7c	0	0	0x10001564	0x100296f0	?resetDriver@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	1	0x10001b8b	0x1002f2f0	?setRenderState@P_D3D@@UAEJKK@Z
+P_D3D	0x10063a7c	0	2	0x100011ef	0x1002f3b0	?setTextureStageState@P_D3D@@UAEJKKK@Z
+P_D3D	0x10063a7c	0	3	0x100016ef	0x1002f470	?setTransform@P_D3D@@UAEJKPBK@Z
+P_D3D	0x10063a7c	0	4	0x10001bf9	0x1002f5e0	?validateDevice@P_D3D@@UAEJPAK@Z
+P_D3D	0x10063a7c	0	5	0x100018ac	0x1002f5c0	?applyD3DStateInfo@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	6	0x1000164f	0x1002f610	?resetD3DStateInfo@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	7	0x1000196f	0x1002f4a0	?setVertexShader@P_D3D@@UAEJK@Z
+P_D3D	0x10063a7c	0	8	0x100011a9	0x1002f530	?setPixelShader@P_D3D@@UAEJK@Z
+P_D3D	0x10063a7c	0	9	0x1000162c	0x10002dd0	?getAPI_ID@P_D3D@@UBE?AW4API_ID@P_Device@@XZ
+P_D3D	0x10063a7c	0	10	0x1000112c	0x10002e30	?createOutputPrimitive@P_D3D@@UAEPAVP_OutputPrimitive@@XZ
+P_D3D	0x10063a7c	0	11	0x100015e1	0x10026a30	
+P_D3D	0x10063a7c	0	12	0x10001d7f	0x10028340	?DRV_beginScene@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	13	0x1000155a	0x10028560	?DRV_endScene@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	14	0x10001311	0x10028220	?DRV_init@P_D3D@@UAEXHPBVP_HWAccelerationLevel@P_Driver@@@Z
+P_D3D	0x10063a7c	0	15	0x1000107d	0x10028260	?DRV_deinit@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	16	0x10001a14	0x10029210	?DRV_setFullscreen@P_D3D@@UAEXH@Z
+P_D3D	0x10063a7c	0	17	0x10001118	0x10028d60	?DRV_setWindow@P_D3D@@UAEXH@Z
+P_D3D	0x10063a7c	0	18	0x10001014	0x100296a0	?DRV_freeMode@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	19	0x1000191f	0x100299c0	?DRV_clearBuffer@P_D3D@@UAEXABVG_Color@@ABUtagRECT@@W4ClearingMode@P_Driver@@@Z
+P_D3D	0x10063a7c	0	20	0x1000139d	0x10029d20	?DRV_getScreen@P_D3D@@UAEXPAVG_Image@@ABUtagRECT@@@Z
+P_D3D	0x10063a7c	0	21	0x10001c49	0x1002a100	?DRV_getBackBuffer@P_D3D@@UAEXPAVG_Image@@ABUtagRECT@@@Z
+P_D3D	0x10063a7c	0	22	0x10001d07	0x1002a420	?DRV_swapBuffer@P_D3D@@UAEXABUtagRECT@@@Z
+P_D3D	0x10063a7c	0	23	0x100010f0	0x10029be0	?DRV_setViewport@P_D3D@@UAEXABUtagRECT@@MM@Z
+P_D3D	0x10063a7c	0	24	0x10001c4e	0x100297d0	?DRV_setFillMode@P_D3D@@UAEX_N@Z
+P_D3D	0x10063a7c	0	25	0x10001cf3	0x10029890	?DRV_setGamma@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	26	0x10001a6e	0x1002e180	?DRV_getAvailableTextureMemory@P_D3D@@UAEIXZ
+P_D3D	0x10063a7c	0	27	0x10001b2c	0x1002e1a0	?DRV_getTotalTextureMemory@P_D3D@@UAEIXZ
+P_D3D	0x10063a7c	0	28	0x100019e2	0x1002e1c0	?DRV_getAvailableVideoMemory@P_D3D@@UAEIXZ
+P_D3D	0x10063a7c	0	29	0x10001c94	0x1002e1e0	?DRV_getTotalVideoMemory@P_D3D@@UAEIXZ
+P_D3D	0x10063a7c	0	30	0x10001096	0x1002e010	?DRV_clearTextureMemory@P_D3D@@UAEXXZ
+P_D3D	0x10063a7c	0	31	0x10001b9f	0x1002dd20	?DRV_setRenderTarget@P_D3D@@UAEXPAVP_Map@@@Z
+P_D3D	0x10063a7c	0	32	0x10001776	0x10029850	?DRV_setViewMatrix@P_D3D@@UAEXABV?$M_Matrix4x3Template@M@@@Z
+P_D3D	0x10063a7c	0	33	0x100019a1	0x1002c950	?DRV_allocateMap@P_D3D@@UAEHPAVP_Map@@PBVG_Image@@@Z
+P_D3D	0x10063a7c	0	34	0x100016c2	0x1002d810	?DRV_deallocateMap@P_D3D@@UAEXPAVP_Map@@@Z
+P_D3D	0x10063a7c	0	35	0x100010be	0x1002d8e0	?DRV_convertMap@P_D3D@@UAEXPAVP_Map@@HPBVP_TextureFormat@@PAXHHH@Z
+P_D3D	0x10063a7c	0	36	0x10001b59	0x1002db00	?DRV_unconvertMap@P_D3D@@UAEXPAVP_Map@@HPBVP_TextureFormat@@PAXHHH@Z
+P_D3D	0x10063a7c	0	37	0x100019a6	0x1002e0d0	?DRV_addToTextureMemory@P_D3D@@UAEXPAVP_Map@@@Z
+P_D3D	0x10063a7c	0	38	0x10001046	0x1002e160	?DRV_removeFromTextureMemory@P_D3D@@UAEXPAVP_Map@@@Z
+P_D3D	0x10063a7c	0	39	0x100013c5	0x10006c60	?DRV_createDriverMap@P_D3D@@UAEPAVP_DriverMap@@XZ
+P_D3D	0x10063a7c	0	40	0x1000146f	0x10002e10	?DRV_createDeviceMaterialInfo@P_D3D@@UAEPAVP_DeviceMaterialInfo@@PAVP_MaterialInfo@@@Z
+P_D3D	0x10063a7c	0	41	0x1000134d	0x10005f60	?DRV_createVertexShader@P_D3D@@UAEPAVP_DeviceDependentVertexShader@@PBDABVP_VertexFormat@@@Z
+P_D3D	0x10063a7c	0	42	0x10001870	0x10006810	?DRV_createPixelShader@P_D3D@@UAEPAVP_DeviceDependentPixelShader@@PBD@Z
+P_D3DDriverCaps	0x10063b50	0	0	0x100013d9	0x100281d0	
+P_ZBufferFormat	0x10063b68	0	0	0x1000109b	0x1002c920	
+G_ImageLoaderException_DDSDecode	0x10063b78	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+G_ImageLoaderException_DDSDecode	0x10063b78	0	1	0x10001b0e	0x1002f1a0	
+G_ImageLoaderException_DDSDecode	0x10063b78	0	2	0x10001b31	0x10005f00	
+G_ImageLoaderException_DDSDecode	0x10063b78	0	3	0x1000102d	0x10005f20	
+G_ImageLoaderException_DDSDecode	0x10063b78	0	4	0x100017f8	0x10005f40	
+G_ImageLoaderException_DDSDecode	0x10063b78	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+G_ImageLoaderException_DDSDecode	0x10063b78	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+G_ImageLoaderException_DDSDecode	0x10063b78	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+G_ImageException	0x10063ba4	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+G_ImageException	0x10063ba4	0	1	0x100010b9	0x1002f0d0	
+G_ImageException	0x10063ba4	0	2	0x10001b31	0x10005f00	
+G_ImageException	0x10063ba4	0	3	0x1000102d	0x10005f20	
+G_ImageException	0x10063ba4	0	4	0x100017f8	0x10005f40	
+G_ImageException	0x10063ba4	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+G_ImageException	0x10063ba4	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+G_ImageException	0x10063ba4	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+G_ImageLoaderException	0x10063bd0	0	0	0x1005586e	0x1005586e	rlmfc.dll!?GetRuntimeClass@R_Exception@@UBEPAUCRuntimeClass@@XZ
+G_ImageLoaderException	0x10063bd0	0	1	0x1000195b	0x1002f150	
+G_ImageLoaderException	0x10063bd0	0	2	0x10001b31	0x10005f00	
+G_ImageLoaderException	0x10063bd0	0	3	0x1000102d	0x10005f20	
+G_ImageLoaderException	0x10063bd0	0	4	0x100017f8	0x10005f40	
+G_ImageLoaderException	0x10063bd0	0	5	0x10055868	0x10055868	rlmfc.dll!?GetErrorMessage@R_Exception@@UAEHPADIPAI@Z
+G_ImageLoaderException	0x10063bd0	0	6	0x10055862	0x10055862	rlmfc.dll!?ReportError@R_Exception@@UAEHII@Z
+G_ImageLoaderException	0x10063bd0	0	7	0x1005585c	0x1005585c	rlmfc.dll!?getErrorMessage@R_Exception@@UBEPBDXZ
+type_info	0x10067694	0	0	0x100558df	0x100558df	

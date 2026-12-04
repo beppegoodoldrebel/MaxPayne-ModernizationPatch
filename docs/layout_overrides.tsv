@@ -1,0 +1,16 @@
+class	offset	ctype	name	evidence
+P_Driver	0x04	uint32_t	width	runtime 2026-11-26: 1440 (tools/verify_layout.py, frame 120, 1440x1080 fullscreen)
+P_Driver	0x08	uint32_t	height	runtime: 1080
+P_Driver	0x0c	uint32_t	bitsPerPixel	runtime: 32
+P_Driver	0x10	uint32_t	bytesPerPixel	runtime: 4
+P_Driver	0x14	uint32_t	buffering	runtime: 3; written by setFullscreenMode/setWindowMode (Buffering enum argument)
+P_Driver	0x1c	class P_DisplayMode*	currentDisplayMode	runtime: points at a P_DisplayMode (vftable e2mfc 0x10049548) at an odd address (packed array)
+P_Driver	0x30	class P_Map*	renderTarget	runtime: NULL while drawing to the back buffer; getRenderTarget
+P_Driver	0x34	uint32_t	renderTargetWidth	getWidth/setRenderTarget; uninitialised (0xbaadf00d) while renderTarget is NULL
+P_Driver	0x38	uint32_t	renderTargetHeight	getHeight/setRenderTarget; uninitialised while renderTarget is NULL
+P_Driver	0x3c	uint32_t	renderTargetBitsPerPixel	getBitsPerPixel/setRenderTarget
+P_Driver	0x40	uint32_t	renderTargetBytesPerPixel	getBytesPerPixel/setRenderTarget
+P_Driver	0x54	class P_Driver::P_HWAccelerationLevel*	activeHWAccelerationLevel	runtime: object with vftable P_Driver::P_HWAccelerationLevel (e2mfc 0x1004a038), NOT P_DriverCaps; getDriverCaps goes through it
+P_Driver	0xc8	uint8_t	inScene	runtime: 0 at DRV_beginScene entry; written by beginScene/endScene
+P_D3D	0x118	class P_D3DVertexBufferManager*	vbManager	runtime: vftable driver 0x10063a48; getVBManager
+P_D3D	0x11c	class P_D3DIndexBufferManager*	ibManager	runtime: vftable driver 0x10063828; getIBManager

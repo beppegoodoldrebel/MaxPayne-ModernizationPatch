@@ -1,0 +1,17 @@
+# build outputs, Ghidra projects, logs
+out/
+ghidra/
+*.log
+*.csv
+*.obj
+*.pdb
+*.ilk
+__pycache__/
+
+# local material that is not part of this project (third-party repositories, notes)
+ref/
+Reddit/
+
+# never: game files
+*.ras
+*.mpm

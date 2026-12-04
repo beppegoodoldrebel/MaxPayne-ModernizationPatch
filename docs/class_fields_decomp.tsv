@@ -1,0 +1,1563 @@
+class	offset	type	images	count	functions
+D3DMATRIX	0x4	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x8	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0xc	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x10	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x14	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x18	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x1c	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x20	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x24	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x28	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x2c	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x30	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x34	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x38	undefined4*	driver	2	convertMatrix
+D3DMATRIX	0x3c	undefined4*	driver	2	convertMatrix
+D3DPassInfo	0x14	int*	driver	18	FUN_10007780
+D3DPassInfo	0x20	int*	driver	2	FUN_10007780
+Entry	0x4	byte[]	e2mfc	2	collideLight
+Entry	0x8	P_BaseObject**	e2mfc	3	collide, collideLight
+Entry	0xc	Entry**	e2mfc	5	collide, collideLight, execute, sortbyte
+Entry	0xc	undefined4*	e2mfc	4	collide, collideLight
+Entry	0x10	undefined4*	e2mfc	5	collide, collideLight, sortbyte
+Entry	0x14	int*	e2mfc	3	execute, removeFromBuffer
+G_Color	0x1	byte[]	e2mfc	18	drawBoundingBox, drawCenter, drawSphere, drawVertexNormals, drawViewport
+G_Color	0x2	byte[]	e2mfc	18	drawBoundingBox, drawCenter, drawSphere, drawVertexNormals, drawViewport
+G_Color	0x3	byte[]	e2mfc	18	drawBoundingBox, drawCenter, drawSphere, drawVertexNormals, drawViewport
+G_FColor	0x4	float*	driver,e2mfc	5	FUN_100175c0, setColor
+G_FColor	0x4	undefined4*	e2mfc	10	setAmbientColor, setColor, setDefaultFogColor, setDiffuseColor, setEmissiveColor, setFogColor ...
+G_FColor	0x8	float*	driver,e2mfc	5	FUN_100175c0, setColor
+G_FColor	0x8	undefined4*	e2mfc	10	setAmbientColor, setColor, setDefaultFogColor, setDiffuseColor, setEmissiveColor, setFogColor ...
+G_FColor	0xc	float*	driver,e2mfc	5	FUN_100175c0, setColor
+G_FColor	0xc	undefined4*	e2mfc	10	setAmbientColor, setColor, setDefaultFogColor, setDiffuseColor, setEmissiveColor, setFogColor ...
+G_Image	0x5	undefined4*	e2mfc	1	update
+G_Image	0x5	void**	driver	2	DRV_getBackBuffer, DRV_getScreen
+G_Image	0x11	uint**	driver	1	DRV_allocateMap
+G_Image	0x11	undefined4**	driver	1	DRV_allocateMap
+G_Image	0x15	int*	driver	1	DRV_allocateMap
+G_Image	0x15	uint*	driver	1	DRV_allocateMap
+G_Image	0x19	int*	driver	3	DRV_getBackBuffer, DRV_getScreen
+G_Image	0x19	undefined4*	e2mfc	1	construct
+G_Image	0x1d	int*	driver	1	DRV_getScreen
+G_Image	0x1d	undefined4*	e2mfc	1	construct
+P_2DLineObject	0x10	undefined***	e2mfc	3	P_2DLineObject, ~P_2DLineObject
+P_2DLineObject	0x30	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x34	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x38	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x3c	float*	e2mfc	1	executeAlways
+P_2DLineObject	0x40	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x44	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x48	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x4c	undefined4*	e2mfc	1	executeAlways
+P_2DLineObject	0x50	float*	e2mfc	1	executeAlways
+P_2DLineObject	0x54	float*	e2mfc	1	executeAlways
+P_2DLineObject	0x58	float*	e2mfc	1	executeAlways
+P_2DLineObject	0xe0	ushort*	e2mfc	2	P_2DLineObject
+P_2DLineObject	0x110	undefined4*	e2mfc	1	P_2DLineObject
+P_2DLineObject	0x138	byte[]	e2mfc	1	P_2DLineObject
+P_2DLineObject	0x140	int*	e2mfc	2	executeAlways
+P_2DLineObject	0x140	undefined4*	e2mfc	3	P_2DLineObject, executeAlways
+P_2DLineObject	0x144	float*	e2mfc	3	executeAlways, getLineWidth, setLineWidth
+P_2DLineObject	0x144	undefined4*	e2mfc	1	P_2DLineObject
+P_3DLineObject	0x10	undefined***	e2mfc	3	P_3DLineObject, ~P_3DLineObject
+P_3DLineObject	0xe0	ushort*	e2mfc	2	P_3DLineObject
+P_3DLineObject	0x138	byte[]	e2mfc	1	P_3DLineObject
+P_3DLineObject	0x140	int*	e2mfc	2	executeAlways
+P_3DLineObject	0x140	uint*	e2mfc	1	executeAlways
+P_3DLineObject	0x140	undefined4*	e2mfc	3	P_3DLineObject, executeAlways
+P_BaseObject	0x4	P_BaseObject**	e2mfc	1	push
+P_BaseObject	0x4	float*	e2mfc	15	calculateObjectToWorldMatrix, dump, executeHierarchy, lookAt
+P_BaseObject	0x8	float*	e2mfc	12	calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0xc	P_Material**	driver	1	FUN_10015ef0
+P_BaseObject	0x10	undefined***	e2mfc	4	P_BaseObject, ~P_BaseObject
+P_BaseObject	0x28	P_CPUDriver**	e2mfc	3	duplicate, getCPUDriver, ~P_BaseObject
+P_BaseObject	0x28	int**	e2mfc	4	P_BaseObject, duplicate
+P_BaseObject	0x2c	float*	e2mfc	3	calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x30	float*	e2mfc	1	lookAt
+P_BaseObject	0x30	undefined4*	e2mfc	11	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x34	float*	e2mfc	1	lookAt
+P_BaseObject	0x34	undefined4*	e2mfc	11	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x38	float*	e2mfc	1	lookAt
+P_BaseObject	0x38	undefined4*	e2mfc	9	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x3c	float*	e2mfc	1	lookAt
+P_BaseObject	0x3c	undefined4*	e2mfc	9	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x40	float*	e2mfc	1	lookAt
+P_BaseObject	0x40	undefined4*	e2mfc	9	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x44	float*	e2mfc	1	lookAt
+P_BaseObject	0x44	undefined4*	e2mfc	9	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x48	float*	e2mfc	1	lookAt
+P_BaseObject	0x48	undefined4*	e2mfc	9	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x4c	float*	e2mfc	1	lookAt
+P_BaseObject	0x4c	undefined4*	e2mfc	9	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x50	undefined4*	e2mfc	10	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, setPosition
+P_BaseObject	0x54	float*	e2mfc	6	lookAt
+P_BaseObject	0x54	undefined4*	e2mfc	10	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, setPosition
+P_BaseObject	0x58	float*	e2mfc	6	lookAt
+P_BaseObject	0x58	undefined4*	e2mfc	10	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, setPosition
+P_BaseObject	0x5c	float*	driver,e2mfc	5	FUN_10011ae0, FUN_10024270, lookAt
+P_BaseObject	0x5c	undefined4*	driver	2	FUN_100235e0, prepareProcess
+P_BaseObject	0x60	float*	driver,e2mfc	6	FUN_10011ae0, FUN_10015ef0, FUN_10024270, lookAt
+P_BaseObject	0x60	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x64	float*	driver,e2mfc	6	FUN_10011ae0, FUN_10015ef0, FUN_10024270, lookAt
+P_BaseObject	0x64	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x68	float*	driver,e2mfc	6	FUN_10011ae0, FUN_10015ef0, FUN_10024270, lookAt
+P_BaseObject	0x68	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x6c	float*	driver,e2mfc	6	FUN_10011ae0, FUN_10015ef0, FUN_10024270, lookAt
+P_BaseObject	0x6c	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x70	float*	driver,e2mfc	6	FUN_10011ae0, FUN_10015ef0, FUN_10024270, lookAt
+P_BaseObject	0x70	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x74	float*	driver,e2mfc	9	FUN_10011ae0, FUN_10015ef0, FUN_100235e0, FUN_10024270, executeHierarchy, lookAt ...
+P_BaseObject	0x74	undefined4*	e2mfc	11	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x78	float*	driver,e2mfc	7	FUN_10011ae0, FUN_10015ef0, FUN_10024270, executeHierarchy, lookAt
+P_BaseObject	0x78	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x7c	float*	driver,e2mfc	7	FUN_10011ae0, FUN_10015ef0, FUN_10024270, executeHierarchy, lookAt
+P_BaseObject	0x7c	undefined4*	driver,e2mfc	13	FUN_100235e0, P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x80	float*	driver,e2mfc	19	FUN_10011ae0, FUN_100235e0, FUN_10023ec0, FUN_10024270, add, calculateLOD ...
+P_BaseObject	0x80	undefined4*	e2mfc	11	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x84	float*	driver,e2mfc	31	FUN_10011ae0, FUN_10015ef0, FUN_100235e0, FUN_10023ec0, FUN_10024270, calculateLOD ...
+P_BaseObject	0x84	undefined4*	e2mfc	11	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x88	float*	driver,e2mfc	31	FUN_10011ae0, FUN_10015ef0, FUN_100235e0, FUN_10023ec0, FUN_10024270, calculateLOD ...
+P_BaseObject	0x88	undefined4*	e2mfc	11	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x8c	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x90	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x90	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0x94	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x94	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0x98	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x98	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0x9c	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0x9c	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xa0	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0xa0	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xa4	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0xa4	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xa8	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0xa8	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xac	float*	driver,e2mfc	10	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0xac	undefined4*	e2mfc	8	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xb0	float*	driver,e2mfc	4	FUN_100235e0, executeAlways, lookAt, prepareProcess
+P_BaseObject	0xb0	undefined4*	e2mfc	5	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xb4	float*	driver,e2mfc	12	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0xb4	uint*	e2mfc	2	calculateObjectToWorldMatrix
+P_BaseObject	0xb4	undefined4*	e2mfc	5	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xb8	float*	driver,e2mfc	12	FUN_100235e0, calculateObjectToWorldMatrix, executeAlways, executeHierarchy, lookAt, prepareProcess
+P_BaseObject	0xb8	uint*	e2mfc	2	calculateObjectToWorldMatrix
+P_BaseObject	0xb8	undefined4*	e2mfc	5	P_BaseObject, calculateObjectToWorldMatrix, executeHierarchy
+P_BaseObject	0xbc	float*	e2mfc	5	add, collide, collideLight
+P_BaseObject	0xc0	float*	e2mfc	1	getBoundingRadius
+P_BaseObject	0xc0	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_BaseObject	0xc4	undefined4*	e2mfc	4	P_BaseObject, calculateBoundingVolumes
+P_BaseObject	0xc8	undefined4*	e2mfc	4	P_BaseObject, calculateBoundingVolumes
+P_BaseObject	0xcc	undefined4*	e2mfc	4	P_BaseObject, calculateBoundingVolumes
+P_BaseObject	0xd0	undefined2*	e2mfc	1	dump
+P_BaseObject	0xd0	undefined4*	e2mfc	4	P_BaseObject, calculateBoundingVolumes
+P_BaseObject	0xd4	undefined4*	e2mfc	4	P_BaseObject, calculateBoundingVolumes
+P_BaseObject	0xd8	undefined4*	e2mfc	4	P_BaseObject, calculateBoundingVolumes
+P_BaseObject	0xdc	float*	e2mfc	1	executeHierarchy
+P_BaseObject	0xe0	byte[]	driver,e2mfc	44	FUN_10011ae0, FUN_10015ef0, FUN_100235e0, FUN_10023ec0, FUN_10024270, add ...
+P_BaseObject	0xe0	ushort*	e2mfc	14	enable, executeHierarchy, getBoundingBoxMax, getBoundingBoxMin, getBoundingRadius, invalidateMatrices ...
+P_BaseObject	0xe1	byte[]	e2mfc	3	calculateBoundingVolumes, executeHierarchy
+P_BaseObject	0xe2	ushort*	e2mfc	2	setClipMask
+P_BaseObject	0xe4	P_DeviceDependentBaseObject**	e2mfc	3	duplicate, ~P_BaseObject
+P_BaseObject	0xe4	int**	e2mfc	2	isInsideViewVolume
+P_BaseObject	0xe4	undefined4*	e2mfc	3	P_BaseObject, dump, duplicate
+P_BaseObject	0xe8	int*	e2mfc	2	getCamera
+P_BaseObject	0xec	P_BaseObject**	e2mfc	10	addTo, dump, dumpObject, executeHierarchy, getFirstPrefixChild, getNextPrefixChild ...
+P_BaseObject	0xec	int*	e2mfc	3	dump, remove
+P_BaseObject	0xec	undefined4*	e2mfc	3	addTo, remove
+P_BaseObject	0xf0	P_BaseObject**	e2mfc	2	addTo, remove
+P_BaseObject	0xf0	int*	e2mfc	2	remove
+P_BaseObject	0xf0	undefined4*	e2mfc	3	addTo, remove
+P_BaseObject	0xf4	P_BaseObject**	e2mfc	3	calculateObjectToWorldMatrix, lookAt
+P_BaseObject	0xf4	P_ObjectContainer**	e2mfc	2	addTo, remove
+P_BaseObject	0xf4	int*	e2mfc	5	addTo, calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0xf4	uint*	e2mfc	1	addTo
+P_BaseObject	0xf4	undefined4*	e2mfc	1	remove
+P_BaseObject	0xf8	int*	e2mfc	3	collideLight, setCollisionGroup
+P_BaseObject	0xf8	undefined4*	e2mfc	2	collide
+P_BaseObject	0xfc	uint*	e2mfc	3	collide, setCollisionMask
+P_BaseObject	0x100	int*	e2mfc	2	addCollision, getFirstCollision
+P_BaseObject	0x100	undefined4*	e2mfc	1	insertToCollisionBuffer
+P_BaseObject	0x104	int*	e2mfc	11	addCollision, getFirstCollision, getNextCollision
+P_BaseObject	0x104	undefined4*	e2mfc	1	insertToCollisionBuffer
+P_BaseObject	0x108	int*	e2mfc	2	addLightCollision, getFirstLightCollision
+P_BaseObject	0x10c	int*	e2mfc	11	addLightCollision, getFirstLightCollision, getNextLightCollision
+P_BaseObject	0x110	undefined4*	driver	2	FUN_10023ec0, FUN_10024270
+P_BaseObject	0x114	P_BaseObject**	e2mfc	1	render
+P_BaseObject	0x118	float*	driver	4	FUN_10023ec0, FUN_10024270
+P_BaseObject	0x11c	float*	driver	4	FUN_10023ec0, FUN_10024270
+P_BaseObject	0x120	float*	driver	4	FUN_10023ec0, FUN_10024270
+P_BaseObject	0x13c	P_BaseObject**	e2mfc	1	insertToCollisionBuffer
+P_BaseObject	0x13c	float*	driver	1	FUN_10024270
+P_BaseObject	0x140	float*	driver	1	FUN_10024270
+P_BaseObject	0x144	float*	driver	1	FUN_10024270
+P_BaseObject	0x154	undefined4*	driver	1	FUN_1000bba0
+P_BaseObject	0x158	float*	driver	1	FUN_10024270
+P_BaseObject	0x158	undefined4*	driver	1	FUN_1000bba0
+P_BaseObject	0x15c	float*	driver	1	FUN_10024270
+P_BaseObject	0x15c	undefined4*	driver	1	FUN_1000bba0
+P_BaseObject	0x1d8	float*	driver	4	FUN_100235e0, prepareProcess
+P_BaseObject	0x3c8	int*	driver	4	FUN_10015ef0, FUN_100235e0, prepareProcess
+P_Bitmap	0xc	code**	e2mfc	4	dump
+P_Bitmap	0x10	undefined***	e2mfc	3	P_Bitmap, ~P_Bitmap
+P_Bitmap	0x80	float*	e2mfc	1	executeAlways
+P_Bitmap	0x84	float*	e2mfc	1	executeAlways
+P_Bitmap	0x88	float*	e2mfc	1	executeAlways
+P_Bitmap	0x90	float*	e2mfc	1	executeAlways
+P_Bitmap	0x94	float*	e2mfc	1	executeAlways
+P_Bitmap	0x98	float*	e2mfc	1	executeAlways
+P_Bitmap	0x9c	float*	e2mfc	1	executeAlways
+P_Bitmap	0xa0	float*	e2mfc	1	executeAlways
+P_Bitmap	0xa4	float*	e2mfc	1	executeAlways
+P_Bitmap	0xa8	float*	e2mfc	1	executeAlways
+P_Bitmap	0xac	float*	e2mfc	1	executeAlways
+P_Bitmap	0xc0	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xc4	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xc8	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xcc	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xd0	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xd4	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xd8	float*	e2mfc	1	calculateBoundingVolumes
+P_Bitmap	0xe0	P_BaseObject*	e2mfc	2	executeAlways
+P_Bitmap	0xe0	ushort*	e2mfc	3	P_Bitmap, isInsideViewVolume
+P_Bitmap	0xe1	byte[]	e2mfc	2	calculateBoundingVolumes
+P_Bitmap	0x138	byte[]	e2mfc	1	P_Bitmap
+P_Bitmap	0x140	undefined***	e2mfc	3	P_Bitmap, ~P_Bitmap
+P_Bitmap	0x144	float*	e2mfc	3	calculateBoundingVolumes, executeAlways
+P_Bitmap	0x148	float*	e2mfc	3	calculateBoundingVolumes, executeAlways
+P_Bitmap	0x14c	float*	e2mfc	2	executeAlways
+P_Bitmap	0x160	ReferencePoint*	e2mfc	1	P_Bitmap
+P_Bitmap	0x160	undefined4*	e2mfc	1	executeAlways
+P_Bitmap	0x178	byte[]	e2mfc	1	dump
+P_Bitmap	0x184	P_Material**	e2mfc	2	P_Bitmap, executeAlways
+P_Bitmap	0x188	P_BaseObject*	e2mfc	1	executeAlways
+P_Bitmap	0x188	byte[]	e2mfc	5	P_Bitmap, copyContents, isZooming, setZoom
+P_BitmapInterface	0x4	float*	e2mfc	2	dump, setSize
+P_BitmapInterface	0x4	undefined4*	e2mfc	6	P_BitmapInterface, copyContents
+P_BitmapInterface	0x8	float*	e2mfc	2	dump, setSize
+P_BitmapInterface	0x8	undefined4*	e2mfc	4	P_BitmapInterface, copyContents
+P_BitmapInterface	0xc	float*	e2mfc	1	getZAngle
+P_BitmapInterface	0xc	undefined4*	e2mfc	3	P_BitmapInterface, copyContents
+P_BitmapInterface	0x10	undefined4*	e2mfc	3	copyContents, setColor
+P_BitmapInterface	0x14	undefined4*	e2mfc	6	P_BitmapInterface, copyContents, setColor
+P_BitmapInterface	0x18	undefined4*	e2mfc	6	P_BitmapInterface, copyContents, setColor
+P_BitmapInterface	0x1c	undefined4*	e2mfc	5	P_BitmapInterface, copyContents, setColor
+P_BitmapInterface	0x20	ReferencePoint*	e2mfc	1	setReferencePoint
+P_BitmapInterface	0x20	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, dump
+P_BitmapInterface	0x24	float*	e2mfc	1	dump
+P_BitmapInterface	0x24	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV0
+P_BitmapInterface	0x28	float*	e2mfc	1	dump
+P_BitmapInterface	0x28	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV0
+P_BitmapInterface	0x2c	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV1
+P_BitmapInterface	0x30	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV0
+P_BitmapInterface	0x34	float*	e2mfc	1	dump
+P_BitmapInterface	0x34	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV1
+P_BitmapInterface	0x38	float*	e2mfc	1	dump
+P_BitmapInterface	0x38	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV1
+P_BitmapInterface	0x3c	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV0
+P_BitmapInterface	0x40	undefined4*	e2mfc	4	P_BitmapInterface, copyContents, setUV1
+P_BitmapInterface	0x44	P_Material**	e2mfc	2	getMaterial, setMaterial
+P_BitmapInterface	0x44	undefined4*	e2mfc	3	P_BitmapInterface, copyContents
+P_Buffer	0x4	P_BaseObject**	e2mfc	1	addParticle
+P_Buffer	0x4	uint*	driver,e2mfc	5	FUN_10018f30, construct, getMaximumCount, reallocate
+P_Buffer	0x4	undefined4*	e2mfc	6	construct, reallocate
+P_Buffer	0x8	int*	e2mfc	1	addParticle
+P_Buffer	0x8	uint*	e2mfc	1	construct
+P_Buffer	0x8	undefined4*	e2mfc	2	construct
+P_Buffer	0xc	uint*	driver	2	FUN_1001b290, process
+P_Buffer	0xc	undefined4*	e2mfc	6	P_Buffer, construct
+P_Buffer	0x10	undefined4*	e2mfc	6	P_Buffer, construct
+P_Buffer	0x14	int*	e2mfc	1	hasDataChanged
+P_Buffer	0x14	undefined4*	e2mfc	6	P_Buffer, construct, lock
+P_Buffer	0x18	int*	e2mfc	1	hasDataChanged
+P_Buffer	0x18	undefined4*	e2mfc	6	P_Buffer, construct, lock
+P_Buffer	0x1c	undefined4*	driver,e2mfc	9	FUN_10019400, P_Buffer, construct, invalidateDeviceDependent, process, reallocate
+P_Buffer	0x20	undefined4*	driver,e2mfc	9	FUN_10019400, P_Buffer, construct, invalidateDeviceDependent, process, reallocate
+P_Buffer	0x24	byte[]	e2mfc	3	isLocked, lock, unlock
+P_Buffer	0x25	byte[]	driver,e2mfc	6	FUN_10018f30, construct, destruct, isConstructed
+P_Buffer	0x26	P_CPUDriver**	e2mfc	2	P_Buffer, getCPUDriver
+P_Buffer	0x26	undefined4*	e2mfc	2	P_Buffer
+P_Buffer	0x2c	int*	driver	4	FUN_1001b290, FUN_1001c9f0, process
+P_Buffer	0x7c	byte[]	driver	4	FUN_1001b290, process
+P_CPUDriver	0x40	uint*	e2mfc	1	render
+P_Camera	0x4	float*	e2mfc	4	executeAlways, prepare
+P_Camera	0x4	undefined4*	e2mfc	2	prepare, setUserClippingPlanes
+P_Camera	0x8	float*	e2mfc	4	executeAlways, prepare
+P_Camera	0x8	undefined4*	e2mfc	2	prepare, setUserClippingPlanes
+P_Camera	0xc	code**	e2mfc	4	dump
+P_Camera	0xc	float*	e2mfc	4	executeAlways, prepare
+P_Camera	0x10	float*	e2mfc	1	executeAlways
+P_Camera	0x10	undefined***	e2mfc	3	P_Camera, ~P_Camera
+P_Camera	0x14	float*	e2mfc	1	executeAlways
+P_Camera	0x18	float*	e2mfc	1	executeAlways
+P_Camera	0x1c	float*	e2mfc	1	executeAlways
+P_Camera	0x20	float*	e2mfc	1	executeAlways
+P_Camera	0x5c	float*	e2mfc	1	executeAlways
+P_Camera	0x60	float*	e2mfc	12	drawCenter, executeAlways, prepare
+P_Camera	0x60	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x64	float*	e2mfc	12	drawCenter, executeAlways, prepare
+P_Camera	0x64	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x68	float*	e2mfc	12	drawCenter, executeAlways, prepare
+P_Camera	0x68	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x6c	float*	e2mfc	12	drawCenter, executeAlways, prepare
+P_Camera	0x6c	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x70	float*	e2mfc	12	drawCenter, executeAlways, prepare
+P_Camera	0x70	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x74	float*	e2mfc	13	drawCenter, executeAlways, prepare
+P_Camera	0x74	uint*	e2mfc	1	prepare
+P_Camera	0x74	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x78	float*	e2mfc	13	drawCenter, executeAlways, prepare
+P_Camera	0x78	uint*	e2mfc	1	prepare
+P_Camera	0x78	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x7c	float*	e2mfc	13	drawCenter, executeAlways, prepare
+P_Camera	0x7c	uint*	e2mfc	1	prepare
+P_Camera	0x7c	undefined4*	driver	2	FUN_10019400, process
+P_Camera	0x80	float*	e2mfc	7	drawCenter, executeAlways, prepare
+P_Camera	0x80	undefined4*	e2mfc	1	prepare
+P_Camera	0x84	float*	e2mfc	10	drawCenter, executeAlways, prepare
+P_Camera	0x84	undefined4*	e2mfc	1	prepare
+P_Camera	0x88	float*	e2mfc	10	drawCenter, executeAlways, prepare
+P_Camera	0x88	undefined4*	e2mfc	1	prepare
+P_Camera	0xe0	P_BaseObject*	e2mfc	4	drawCenter
+P_Camera	0xe0	byte[]	driver,e2mfc	24	FUN_10019400, executeAlways, getScreenRect, prepare, process, setBackPlane ...
+P_Camera	0xe0	ushort*	driver,e2mfc	5	FUN_10014ca0, P_Camera, prepare
+P_Camera	0x110	float*	e2mfc	6	executeAlways, setFOV, validate
+P_Camera	0x110	undefined4*	e2mfc	4	P_Camera, copyContents, setFOV
+P_Camera	0x114	undefined4*	e2mfc	2	copyContents
+P_Camera	0x118	undefined4*	e2mfc	5	P_Camera, copyContents, prepare
+P_Camera	0x11c	undefined4*	e2mfc	5	P_Camera, copyContents, prepare
+P_Camera	0x120	undefined4*	e2mfc	4	P_Camera, copyContents, prepare
+P_Camera	0x124	undefined4*	e2mfc	5	P_Camera, copyContents, prepare
+P_Camera	0x128	float*	e2mfc	1	prepare
+P_Camera	0x128	undefined4*	e2mfc	4	P_Camera, copyContents, prepare
+P_Camera	0x12c	undefined4*	e2mfc	5	P_Camera, copyContents, prepare
+P_Camera	0x130	undefined4*	e2mfc	4	P_Camera, copyContents, prepare
+P_Camera	0x134	undefined4*	e2mfc	4	copyContents, prepare
+P_Camera	0x138	undefined4*	e2mfc	4	copyContents, prepare
+P_Camera	0x13c	undefined4*	e2mfc	4	copyContents, prepare
+P_Camera	0x140	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x144	float*	e2mfc	1	prepare
+P_Camera	0x144	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x148	float*	e2mfc	1	prepare
+P_Camera	0x148	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x14c	undefined4*	e2mfc	4	copyContents, prepare
+P_Camera	0x150	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x154	float*	e2mfc	1	prepare
+P_Camera	0x154	undefined4*	e2mfc	2	copyContents
+P_Camera	0x158	undefined4*	e2mfc	4	P_Camera, copyContents, prepare
+P_Camera	0x15c	undefined4*	e2mfc	4	P_Camera, copyContents, prepare
+P_Camera	0x160	undefined4*	e2mfc	4	P_Camera, copyContents, prepare
+P_Camera	0x164	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x168	float*	e2mfc	1	prepare
+P_Camera	0x168	undefined4*	e2mfc	2	copyContents
+P_Camera	0x16c	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x170	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x174	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x178	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x17c	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x180	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x184	float*	e2mfc	1	prepare
+P_Camera	0x184	undefined4*	e2mfc	2	copyContents
+P_Camera	0x188	P_Camera**	e2mfc	1	prepare
+P_Camera	0x188	undefined4*	e2mfc	2	copyContents
+P_Camera	0x18c	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x190	undefined4*	e2mfc	3	copyContents, prepare
+P_Camera	0x194	float*	e2mfc	1	prepare
+P_Camera	0x198	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x19c	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1a0	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1a4	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1a8	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1ac	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1b0	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1b4	float*	e2mfc	1	dump
+P_Camera	0x1b4	undefined4*	e2mfc	3	P_Camera, prepare
+P_Camera	0x1b8	float*	e2mfc	2	dump, prepare
+P_Camera	0x1b8	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1bc	float*	e2mfc	2	dump, prepare
+P_Camera	0x1bc	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1c0	float*	e2mfc	1	dump
+P_Camera	0x1c0	undefined4*	e2mfc	4	P_Camera, prepare
+P_Camera	0x1c4	float*	e2mfc	15	dump, executeAlways, getScreenRect, prepare, validate
+P_Camera	0x1c4	int**	e2mfc	1	prepare
+P_Camera	0x1c4	undefined4*	e2mfc	5	P_Camera, copyContents
+P_Camera	0x1c8	float*	e2mfc	11	dump, executeAlways, getScreenRect, prepare, validate
+P_Camera	0x1c8	undefined4*	e2mfc	5	P_Camera, copyContents
+P_Camera	0x1cc	float*	e2mfc	15	executeAlways, getScreenRect, prepare, validate
+P_Camera	0x1cc	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1d0	float*	e2mfc	10	executeAlways, getScreenRect, prepare, validate
+P_Camera	0x1d0	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1d4	P_Camera**	e2mfc	2	executeAlways
+P_Camera	0x1d4	float*	e2mfc	14	drawViewport, executeAlways, prepare, setBackPlane, setFrontPlane
+P_Camera	0x1d4	float**	e2mfc	1	executeAlways
+P_Camera	0x1d4	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1d8	float*	e2mfc	12	drawViewport, executeAlways, prepare, setBackPlane
+P_Camera	0x1d8	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1dc	float*	e2mfc	4	getScreenRect, prepare
+P_Camera	0x1dc	int**	e2mfc	1	prepare
+P_Camera	0x1dc	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1e0	float*	e2mfc	4	getScreenRect, prepare
+P_Camera	0x1e0	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1e4	float*	e2mfc	5	getScreenRect, prepare
+P_Camera	0x1e4	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1e8	float*	e2mfc	4	getScreenRect, prepare
+P_Camera	0x1e8	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x1ec	byte[]	e2mfc	7	P_Camera, copyContents, getScreenRect, prepare
+P_Camera	0x1ed	byte[]	e2mfc	4	P_Camera, copyContents, usesGuardBandClipping
+P_Camera	0x1f0	int*	e2mfc	2	getScreenRect
+P_Camera	0x1f4	int*	e2mfc	2	getScreenRect
+P_Camera	0x1f8	int*	e2mfc	2	getScreenRect
+P_Camera	0x1fc	int*	e2mfc	2	getScreenRect
+P_Camera	0x200	float*	e2mfc	2	prepare, validate
+P_Camera	0x200	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x204	float*	e2mfc	2	prepare, validate
+P_Camera	0x204	undefined4*	e2mfc	3	P_Camera
+P_Camera	0x208	undefined4**	e2mfc	1	prepare
+P_Camera	0x218	float*	e2mfc	1	prepare
+P_Camera	0x21c	float*	e2mfc	1	prepare
+P_Camera	0x220	float*	e2mfc	1	prepare
+P_Camera	0x224	undefined4**	e2mfc	1	prepare
+P_Camera	0x234	float*	e2mfc	1	prepare
+P_Camera	0x238	float*	e2mfc	1	prepare
+P_Camera	0x23c	float*	e2mfc	1	prepare
+P_Camera	0x240	undefined4**	e2mfc	1	prepare
+P_Camera	0x250	undefined4*	e2mfc	1	prepare
+P_Camera	0x254	undefined4*	e2mfc	1	prepare
+P_Camera	0x258	undefined4*	e2mfc	1	prepare
+P_Camera	0x25c	undefined4**	e2mfc	1	prepare
+P_Camera	0x26c	undefined4*	e2mfc	1	prepare
+P_Camera	0x270	undefined4*	e2mfc	1	prepare
+P_Camera	0x274	undefined4*	e2mfc	1	prepare
+P_Camera	0x278	undefined4**	e2mfc	1	prepare
+P_Camera	0x288	undefined4*	e2mfc	1	prepare
+P_Camera	0x28c	undefined4*	e2mfc	1	prepare
+P_Camera	0x290	undefined4*	e2mfc	1	prepare
+P_Camera	0x294	undefined4**	e2mfc	1	prepare
+P_Camera	0x2a4	undefined4*	e2mfc	1	prepare
+P_Camera	0x2a8	undefined4*	e2mfc	1	prepare
+P_Camera	0x2ac	undefined4*	e2mfc	1	prepare
+P_Camera	0x2b0	undefined4**	e2mfc	1	prepare
+P_Camera	0x2c0	undefined4*	e2mfc	1	prepare
+P_Camera	0x2c4	undefined4*	e2mfc	1	prepare
+P_Camera	0x2c8	undefined4*	e2mfc	1	prepare
+P_Camera	0x2cc	undefined4**	e2mfc	1	prepare
+P_Camera	0x2dc	undefined4*	e2mfc	1	prepare
+P_Camera	0x2e0	undefined4*	e2mfc	1	prepare
+P_Camera	0x2e4	undefined4*	e2mfc	1	prepare
+P_Camera	0x2e8	undefined4**	e2mfc	1	prepare
+P_Camera	0x2f8	undefined4*	e2mfc	1	prepare
+P_Camera	0x2fc	undefined4*	e2mfc	1	prepare
+P_Camera	0x300	undefined4*	e2mfc	1	prepare
+P_Camera	0x304	undefined4**	e2mfc	1	prepare
+P_Camera	0x314	undefined4*	e2mfc	1	prepare
+P_Camera	0x318	undefined4*	e2mfc	1	prepare
+P_Camera	0x31c	undefined4*	e2mfc	1	prepare
+P_Camera	0x3c8	float*	e2mfc	1	prepare
+P_Camera	0x474	int*	e2mfc	5	copyContents, prepare
+P_Camera	0x474	undefined4*	e2mfc	1	P_Camera
+P_Camera	0x478	byte[]	e2mfc	6	P_Camera, copyContents, isInsideViewVolume, prepare
+P_CollisionBuffer	0x4	int*	e2mfc	3	add, relocate
+P_CollisionBuffer	0x4	undefined4*	e2mfc	1	P_CollisionBuffer
+P_CollisionBuffer	0x8	Entry**	e2mfc	1	sort
+P_CollisionBuffer	0x8	int*	e2mfc	16	add, sort
+P_CollisionBuffer	0x8	undefined4*	e2mfc	2	P_CollisionBuffer, relocate
+P_CollisionBuffer	0x8	void**	e2mfc	3	relocate, ~P_CollisionBuffer
+P_CollisionBuffer	0xc	Entry**	e2mfc	2	collide, collideLight
+P_CollisionBuffer	0xc	int*	e2mfc	6	collide, collideLight, removeFromBuffer
+P_CollisionBuffer	0xc	undefined4*	e2mfc	3	P_CollisionBuffer, execute, removeFromBuffer
+P_CollisionBuffer	0x10	Entry**	e2mfc	4	collide, collideLight
+P_CollisionBuffer	0x10	int*	e2mfc	6	collide, collideLight, removeFromBuffer
+P_CollisionBuffer	0x10	undefined4*	e2mfc	5	P_CollisionBuffer, collide, collideLight, execute, removeFromBuffer
+P_D3D	0x14	int*	driver	1	DRV_setFullscreen
+P_D3D	0x18	int*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x1c	P_DisplayMode**	driver	6	DRV_allocateMap
+P_D3D	0x1c	int*	driver	8	DRV_allocateMap, DRV_setFullscreen
+P_D3D	0x20	uint*	driver	1	DRV_setFullscreen
+P_D3D	0x24	byte[]	driver	2	DRV_setFillMode, DRV_setRenderTarget
+P_D3D	0x28	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x2c	byte[]	driver	1	DRV_setFullscreen
+P_D3D	0x2d	byte[]	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x54	int*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xa0	undefined4*	driver	5	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xcc	P_D3D**	driver	2	FUN_10026b30
+P_D3D	0xcc	int*	driver	1	P_D3D
+P_D3D	0xcc	uint*	driver	1	P_D3D
+P_D3D	0xcc	undefined4*	driver	10	DRV_setFullscreen, DRV_setWindow, FUN_10026b30, P_D3D
+P_D3D	0xcc	void**	driver	2	FUN_10026b30
+P_D3D	0xd0	int*	driver	2	DRV_deallocateMap, resetDriver
+P_D3D	0xd0	int**	driver	54	DRV_addToTextureMemory, DRV_allocateMap, DRV_beginScene, DRV_clearTextureMemory, DRV_createPixelShader, DRV_createVertexShader ...
+P_D3D	0xd0	undefined4*	driver	2	DRV_freeMode, P_D3D
+P_D3D	0xd4	undefined4*	driver	2	DRV_setRenderTarget, P_D3D
+P_D3D	0xd8	uint*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xdc	uint*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xe0	_D3DFORMAT*	driver	1	DRV_getBackBuffer
+P_D3D	0xe0	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xe4	int*	driver	1	DRV_setFullscreen
+P_D3D	0xe4	undefined4*	driver	1	DRV_setWindow
+P_D3D	0xe8	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xec	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xf0	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xf4	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xf8	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0xfc	undefined4*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x100	uint*	driver	2	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x104	uint*	driver	1	DRV_setFullscreen
+P_D3D	0x104	undefined4*	driver	1	DRV_setWindow
+P_D3D	0x108	undefined4*	driver	4	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x10c	undefined4*	driver	14	DRV_setFullscreen, DRV_setWindow
+P_D3D	0x110	int*	driver	9	DRV_allocateMap, DRV_createPixelShader, DRV_createVertexShader, DRV_setFillMode, DRV_setFullscreen, DRV_setRenderTarget
+P_D3D	0x110	undefined4*	driver	3	DRV_deinit, DRV_init, P_D3D
+P_D3D	0x114	byte[]	driver	2	P_D3D
+P_D3D	0x118	P_D3DVertexBufferManager**	driver	1	getVBManager
+P_D3D	0x118	int*	driver	2	DRV_endScene, P_D3D
+P_D3D	0x118	undefined4*	driver	2	P_D3D, ~P_D3D
+P_D3D	0x118	undefined4**	driver	2	~P_D3D
+P_D3D	0x11c	P_D3DIndexBufferManager**	driver	1	getIBManager
+P_D3D	0x11c	int*	driver	2	DRV_endScene, P_D3D
+P_D3D	0x11c	undefined4*	driver	2	P_D3D, ~P_D3D
+P_D3D	0x11c	undefined4**	driver	2	~P_D3D
+P_D3D	0x120	byte[]	driver	1	DRV_beginScene
+P_D3D	0x121	byte[]	driver	3	DRV_beginScene, DRV_endScene
+P_D3DDDIndexBuffer	0x2a	undefined4*	driver	3	FUN_10016ca0, FUN_100172e0
+P_D3DDDIndexBuffer	0x2e	int*	driver	2	getIndex, setIndex
+P_D3DDDIndexBuffer	0x2e	ushort**	driver	1	getIndexAddress
+P_D3DDDVertexBuffer	0xc	uint*	driver	1	getWeight
+P_D3DDDVertexBuffer	0x2e	int*	driver	20	getAlpha, getDiffuseAddress, getDiffuseRGB, getDiffuseRGBA, getFog, getMatrixIndexAddress ...
+P_D3DDDVertexBuffer	0x2e	uchar**	driver	2	getPositionAddress, getVertexAddress
+P_D3DDDVertexBuffer	0x32	ulong*	driver	1	getFVF
+P_D3DDDVertexBuffer	0x36	ushort*	driver	13	getAlpha, getDiffuseRGB, getDiffuseRGBA, getFog, getPosition, getSpecularRGB ...
+P_D3DDDVertexBuffer	0x38	byte[]	driver	2	getNormalAddress, getVertexNormal
+P_D3DDDVertexBuffer	0x39	byte[]	driver	5	getAlpha, getDiffuseAddress, getDiffuseRGB, getDiffuseRGBA, setAlpha
+P_D3DDDVertexBuffer	0x3a	byte[]	driver	5	getFog, getSpecularAddress, getSpecularRGB, getSpecularRGBA, setFog
+P_D3DDDVertexBuffer	0x3b	byte[]	driver	2	getWeight, getWeightAddress
+P_D3DDDVertexBuffer	0x3c	byte[]	driver	1	getMatrixIndexAddress
+P_D3DDDVertexBuffer	0x3d	byte[]	driver	1	getVSVectorAddress
+P_D3DIndexBufferManager	0x10	int*	driver	10	FUN_1000dfa0, deleteAll, dump, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x10	int**	driver	4	deleteAll, dump
+P_D3DIndexBufferManager	0x10	undefined4*	driver	8	FUN_1000dfa0, deleteAll, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x10	undefined4**	driver	14	FUN_1000dfa0, deleteAll, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x18	int*	driver	3	FUN_1000dfa0, deleteAll, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x18	undefined4*	driver	5	FUN_1000dfa0, deleteAll, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x28	int*	driver	7	FUN_1000dfa0, deleteAll, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x28	int**	driver	5	deleteAll, dump
+P_D3DIndexBufferManager	0x28	undefined4*	driver	6	FUN_1000dfa0, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x28	undefined4**	driver	9	FUN_1000dfa0, dump, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x30	int*	driver	2	FUN_1000dfa0, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x30	undefined4*	driver	4	FUN_1000dfa0, ~P_D3DIndexBufferManager
+P_D3DIndexBufferManager	0x34	int*	driver	3	getFreeCount, recycle
+P_D3DIndexBufferManager	0x34	undefined4*	driver	1	deleteAll
+P_D3DIndexBufferManager	0x38	int*	driver	1	getUsedCount
+P_D3DIndexBufferManager	0x38	undefined4*	driver	1	deleteAll
+P_D3DIndexBufferManager	0x3c	P_D3D**	driver	1	getDriver
+P_D3DLineBuffer	0x14	undefined4*	driver	2	setEndAlpha, setStartAlpha
+P_D3DLineBuffer	0x18	undefined4*	driver	2	setEndAlpha, setStartAlpha
+P_D3DLineBuffer	0x2c	int*	driver	12	getEndAlpha, getEndDiffuseRGB, getEndDiffuseRGBA, getEndPosition, getStartAlpha, getStartDiffuseRGB ...
+P_D3DLineBuffer	0x55	byte[]	driver	1	isDeviceDependentValidated
+P_D3DLineBuffer	0x76	byte[]	driver	1	isDeviceDependentValidated
+P_D3DMaterialInfo	0x1	byte[]	driver	1	verboseStages
+P_D3DMaterialInfo	0x4	P_MaterialInfo**	driver	8	FUN_10004750, validate
+P_D3DMaterialInfo	0x4	byte[]	driver	1	verboseStages
+P_D3DMaterialInfo	0x4	int*	driver	158	FUN_10004750, validate
+P_D3DMaterialInfo	0x8	int*	driver	51	FUN_10004750, FUN_10007780, validate
+P_D3DMaterialInfo	0x8	int**	driver	6	FUN_10004750, FUN_10007780, validate
+P_D3DMaterialInfo	0x8	undefined4*	driver	2	validate, verboseStages
+P_D3DMaterialInfo	0xc	undefined4*	driver	1	verboseStages
+P_D3DMaterialInfo	0x14	int*	driver	2	verboseStages
+P_D3DOutputPrimitive	0xc	CullingMode*	driver	6	FUN_10019400, FUN_1001b290, FUN_1001c9f0, process
+P_D3DOutputPrimitive	0xc	undefined4*	driver	2	FUN_10012c90, process
+P_D3DOutputPrimitive	0x10	undefined4*	driver	8	FUN_10012c90, FUN_10019400, FUN_1001b290, FUN_1001c9f0, process
+P_D3DOutputPrimitive	0x14	P_D3DDDVertexBuffer**	driver	1	recycleVertices
+P_D3DOutputPrimitive	0x14	P_DDVertexBuffer**	driver	1	getVertexBuffer
+P_D3DOutputPrimitive	0x14	int*	driver	2	containsData
+P_D3DOutputPrimitive	0x14	undefined4*	driver	1	recycleVertices
+P_D3DOutputPrimitive	0x18	P_D3DDDVertexBuffer**	driver	1	recycleClipperVertices
+P_D3DOutputPrimitive	0x18	int*	driver	2	containsData
+P_D3DOutputPrimitive	0x18	undefined4*	driver	1	recycleClipperVertices
+P_D3DOutputPrimitive	0x1c	P_D3DDDIndexBuffer**	driver	1	recycleIndices
+P_D3DOutputPrimitive	0x1c	P_DDIndexBuffer**	driver	1	getIndexBuffer
+P_D3DOutputPrimitive	0x1c	int*	driver	3	containsData, render
+P_D3DOutputPrimitive	0x1c	undefined4*	driver	1	recycleIndices
+P_D3DOutputPrimitive	0x20	byte[]	driver	2	recycleVertices
+P_D3DOutputPrimitive	0x21	byte[]	driver	2	recycleIndices
+P_D3DOutputPrimitive	0x22	byte[]	driver	8	recycleVertices, usesD3DClipping, usesD3DFogging, usesD3DLighting, usesD3DPipeline, usesD3DSoftwareProcessing ...
+P_D3DOutputPrimitive	0x23	uint*	driver	1	getD3DSkinningMatrices
+P_D3DOutputPrimitive	0x23	undefined4*	driver	1	recycleVertices
+P_D3DParticleBuffer	0x55	byte[]	driver	1	isDeviceDependentValidated
+P_D3DParticleBuffer	0x76	byte[]	driver	1	isDeviceDependentValidated
+P_D3DParticlePrimitive	0x18	float*	driver	1	process
+P_D3DParticlePrimitive	0x1c	float*	driver	1	process
+P_D3DParticlePrimitive	0x20	float*	driver	1	process
+P_D3DParticlePrimitive	0x24	float*	driver	1	process
+P_D3DParticlePrimitive	0x28	float*	driver	1	process
+P_D3DParticlePrimitive	0x2c	float*	driver	1	process
+P_D3DParticlePrimitive	0x30	float*	driver	1	process
+P_D3DParticlePrimitive	0x34	float*	driver	1	process
+P_D3DParticlePrimitive	0x44	undefined4*	driver	1	process
+P_D3DSkinMesh	0x20	undefined4*	driver	1	P_D3DSkinMesh
+P_D3DSkinMesh	0x24	undefined4*	driver	1	P_D3DSkinMesh
+P_D3DTriangleBuffer	0x55	byte[]	driver	1	isDeviceDependentValidated
+P_D3DTriangleBuffer	0x62	byte[]	driver	1	isDeviceDependentValidated
+P_D3DTriangleMesh	0x18	P_Buffer**	driver	2	preload
+P_D3DTriangleMesh	0x1c	P_Buffer**	driver	2	preload
+P_D3DTriangleMesh	0x24	byte[]	driver	1	preload
+P_D3DVertexBuffer	0x10	uint*	driver	4	getVSVector1, getVSVector2, getVSVector3, getVSVector4
+P_D3DVertexBuffer	0x14	uint*	driver	4	setAlpha, setFog
+P_D3DVertexBuffer	0x2c	int*	driver	1	getPosition
+P_D3DVertexBuffer	0x30	int*	driver	1	getVertexNormal
+P_D3DVertexBuffer	0x34	int*	driver	5	getAlpha, getDiffuseRGB, getDiffuseRGBA, setAlpha
+P_D3DVertexBuffer	0x38	int*	driver	5	getFog, getSpecularRGB, getSpecularRGBA, setFog
+P_D3DVertexBuffer	0x6c	int*	driver	1	getVSVector1
+P_D3DVertexBuffer	0x70	int*	driver	1	getVSVector2
+P_D3DVertexBuffer	0x74	int*	driver	1	getVSVector3
+P_D3DVertexBuffer	0x78	int*	driver	1	getVSVector4
+P_D3DVertexBuffer	0xa2	byte[]	driver	1	isDeviceDependentValidated
+P_D3DVertexBuffer	0xc3	byte[]	driver	1	isDeviceDependentValidated
+P_D3DVertexBufferManager	0x10	int*	driver	10	FUN_1001ea20, deleteAll, dump, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x10	int**	driver	4	deleteAll, dump
+P_D3DVertexBufferManager	0x10	undefined4*	driver	8	FUN_1001ea20, deleteAll, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x10	undefined4**	driver	14	FUN_1001ea20, deleteAll, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x18	int*	driver	3	FUN_1001ea20, deleteAll, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x18	undefined4*	driver	5	FUN_1001ea20, deleteAll, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x28	int*	driver	7	FUN_1001ea20, deleteAll, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x28	int**	driver	5	deleteAll, dump
+P_D3DVertexBufferManager	0x28	undefined4*	driver	6	FUN_1001ea20, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x28	undefined4**	driver	9	FUN_1001ea20, dump, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x30	int*	driver	2	FUN_1001ea20, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x30	undefined4*	driver	4	FUN_1001ea20, ~P_D3DVertexBufferManager
+P_D3DVertexBufferManager	0x34	int*	driver	3	getFreeCount, recycle
+P_D3DVertexBufferManager	0x34	undefined4*	driver	1	deleteAll
+P_D3DVertexBufferManager	0x38	int*	driver	1	getUsedCount
+P_D3DVertexBufferManager	0x38	undefined4*	driver	1	deleteAll
+P_D3DVertexBufferManager	0x3c	P_D3D**	driver	1	getDriver
+P_D3DVirtualObject	0x4	P_BaseObject**	driver	4	prepareProcess, prepareSpotLight
+P_D3DVirtualObject	0x4	int*	driver	2	prepareSpotLight
+P_D3DVirtualObject	0x4	int**	driver	1	prepareProcess
+P_D3DVirtualObject	0xc	float*	driver	8	prepareProcess
+P_D3DVirtualObject	0xc	undefined4*	driver	1	prepareProcess
+P_D3DVirtualObject	0x10	float*	driver	8	prepareProcess
+P_D3DVirtualObject	0x10	undefined4*	driver	1	prepareProcess
+P_D3DVirtualObject	0x14	float*	driver	1	prepareProcess
+P_D3DVirtualObject	0x18	float*	driver	1	prepareProcess
+P_D3DVirtualObject	0x1c	float*	driver	1	prepareProcess
+P_D3DVirtualObject	0x24	float**	driver	1	prepareProcess
+P_D3DVirtualObject	0x24	int*	driver	3	prepareSpotLight
+P_D3DVirtualObject	0x24	undefined4*	driver	3	prepareProcess, ~P_D3DVirtualObject
+P_D3DVirtualObject	0x24	void**	driver	1	~P_D3DVirtualObject
+P_D3DVirtualObject	0x28	code**	driver	1	prepareSpotLight
+P_D3DVirtualObject	0x28	float**	driver	1	prepareProcess
+P_D3DVirtualObject	0x28	int*	driver	2	prepareSpotLight
+P_D3DVirtualObject	0x28	undefined4*	driver	3	prepareProcess, ~P_D3DVirtualObject
+P_D3DVirtualObject	0x28	undefined4**	driver	1	prepareSpotLight
+P_D3DVirtualObject	0x28	void**	driver	1	~P_D3DVirtualObject
+P_D3DVirtualObject	0x2c	undefined4*	driver	1	~P_D3DVirtualObject
+P_D3DVirtualObject	0x30	byte[]	driver	1	prepareProcess
+P_D3DVirtualObject	0x31	byte[]	driver	2	prepareProcess, prepareSpotLight
+P_DeviceDependentPixelShader	0x4	undefined4*	driver	1	DRV_createPixelShader
+P_DeviceDependentVertexShader	0x4	undefined4*	driver	1	DRV_createVertexShader
+P_DeviceDependentVertexShader	0x8	undefined4*	driver	1	DRV_createVertexShader
+P_DeviceDependentVirtualObject	0x24	undefined4*	driver	2	FUN_100234a0
+P_DeviceDependentVirtualObject	0x24	void**	driver	1	FUN_100234a0
+P_DeviceDependentVirtualObject	0x28	undefined4*	driver	2	FUN_100234a0
+P_DeviceDependentVirtualObject	0x28	void**	driver	1	FUN_100234a0
+P_DeviceDependentVirtualObject	0x2c	undefined4*	driver	1	FUN_100234a0
+P_DirectionalLight	0xc	code**	e2mfc	4	dump
+P_DirectionalLight	0x10	undefined***	e2mfc	2	P_DirectionalLight, ~P_DirectionalLight
+P_DirectionalLight	0x110	int*	e2mfc	1	prepareProcessScene
+P_DirectionalLight	0x12c	float*	e2mfc	1	dump
+P_DirectionalLight	0x130	float*	e2mfc	1	dump
+P_DirectionalLight	0x134	float*	e2mfc	1	dump
+P_DirectionalLight	0x13c	undefined4*	e2mfc	1	P_DirectionalLight
+P_DirectionalLight	0x140	undefined4*	e2mfc	1	P_DirectionalLight
+P_DirectionalLight	0x144	undefined4*	e2mfc	1	P_DirectionalLight
+P_DisplayMode	0x8	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0xc	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x10	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x18	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x1c	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x20	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x28	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x2c	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x30	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x38	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x3c	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x40	undefined4*	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x44	uint*	driver	1	FUN_10026b30
+P_DisplayMode	0x48	int*	driver	1	FUN_10026b30
+P_DisplayMode	0x4c	uint*	driver	1	FUN_10026b30
+P_DisplayMode	0x50	uint*	driver	1	FUN_10026b30
+P_DisplayMode	0x54	uint*	driver	1	FUN_10026b30
+P_DisplayMode	0x58	byte[]	driver	1	FUN_10026b30
+P_DisplayMode	0x62	undefined***	e2mfc	1	P_DisplayMode
+P_DisplayMode	0x82	byte[]	e2mfc	1	P_DisplayMode
+P_Driver	0x10	uint*	driver	1	FUN_10028600
+P_Driver	0x14	int*	driver	1	FUN_10029210
+P_Driver	0x18	int*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0x1c	int*	driver	5	FUN_10028600, FUN_10029210
+P_Driver	0x20	uint*	driver	1	FUN_10029210
+P_Driver	0x24	byte[]	driver	2	FUN_10028600
+P_Driver	0x28	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0x2c	byte[]	driver	1	FUN_10029210
+P_Driver	0x2d	byte[]	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0x30	P_Map**	e2mfc	1	getRenderTarget
+P_Driver	0x48	P_HWAccelerationLevel**	e2mfc	1	getFirstHWAccelerationLevel
+P_Driver	0x54	int*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xa0	undefined4*	driver	5	FUN_10028d60, FUN_10029210
+P_Driver	0xcc	undefined4*	driver	5	FUN_10028d60, FUN_10029210
+P_Driver	0xd0	int*	driver	2	FUN_10028c20, FUN_100296f0
+P_Driver	0xd0	int**	driver	22	FUN_10028340, FUN_10028600, FUN_10028c20, FUN_100296a0, FUN_10029890, FUN_1002a420
+P_Driver	0xd0	undefined4*	driver	1	FUN_100296a0
+P_Driver	0xd4	int**	driver	1	FUN_10028c20
+P_Driver	0xd4	undefined4*	driver	1	FUN_10028c20
+P_Driver	0xd8	uint*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xdc	uint*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xe0	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xe4	int*	driver	1	FUN_10029210
+P_Driver	0xe4	undefined4*	driver	1	FUN_10028d60
+P_Driver	0xe8	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xec	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xf0	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xf4	int*	driver	1	FUN_1002a420
+P_Driver	0xf4	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xf8	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0xfc	undefined4*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0x100	uint*	driver	2	FUN_10028d60, FUN_10029210
+P_Driver	0x104	uint*	driver	1	FUN_10029210
+P_Driver	0x104	undefined4*	driver	1	FUN_10028d60
+P_Driver	0x108	undefined4*	driver	4	FUN_10028d60, FUN_10029210
+P_Driver	0x10c	undefined4*	driver	14	FUN_10028d60, FUN_10029210
+P_Driver	0x110	int*	driver	19	FUN_10014ca0, FUN_10028600, FUN_10029210
+P_Driver	0x118	undefined4*	driver	1	FUN_10026a60
+P_Driver	0x118	undefined4**	driver	2	FUN_10026a60
+P_Driver	0x11c	undefined4*	driver	1	FUN_10026a60
+P_Driver	0x11c	undefined4**	driver	2	FUN_10026a60
+P_Driver	0x120	byte[]	driver	3	FUN_10028340, FUN_10028600, FUN_10028c20
+P_Driver	0x121	byte[]	driver	1	FUN_10028340
+P_DriverCaps	0x4	byte[]	driver	10	FUN_100261f0, P_D3D
+P_DriverCaps	0x5	byte[]	driver	5	FUN_10014ca0, FUN_100261f0, P_D3D
+P_DriverCaps	0x6	byte[]	driver	2	FUN_100261f0, P_D3D
+P_DriverCaps	0x7	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x8	byte[]	driver	4	DRV_setGamma, FUN_10026b30, FUN_10029890
+P_DriverCaps	0x9	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0xa	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0xb	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0xc	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0xd	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0xe	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0xf	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x10	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x14	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x18	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x19	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x1a	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x1b	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x1c	byte[]	driver	4	DRV_allocateMap, FUN_10026b30, FUN_1002c950
+P_DriverCaps	0x1d	byte[]	driver	4	DRV_allocateMap, FUN_10026b30, FUN_1002c950
+P_DriverCaps	0x1e	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x1f	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x20	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x21	byte[]	driver,e2mfc	3	FUN_10026b30, usesGuardBandClipping
+P_DriverCaps	0x24	P_Camera**	e2mfc	1	prepare
+P_DriverCaps	0x24	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x28	float*	e2mfc	1	prepare
+P_DriverCaps	0x28	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x2c	float*	e2mfc	1	prepare
+P_DriverCaps	0x2c	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x30	float*	e2mfc	1	prepare
+P_DriverCaps	0x30	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x34	int*	driver	1	FUN_10026b30
+P_DriverCaps	0x34	uint*	driver	3	FUN_10026b30
+P_DriverCaps	0x34	uint**	e2mfc	2	getClosestTextureSize
+P_DriverCaps	0x34	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x38	int*	driver	1	FUN_10026b30
+P_DriverCaps	0x38	uint*	driver	3	FUN_10026b30
+P_DriverCaps	0x38	uint**	e2mfc	1	getClosestTextureSize
+P_DriverCaps	0x38	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x3c	uint**	e2mfc	2	getClosestTextureSize
+P_DriverCaps	0x3c	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x40	uint**	e2mfc	1	getClosestTextureSize
+P_DriverCaps	0x40	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x44	uint*	driver,e2mfc	3	FUN_10026b30, getClosestTextureSize
+P_DriverCaps	0x44	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x48	byte[]	driver,e2mfc	3	FUN_10026b30, getClosestTextureSize
+P_DriverCaps	0x49	byte[]	driver	10	FUN_100261f0, P_D3D
+P_DriverCaps	0x4c	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x4c	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x50	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x50	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x54	uint*	driver	1	FUN_10026b30
+P_DriverCaps	0x54	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x58	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x59	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x5a	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x5b	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x5c	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x5d	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x5e	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x5f	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x60	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x61	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x62	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x63	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x64	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x65	byte[]	driver	3	FUN_10026b30
+P_DriverCaps	0x66	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x67	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x68	byte[]	driver,e2mfc	8	FUN_10026b30, FUN_10029890
+P_DriverCaps	0x69	byte[]	driver,e2mfc	4	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x6a	byte[]	driver,e2mfc	4	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x6b	byte[]	driver,e2mfc	4	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x6c	byte[]	driver,e2mfc	4	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x6d	byte[]	driver,e2mfc	4	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x6e	byte[]	driver,e2mfc	4	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x6f	byte[]	driver,e2mfc	5	FUN_10026b30, FUN_10029350
+P_DriverCaps	0x70	byte[]	driver,e2mfc	8	FUN_10026b30, FUN_10029890
+P_DriverCaps	0x71	byte[]	driver,e2mfc	7	FUN_10026b30, FUN_10029890
+P_DriverCaps	0x72	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x73	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x74	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x75	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x76	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x77	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x78	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x79	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x7a	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x7b	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x7c	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x7d	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x7e	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x13c	int*	driver	3	FUN_10026b30
+P_DriverCaps	0x13c	undefined4*	e2mfc	1	P_DriverCaps
+P_DriverCaps	0x140	int*	driver	1	FUN_10026b30
+P_DriverCaps	0x140	undefined4*	e2mfc	1	P_DriverCaps
+P_DriverCaps	0x144	undefined4*	e2mfc	1	P_DriverCaps
+P_DriverCaps	0x148	byte[]	driver	1	FUN_10026b30
+P_DriverCaps	0x14c	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x150	undefined4*	driver	1	FUN_10026b30
+P_DriverCaps	0x154	undefined4*	driver	2	FUN_10026b30
+P_DriverCaps	0x158	undefined4*	driver	2	FUN_10026b30
+P_DriverCaps	0x15c	undefined4*	driver	2	FUN_10026b30
+P_DriverCaps	0x160	undefined4*	driver	2	FUN_10026b30
+P_DriverCaps	0x164	undefined4*	driver	3	FUN_10026b30
+P_DriverCaps	0x168	undefined4*	driver	3	FUN_10026b30
+P_DriverCaps	0x240	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x241	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x242	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x243	byte[]	driver	2	FUN_10026b30
+P_DriverCaps	0x244	byte[]	driver	2	FUN_10026b30
+P_DriverMap	0x4	undefined***	driver,e2mfc	3	DRV_createDriverMap, P_DriverMap, ~P_DriverMap
+P_DriverMap	0x24	byte[]	driver,e2mfc	2	DRV_createDriverMap, P_DriverMap
+P_DriverMap	0x30	undefined4*	driver	1	DRV_createDriverMap
+P_DriverMap	0x34	undefined4*	driver	1	DRV_createDriverMap
+P_Font	0x4	undefined4*	e2mfc	4	P_Font, validate
+P_Font	0x5	char**	e2mfc	1	validate
+P_Font	0x8	undefined4*	e2mfc	1	validate
+P_Font	0xc	undefined4*	e2mfc	1	validate
+P_Font	0x10	undefined4*	e2mfc	1	validate
+P_Font	0x19	int**	e2mfc	1	validate
+P_Font	0x1d	int*	e2mfc	1	validate
+P_Font	0x42	byte[]	e2mfc	7	P_Font, validate
+P_Font	0x44	P_Map**	e2mfc	3	validate, ~P_Font
+P_Font	0x44	int*	e2mfc	7	P_Font, validate
+P_Font	0x44	undefined4*	e2mfc	2	P_Font
+P_Font	0x48	P_Material**	e2mfc	10	validate
+P_Font	0x48	int**	e2mfc	1	validate
+P_Font	0x48	undefined4*	e2mfc	1	P_Font
+P_Font	0x48	undefined4**	e2mfc	2	~P_Font
+P_Font	0x4c	int*	e2mfc	6	getViewportSize, validate
+P_HWAccelerationLevel	0x18	undefined4*	driver	1	DRV_init
+P_LODObject	0x10	undefined***	e2mfc	3	P_LODObject, ~P_LODObject
+P_LODObject	0x80	float*	e2mfc	1	calculateLOD
+P_LODObject	0x84	float*	e2mfc	1	calculateLOD
+P_LODObject	0x88	float*	e2mfc	1	calculateLOD
+P_LODObject	0xe0	byte[]	e2mfc	1	calculateLOD
+P_LODObject	0xe0	ushort*	e2mfc	2	P_LODObject
+P_LODObject	0x110	int*	e2mfc	11	calculateLOD, getUsedLOD, getUsedLODObject, removeLODObject
+P_LODObject	0x110	undefined4*	e2mfc	3	P_LODObject, copyContents
+P_LODObject	0x114	int*	e2mfc	5	calculateLOD, forceOn, getForce, getForcedLOD
+P_LODObject	0x114	undefined4*	e2mfc	4	P_LODObject, copyContents, forceOff
+P_LODObject	0x118	int*	e2mfc	15	P_LODObject, calculateLOD, copyContents, deleteAllLODObjects, getLevelCount, getUsedLODObject ...
+P_LODObject	0x118	undefined4*	e2mfc	2	copyContents
+P_LODObject	0x11c	float**	e2mfc	1	calculateLOD
+P_LODObject	0x11c	int*	e2mfc	14	P_LODObject, calculateLOD, deleteAllLODObjects, getLODObject, getRange, getUsedLODObject ...
+P_LODObject	0x11c	void**	e2mfc	7	P_LODObject, copyContents, ~P_LODObject
+P_LayerArray	0x4	int*	e2mfc	13	insertLayer, isAssociative, removeLayer, setInfo, verbose
+P_LayerArray	0x4	uint*	driver	2	FUN_10004750, validate
+P_LayerArray	0x4	undefined4*	e2mfc	2	P_LayerArray, ~P_LayerArray
+P_LayerArray	0x4	void**	e2mfc	2	~P_LayerArray
+P_LayerArray	0x8	int*	e2mfc	5	insertLayer, removeLayer, verbose
+P_LayerArray	0x8	undefined4*	e2mfc	2	P_LayerArray, ~P_LayerArray
+P_LayerArray	0x8	undefined4**	e2mfc	1	insertLayer
+P_LayerArray	0xc	undefined4*	e2mfc	2	P_LayerArray, ~P_LayerArray
+P_LinePrimitive	0x14	P_Buffer**	e2mfc	7	addLine, executeAlways, ~P_3DLineObject
+P_LinePrimitive	0x14	P_ObjectContainer**	e2mfc	2	addLine, executeAlways
+P_LinePrimitive	0x14	int**	e2mfc	4	addLine
+P_Map	0x4	int*	driver,e2mfc	10	DRV_addToTextureMemory, DRV_allocateMap, DRV_deallocateMap, DRV_setRenderTarget, FUN_100175c0, FUN_10020370 ...
+P_Map	0x4	undefined**	driver	1	FUN_10028600
+P_Map	0x4	undefined4*	e2mfc	3	FUN_10020370, FUN_100209a0
+P_Map	0x4	undefined4**	e2mfc	2	FUN_100209a0
+P_Map	0x8	int*	driver,e2mfc	8	FUN_10020370, FUN_100209a0, FUN_10028600, FUN_10028c20, FUN_1002d7f0
+P_Map	0x8	undefined4*	e2mfc	8	FUN_10020370, FUN_100209a0, construct, validate
+P_Map	0x10	P_Map**	e2mfc	1	destruct
+P_Map	0x10	char**	e2mfc	1	construct
+P_Map	0x10	code**	e2mfc	2	FUN_10020370
+P_Map	0x10	int*	e2mfc	4	FUN_10020370, construct, ~P_Map
+P_Map	0x10	undefined4*	e2mfc	1	~P_Map
+P_Map	0x10	void**	e2mfc	4	FUN_10020370, destruct
+P_Map	0x14	int*	e2mfc	3	FUN_10020370, destruct
+P_Map	0x14	uint*	e2mfc	4	FUN_10020370, construct, destruct
+P_Map	0x14	undefined4*	e2mfc	1	~P_Map
+P_Map	0x18	undefined4*	e2mfc	1	~P_Map
+P_Map	0x20	P_Map**	e2mfc	1	destruct
+P_Map	0x20	char**	e2mfc	1	construct
+P_Map	0x20	code**	e2mfc	2	FUN_10020370
+P_Map	0x20	int*	e2mfc	5	FUN_10020370, construct, ~P_Map
+P_Map	0x20	undefined4*	e2mfc	5	P_Map, ~P_Map
+P_Map	0x20	void**	e2mfc	4	FUN_10020370, destruct
+P_Map	0x24	int*	e2mfc	3	FUN_10020370, destruct
+P_Map	0x24	uint*	e2mfc	4	FUN_10020370, construct, destruct
+P_Map	0x24	undefined4*	e2mfc	5	P_Map, ~P_Map
+P_Map	0x28	uint*	e2mfc	2	construct
+P_Map	0x28	undefined4*	e2mfc	5	P_Map, ~P_Map
+P_Map	0x31	int*	e2mfc	2	FUN_10020370
+P_Map	0x31	undefined4*	e2mfc	1	FUN_100209a0
+P_Map	0x3d	int*	e2mfc	1	FUN_10020370
+P_Map	0x45	int*	e2mfc	1	FUN_10020370
+P_Map	0x45	uint*	e2mfc	2	FUN_10020370
+P_Map	0x49	int*	e2mfc	3	FUN_10020370
+P_Map	0x49	uint*	e2mfc	2	FUN_10020370
+P_Map	0x51	byte[]	e2mfc	1	FUN_10020370
+P_Map	0x52	byte**	e2mfc	1	FUN_10020370
+P_Map	0x52	int*	e2mfc	1	FUN_10020370
+P_Map	0x66	int*	e2mfc	1	FUN_10020370
+P_Map	0x66	uint*	e2mfc	1	FUN_10020370
+P_Map	0x6a	int*	e2mfc	2	FUN_10020370
+P_Map	0x70	uint*	driver,e2mfc	10	DRV_allocateMap, FUN_10020370, FUN_1002c950
+P_Map	0x74	int*	driver,e2mfc	14	DRV_allocateMap, FUN_100209a0, FUN_1002c950, update
+P_Map	0x74	uint*	driver,e2mfc	6	DRV_allocateMap, FUN_10020370, FUN_100209a0, FUN_1002c950, executeAlways, setViewport
+P_Map	0x74	undefined4*	driver	4	DRV_allocateMap, FUN_10028600, FUN_1002c950
+P_Map	0x78	int*	driver	10	DRV_allocateMap, FUN_1002c950
+P_Map	0x78	uint*	e2mfc	4	FUN_10020370, FUN_100209a0, executeAlways, setViewport
+P_Map	0x78	undefined4*	driver,e2mfc	6	DRV_allocateMap, FUN_100209a0, FUN_10028600, FUN_1002c950, update
+P_Map	0x7c	int*	e2mfc	3	FUN_10020370
+P_Map	0x7c	undefined4*	e2mfc	1	FUN_10020370
+P_Map	0x80	int*	e2mfc	1	FUN_10020370
+P_Map	0x80	undefined4*	e2mfc	1	FUN_10020370
+P_Map	0x84	ColorFormat*	driver,e2mfc	3	DRV_allocateMap, FUN_1002c950, getTextureFormat
+P_Map	0x84	int*	e2mfc	1	FUN_10020370
+P_Map	0x84	undefined4*	e2mfc	2	construct
+P_Map	0x88	int*	e2mfc	1	getTextureFormat
+P_Map	0x8c	int*	driver,e2mfc	6	DRV_allocateMap, FUN_10020370, FUN_100209a0, FUN_1002c950
+P_Map	0x8c	undefined4*	driver,e2mfc	5	DRV_allocateMap, FUN_1002c950, getTextureFormat
+P_Map	0x90	int*	driver,e2mfc	17	DRV_allocateMap, FUN_100209a0, FUN_10028600, FUN_10028c20, FUN_1002c950, addToTextureMemory ...
+P_Map	0x9c	char**	e2mfc	3	construct
+P_Map	0x9c	int*	e2mfc	8	construct, ~P_Map
+P_Map	0x9c	undefined4*	e2mfc	7	P_Map, construct, ~P_Map
+P_Map	0xa0	uint*	e2mfc	3	construct
+P_Map	0xa0	undefined4*	e2mfc	7	P_Map, construct, ~P_Map
+P_Map	0xa4	uint*	e2mfc	6	construct
+P_Map	0xa4	undefined4*	e2mfc	7	P_Map, construct, ~P_Map
+P_Map	0xa8	undefined4*	driver	1	FUN_100175c0
+P_Map	0xac	int*	e2mfc	1	FUN_1002d7f0
+P_Map	0xac	uint*	driver	1	DRV_addToTextureMemory
+P_Map	0xac	undefined4*	e2mfc	2	FUN_10020370
+P_Map	0xb0	int*	driver,e2mfc	6	FUN_100175c0, FUN_1002d7f0, addUsageCount, getUsageCount
+P_Map	0xb0	undefined4*	e2mfc	2	FUN_1002d7f0, resetUsageCount
+P_Material	0x4	P_MaterialInfo**	driver,e2mfc	8	FUN_100175c0, FUN_10017f40, FUN_10018140, setPipelineVertexFormat, usesTextureProjection, usesTextureTransformation
+P_Material	0x4	int*	driver,e2mfc	36	FUN_10016ca0, FUN_100170e0, FUN_100172e0, FUN_100174e0, FUN_10024840, P_Material ...
+P_Material	0x4	undefined4**	e2mfc	2	P_Material, ~P_Material
+P_Material	0x4	void**	e2mfc	5	FUN_10024840, init, validate, validateAllMaterials
+P_Material	0xc	P_DirectionalLight**	e2mfc	1	P_Material
+P_Material	0xc	P_Material**	e2mfc	1	P_Material
+P_Material	0xc	int*	e2mfc	8	P_Material, getTexture, getTextureCount, init, setTexture
+P_Material	0xc	rs**	e2mfc	1	~P_Material
+P_Material	0xc	undefined4*	e2mfc	3	P_Material, ~P_Material
+P_Material	0xc	undefined4**	e2mfc	7	P_Material
+P_Material	0xc	void**	e2mfc	1	P_Material
+P_Material	0x10	int*	e2mfc	9	P_Material, getTextureCount, init
+P_Material	0x10	rs**	e2mfc	1	P_Material
+P_Material	0x10	uint*	e2mfc	1	init
+P_Material	0x10	undefined4*	e2mfc	4	P_Material, init, ~P_Material
+P_Material	0x10	undefined4**	e2mfc	8	P_Material, init
+P_Material	0x14	undefined4*	e2mfc	3	P_Material, ~P_Material
+P_Material	0x14	undefined4**	e2mfc	1	P_Material
+P_Material	0x18	FogSource*	e2mfc	4	P_Material, getFogSource, init, setFogSource
+P_Material	0x18	undefined4*	e2mfc	2	P_Material
+P_Material	0x1c	AlphaSource*	e2mfc	2	getAlphaSource, setAlphaSource
+P_Material	0x1c	undefined4*	e2mfc	4	P_Material, init
+P_Material	0x20	DiffuseSource*	e2mfc	2	getDiffuseSource, setDiffuseSource
+P_Material	0x20	undefined4*	e2mfc	10	P_Material, enableLighting, init, setLightingColorSource
+P_Material	0x24	SpecularSource*	e2mfc	1	setSpecularSource
+P_Material	0x24	undefined4*	e2mfc	11	P_Material, enableLighting, enableSpecular, init, setLightingColorSource
+P_Material	0x28	VertexNormalSource*	e2mfc	1	setVertexNormalSource
+P_Material	0x28	undefined4*	e2mfc	6	P_Material, enableLighting, init
+P_Material	0x2c	uint*	e2mfc	4	enableLighting, getLightingColorSource, setLightingColorSource
+P_Material	0x2c	undefined4*	e2mfc	5	P_Material, enableSpecular, init
+P_Material	0x30	byte[]	e2mfc	8	P_Material, enableLighting, enableSpecular, init, isLightingEnabled, setLightingColorSource
+P_Material	0x31	byte[]	e2mfc	8	P_Material, enableLighting, enableSpecular, init, isSpecularEnabled, setLightingColorSource
+P_Material	0x34	undefined4*	e2mfc	3	P_Material, init, setAmbientColor
+P_Material	0x38	undefined4*	e2mfc	9	P_Material, init, setAmbientColor
+P_Material	0x3c	undefined4*	e2mfc	9	P_Material, init, setAmbientColor
+P_Material	0x40	undefined4*	e2mfc	5	P_Material, setAmbientColor
+P_Material	0x44	undefined4*	e2mfc	6	P_Material, init, setDiffuseColor
+P_Material	0x48	undefined4*	e2mfc	8	P_Material, init, setDiffuseColor
+P_Material	0x4c	undefined4*	e2mfc	8	P_Material, init, setDiffuseColor
+P_Material	0x50	undefined4*	e2mfc	5	P_Material, setDiffuseColor
+P_Material	0x54	undefined4*	e2mfc	6	P_Material, init, setSpecularColor
+P_Material	0x58	undefined4*	e2mfc	8	P_Material, init, setSpecularColor
+P_Material	0x5c	undefined4*	e2mfc	8	P_Material, init, setSpecularColor
+P_Material	0x60	undefined4*	e2mfc	5	P_Material, setSpecularColor
+P_Material	0x64	undefined4*	e2mfc	4	P_Material, setEmissiveColor
+P_Material	0x68	undefined4*	e2mfc	8	P_Material, init, setEmissiveColor
+P_Material	0x6c	undefined4*	e2mfc	8	P_Material, init, setEmissiveColor
+P_Material	0x70	undefined4*	e2mfc	5	P_Material, setEmissiveColor
+P_Material	0x74	float*	e2mfc	1	setFogColor
+P_Material	0x74	undefined4*	e2mfc	6	P_Material, init, setFogColor
+P_Material	0x78	float*	e2mfc	1	setFogColor
+P_Material	0x78	undefined4*	e2mfc	8	P_Material, init, setFogColor
+P_Material	0x7c	float*	e2mfc	1	setFogColor
+P_Material	0x7c	undefined4*	e2mfc	8	P_Material, init, setFogColor
+P_Material	0x80	undefined4*	e2mfc	7	P_Material, init, setFogColor
+P_Material	0x84	float*	e2mfc	2	getSpecularExponent, setSpecularExponent
+P_Material	0x84	undefined4*	e2mfc	4	P_Material, init
+P_Material	0x88	ulong*	e2mfc	2	getFactor, setFactor
+P_Material	0x88	undefined4*	e2mfc	4	P_Material, init
+P_Material	0x8c	byte[]	e2mfc	6	P_Material, getAlphaReference, init, setAlphaReference
+P_Material	0x90	uint*	e2mfc	11	setPipelineVertexFormat
+P_Material	0x90	undefined4*	e2mfc	5	P_Material, setPipelineVertexFormat
+P_Material	0x94	undefined4*	e2mfc	4	P_Material, setPipelineVertexFormat
+P_Material	0x98	float*	e2mfc	2	getTesselation, setTesselation
+P_Material	0x98	undefined4*	e2mfc	4	P_Material, init
+P_Material	0x9c	uint*	e2mfc	2	getSortPriority, setSortPriority
+P_Material	0x9c	undefined4*	e2mfc	5	P_Material, init, validate
+P_Material	0xa0	float*	e2mfc	2	getDetailOffset, setDetailOffset
+P_Material	0xa0	undefined4*	e2mfc	4	P_Material, init
+P_Material	0xa4	CullingMode*	e2mfc	2	getBackfaceCullingMode, setBackfaceCullingMode
+P_Material	0xa4	undefined4*	e2mfc	4	P_Material, init
+P_Material	0xa8	DepthBufferMode*	e2mfc	2	getDepthBufferMode, setDepthBufferMode
+P_Material	0xa8	undefined4*	e2mfc	5	P_Material, init, validate
+P_Material	0xac	uint*	e2mfc	2	getUniqueID, render
+P_Material	0xb0	byte[]	driver,e2mfc	41	FUN_100175c0, FUN_10024840, P_Material, enableAlphaTest, enableFogging, enableLighting ...
+P_Material	0xbc	int*	e2mfc	2	P_Material, ~P_Material
+P_Material	0xcc	int*	e2mfc	3	P_Material, setPixelShaderFromFile, ~P_Material
+P_MaterialInfo	0x20	int*	driver	2	FUN_10004750, validate
+P_MaterialInfo	0x24	uint*	driver	10	FUN_10004750, FUN_10017f40, FUN_10018140, requestClipperVertices, requestVertices, validate
+P_MaterialInfo	0x2c	uint*	e2mfc	2	usesTextureProjection, usesTextureTransformation
+P_MaterialInfo	0x40	uint*	e2mfc	1	getUniqueID
+P_MipMapCallback	0xb4	undefined4*	e2mfc	1	setMipMapCallback
+P_ObjectContainer	0x4	undefined4*	e2mfc	1	P_ObjectContainer
+P_ObjectContainer	0x8	P_BaseObject**	e2mfc	1	setFirstChild
+P_ObjectContainer	0x8	undefined4*	e2mfc	1	P_ObjectContainer
+P_ObjectContainer	0xc	P_BaseObject**	e2mfc	2	getLastChild, setLastChild
+P_ObjectContainer	0xc	undefined4*	e2mfc	1	P_ObjectContainer
+P_ObjectContainer	0xe0	ushort*	e2mfc	2	FUN_1001c630
+P_ObjectContainer	0xec	P_ObjectContainer**	e2mfc	1	FUN_1001c630
+P_OutputPrimitive	0x4	P_BaseObject**	driver	3	FUN_10015ef0
+P_OutputPrimitive	0x4	P_VirtualObject**	driver	2	FUN_10015ef0
+P_OutputPrimitive	0x4	int*	driver	3	FUN_10015ef0
+P_OutputPrimitive	0x4	int**	driver	1	FUN_10015ef0
+P_OutputPrimitive	0xc	CullingMode*	e2mfc	1	getBackfaceCullingMode
+P_OutputPrimitive	0xc	int*	driver	1	FUN_10015ef0
+P_OutputPrimitive	0x10	Type*	e2mfc	2	getType, setType
+P_OutputPrimitive	0x14	int**	driver	2	FUN_10015ef0
+P_OutputPrimitive	0x1c	int*	driver	1	FUN_10016b30
+P_Particle	0x4	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_Particle	0x8	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_Particle	0xc	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_Particle	0x10	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_Particle	0x14	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_Particle	0x18	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_Particle	0x1c	undefined4*	e2mfc	3	FUN_10009950, FUN_1000c7e0
+P_ParticlePrimitive	0x18	undefined4*	e2mfc	4	P_ParticlePrimitive
+P_ParticlePrimitive	0x1c	undefined4*	e2mfc	2	P_ParticlePrimitive
+P_ParticlePrimitive	0x20	undefined4*	e2mfc	4	P_ParticlePrimitive
+P_ParticlePrimitive	0x24	undefined4*	e2mfc	4	P_ParticlePrimitive
+P_ParticlePrimitive	0x28	undefined4*	e2mfc	4	P_ParticlePrimitive
+P_ParticlePrimitive	0x2c	undefined4*	e2mfc	3	P_ParticlePrimitive
+P_ParticlePrimitive	0x30	undefined4*	e2mfc	3	P_ParticlePrimitive
+P_ParticlePrimitive	0x34	undefined4*	e2mfc	3	P_ParticlePrimitive
+P_ParticlePrimitive	0x38	undefined4*	e2mfc	3	P_ParticlePrimitive
+P_ParticlePrimitive	0x3c	undefined4*	e2mfc	3	P_ParticlePrimitive
+P_ParticlePrimitive	0x40	undefined4*	e2mfc	3	P_ParticlePrimitive
+P_ParticlePrimitive	0x44	P_Buffer**	e2mfc	2	addParticle
+P_ParticlePrimitive	0x44	P_ObjectContainer**	e2mfc	2	addParticle, baseallocate
+P_ParticlePrimitive	0x44	int**	e2mfc	1	addParticle
+P_ParticleSystemBase	0x10	undefined***	e2mfc	2	FUN_100096b0, ~P_ParticleSystemBase
+P_ParticleSystemBase	0x130	int*	e2mfc	1	dump
+P_ParticleSystemBase	0x140	int*	e2mfc	1	createParticle
+P_ParticleSystemBase	0x144	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x148	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x14c	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x150	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x154	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x158	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x15c	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x160	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x164	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x168	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x16c	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x170	undefined4*	e2mfc	1	beginParticleDump
+P_ParticleSystemBase	0x174	int*	e2mfc	7	createParticle, getFirstAliveParticle, killParticle
+P_ParticleSystemBase	0x174	undefined2*	e2mfc	1	createParticle
+P_ParticleSystemBase	0x174	undefined4*	e2mfc	3	dump, killParticle, reset
+P_ParticleSystemBase	0x178	int*	e2mfc	6	createParticle, killParticle
+P_ParticleSystemBase	0x178	undefined4*	e2mfc	2	killParticle, reset
+P_ParticleSystemBase	0x17c	int*	e2mfc	6	createParticle, killParticle
+P_ParticleSystemBase	0x17c	undefined2*	e2mfc	1	killParticle
+P_ParticleSystemBase	0x17c	undefined4*	e2mfc	1	reset
+P_ParticleSystemBase	0x180	int*	e2mfc	2	killParticle, reset
+P_ParticleSystemBase	0x180	undefined4*	e2mfc	3	createParticle, reset
+P_ParticleSystemBase	0x184	int*	e2mfc	11	createParticle, endParticleDump, killParticle
+P_ParticleSystemBase	0x184	undefined4*	e2mfc	1	reset
+P_ParticleSystemBase	0x188	undefined4*	e2mfc	1	dump
+P_ParticleSystemBase	0x18c	int*	e2mfc	8	addParticle, beginParticleDump, dump, endParticleDump
+P_ParticleSystemBase	0x18c	undefined4*	e2mfc	2	dump, ~P_ParticleSystemBase
+P_ParticleSystemBase	0x18c	void**	e2mfc	2	~P_ParticleSystemBase
+P_ParticleSystemBase	0x190	int*	e2mfc	3	beginParticleDump, dump, endParticleDump
+P_ParticleSystemBase	0x190	undefined4*	e2mfc	2	dump, ~P_ParticleSystemBase
+P_ParticleSystemBase	0x194	undefined4*	e2mfc	2	dump, ~P_ParticleSystemBase
+P_ParticleSystemBase	0x19c	int*	e2mfc	33	createParticle, getNextAliveParticle, killParticle, reset
+P_ParticleSystemBase	0x19c	undefined2**	e2mfc	1	reset
+P_ParticleSystemBase	0x19c	undefined4*	e2mfc	1	~P_ParticleSystemBase
+P_ParticleSystemBase	0x19c	void**	e2mfc	2	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1a0	int*	e2mfc	7	createParticle, reset
+P_ParticleSystemBase	0x1a0	undefined4*	e2mfc	1	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1a4	undefined4*	e2mfc	1	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1ac	int*	e2mfc	1	addParticle
+P_ParticleSystemBase	0x1ac	undefined4*	e2mfc	1	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1ac	void**	e2mfc	2	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1b0	undefined4*	e2mfc	1	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1b4	undefined4*	e2mfc	1	~P_ParticleSystemBase
+P_ParticleSystemBase	0x1bc	P_Particle**	e2mfc	1	FUN_100096b0
+P_ParticleSystemBase	0x1bc	undefined4*	e2mfc	1	FUN_100096b0
+P_ParticleSystemBase	0x1bc	void**	e2mfc	2	FUN_100096b0
+P_ParticleSystemBase	0x1c0	P_Particle**	e2mfc	1	FUN_100096b0
+P_ParticleSystemBase	0x1c0	undefined4*	e2mfc	1	FUN_100096b0
+P_ParticleSystemBase	0x1c4	undefined4*	e2mfc	1	FUN_100096b0
+P_PixelShader	0x8	int*	e2mfc	11	P_PixelShader, ~P_PixelShader
+P_PixelShader	0x8	undefined4*	e2mfc	2	P_PixelShader, ~P_PixelShader
+P_PixelShader	0xc	int*	e2mfc	5	P_PixelShader
+P_PixelShader	0xc	uint*	e2mfc	4	P_PixelShader
+P_PixelShader	0xc	undefined4*	e2mfc	2	P_PixelShader, ~P_PixelShader
+P_PixelShader	0x10	undefined4*	e2mfc	2	P_PixelShader, ~P_PixelShader
+P_PixelShader	0x14	undefined4*	e2mfc	1	P_PixelShader
+P_PixelShader	0x18	P_DeviceDependentPixelShader**	e2mfc	1	getDeviceDependent
+P_PixelShader	0x18	undefined4*	e2mfc	1	P_PixelShader
+P_PointLight	0xc	code**	e2mfc	4	dump
+P_PointLight	0x10	undefined***	e2mfc	3	P_PointLight, ~P_PointLight
+P_PointLight	0x110	int*	e2mfc	1	prepareProcessScene
+P_PointLight	0x12c	float*	e2mfc	1	dump
+P_PointLight	0x13c	float*	e2mfc	5	getAttenuation, getBoundingRadius, getFalloffRange, setFalloffRange
+P_PointLight	0x13c	undefined4*	e2mfc	4	P_PointLight, copyContents, setFalloffRange
+P_PointLight	0x140	undefined4*	e2mfc	7	P_PointLight, copyContents, getAttenuation, setFalloffCurve
+P_PointLight	0x144	float*	e2mfc	1	getAttenuation
+P_PointLight	0x144	undefined4*	e2mfc	6	P_PointLight, copyContents, setFalloffCurve
+P_PointLight	0x148	float*	e2mfc	1	getAttenuation
+P_PointLight	0x148	undefined4*	e2mfc	6	P_PointLight, copyContents, setFalloffCurve
+P_Primitive	0x4	P_CPUDriver**	e2mfc	1	getCPUDriver
+P_Primitive	0x8	int*	e2mfc	4	addReference, removeReference
+P_Primitive	0x10	byte[]	e2mfc	3	areBoundingVolumesValid, invalidateBoundingVolumes, setBoundingVolumesValid
+P_PrimitiveInstance	0x4	int**	e2mfc	9	render
+P_PrimitiveInstance	0x8	P_OutputPrimitive**	e2mfc	1	getOutputPrimitive
+P_PrimitiveInstance	0x8	undefined4*	driver	8	FUN_10012c90, FUN_10019400, FUN_1001b290, FUN_1001c9f0, process
+P_PrimitiveInstance	0xc	P_Material**	driver,e2mfc	13	FUN_10012c90, FUN_10016b30, FUN_10019400, FUN_1001b290, FUN_1001c9f0, process ...
+P_PrimitiveInstance	0x40	byte[]	driver,e2mfc	21	FUN_10019400, FUN_1001b290, FUN_1001c9f0, P_Bitmap, P_Sprite, P_Text ...
+P_PrimitiveInstance	0x41	byte[]	e2mfc	4	disable, enable, isEnabled, render
+P_Scene	0x10	undefined***	e2mfc	3	P_Scene, ~P_Scene
+P_Scene	0x28	P_BaseObject**	e2mfc	1	insertToCollisionBuffer
+P_Scene	0x28	P_VirtualObject**	e2mfc	4	linkVisible, render
+P_Scene	0x28	int*	e2mfc	1	linkVisible
+P_Scene	0x28	undefined4*	e2mfc	3	P_Scene, collide, render
+P_Scene	0x2c	P_VirtualObject**	e2mfc	2	linkVisible
+P_Scene	0x2c	int*	e2mfc	1	linkVisible
+P_Scene	0x2c	undefined4*	e2mfc	3	P_Scene, collide, render
+P_Scene	0x30	P_BaseObject**	e2mfc	1	render
+P_Scene	0x30	P_VirtualLight**	e2mfc	1	linkVisible
+P_Scene	0x30	int*	e2mfc	1	linkVisible
+P_Scene	0x30	int**	e2mfc	1	render
+P_Scene	0x30	undefined4*	e2mfc	3	P_Scene, collide, render
+P_Scene	0x34	P_VirtualLight**	e2mfc	2	linkVisible
+P_Scene	0x34	int*	e2mfc	1	linkVisible
+P_Scene	0x34	undefined4*	e2mfc	3	P_Scene, collide, render
+P_Scene	0x38	P_BaseObject**	e2mfc	2	render
+P_Scene	0x38	P_Camera**	e2mfc	3	getCamera, render
+P_Scene	0x38	int*	e2mfc	2	render
+P_Scene	0x38	undefined4*	e2mfc	3	P_Scene, render
+P_Scene	0x3c	P_VirtualObject**	e2mfc	2	render
+P_Scene	0x3c	int*	e2mfc	5	P_Scene, getLineWidth2D, render, setLineWidth2D
+P_Scene	0x3c	int**	e2mfc	2	render
+P_Scene	0x3c	uint*	e2mfc	1	render
+P_Scene	0x3c	undefined4*	e2mfc	1	render
+P_Scene	0x3c	undefined4**	e2mfc	2	~P_Scene
+P_Scene	0x40	P_VirtualObject**	e2mfc	2	render
+P_Scene	0x40	int*	e2mfc	3	P_Scene, render
+P_Scene	0x40	int**	e2mfc	2	render
+P_Scene	0x40	uint*	e2mfc	1	render
+P_Scene	0x40	undefined4*	e2mfc	1	render
+P_Scene	0x40	undefined4**	e2mfc	2	~P_Scene
+P_Scene	0x44	float*	e2mfc	2	dump, setLineColor
+P_Scene	0x44	undefined4*	e2mfc	2	P_Scene
+P_Scene	0x48	float*	e2mfc	2	dump, setLineColor
+P_Scene	0x48	undefined4*	e2mfc	3	P_Scene, setLineColor
+P_Scene	0x4c	float*	e2mfc	2	dump, setLineColor
+P_Scene	0x4c	undefined4*	e2mfc	3	P_Scene, setLineColor
+P_Scene	0x50	float*	e2mfc	1	dump
+P_Scene	0x50	undefined4*	e2mfc	4	P_Scene, setLineColor
+P_Scene	0x54	float*	e2mfc	2	dump, setAmbientColor
+P_Scene	0x54	undefined4*	e2mfc	1	P_Scene
+P_Scene	0x58	float*	e2mfc	2	dump, setAmbientColor
+P_Scene	0x58	undefined4*	e2mfc	5	P_Scene, setAmbientColor
+P_Scene	0x5c	float*	e2mfc	2	dump, setAmbientColor
+P_Scene	0x5c	undefined4*	e2mfc	5	P_Scene, setAmbientColor
+P_Scene	0x60	float*	e2mfc	1	dump
+P_Scene	0x60	undefined4*	e2mfc	5	P_Scene, setAmbientColor
+P_Scene	0x64	float*	e2mfc	2	getFogStart, setFogStart
+P_Scene	0x64	undefined4*	e2mfc	1	P_Scene
+P_Scene	0x68	float*	e2mfc	2	getFogEnd, setFogEnd
+P_Scene	0x68	undefined4*	e2mfc	1	P_Scene
+P_Scene	0x6c	float*	e2mfc	2	getFogDensity, setFogDensity
+P_Scene	0x6c	undefined4*	e2mfc	1	P_Scene
+P_Scene	0x70	undefined4*	e2mfc	1	P_Scene
+P_Scene	0x78	FillMode*	e2mfc	2	getFillMode, setFillMode
+P_Scene	0x78	int*	e2mfc	2	render
+P_Scene	0x78	undefined4*	e2mfc	1	P_Scene
+P_Scene	0x7c	P_ObjectContainer*	e2mfc	1	render
+P_Scene	0x7c	byte[]	e2mfc	4	P_Scene, disableRendering, doesRendering, enableRendering
+P_SkinMesh	0x20	undefined4*	e2mfc	2	P_SkinMesh
+P_SkinMesh	0x24	undefined4*	e2mfc	2	P_SkinMesh
+P_SpotLight	0xc	code**	e2mfc	4	dump
+P_SpotLight	0x10	undefined***	e2mfc	3	P_SpotLight, ~P_SpotLight
+P_SpotLight	0x5c	float*	driver	1	prepareSpotLight
+P_SpotLight	0x60	float*	driver	1	prepareSpotLight
+P_SpotLight	0x64	float*	driver	1	prepareSpotLight
+P_SpotLight	0x68	float*	driver	1	prepareSpotLight
+P_SpotLight	0x6c	float*	driver	1	prepareSpotLight
+P_SpotLight	0x70	float*	driver	1	prepareSpotLight
+P_SpotLight	0x74	float*	driver	1	prepareSpotLight
+P_SpotLight	0x78	float*	driver	1	prepareSpotLight
+P_SpotLight	0x7c	float*	driver	1	prepareSpotLight
+P_SpotLight	0x80	float*	driver	1	prepareSpotLight
+P_SpotLight	0x84	float*	driver	1	prepareSpotLight
+P_SpotLight	0x88	float*	driver	1	prepareSpotLight
+P_SpotLight	0xe0	byte[]	driver	2	prepareSpotLight
+P_SpotLight	0x110	int*	e2mfc	1	prepareProcessScene
+P_SpotLight	0x110	undefined4*	driver	1	prepareSpotLight
+P_SpotLight	0x118	float*	driver	2	prepareSpotLight
+P_SpotLight	0x11c	float*	driver	2	prepareSpotLight
+P_SpotLight	0x120	float*	driver	2	prepareSpotLight
+P_SpotLight	0x12c	float*	e2mfc	1	dump
+P_SpotLight	0x130	float*	e2mfc	1	dump
+P_SpotLight	0x134	float*	e2mfc	1	dump
+P_SpotLight	0x13c	float*	driver	1	prepareSpotLight
+P_SpotLight	0x13c	undefined4*	e2mfc	4	P_SpotLight, copyContents
+P_SpotLight	0x140	float*	driver	1	prepareSpotLight
+P_SpotLight	0x140	undefined4*	e2mfc	4	P_SpotLight, copyContents
+P_SpotLight	0x144	float*	driver	1	prepareSpotLight
+P_SpotLight	0x144	undefined4*	e2mfc	4	P_SpotLight, copyContents
+P_SpotLight	0x148	undefined4*	e2mfc	7	P_SpotLight, copyContents, getAttenuation, setFalloffCurve
+P_SpotLight	0x14c	float*	e2mfc	1	getAttenuation
+P_SpotLight	0x14c	undefined4*	e2mfc	6	P_SpotLight, copyContents, setFalloffCurve
+P_SpotLight	0x150	float*	e2mfc	1	getAttenuation
+P_SpotLight	0x150	undefined4*	e2mfc	6	P_SpotLight, copyContents, setFalloffCurve
+P_SpotLight	0x154	float*	e2mfc	6	drawFalloffCone, drawHotspotCone, getAttenuation, getBoundingRadius, setFalloffRange
+P_SpotLight	0x154	undefined4*	driver,e2mfc	4	copyContents, prepareSceneSpotLight, setFalloffRange
+P_SpotLight	0x158	float*	driver,e2mfc	4	drawHotspotCone, prepareSpotLight, setFalloffAngle, setHotspotAngle
+P_SpotLight	0x158	undefined4*	driver,e2mfc	3	copyContents, prepareSceneSpotLight
+P_SpotLight	0x15c	float*	driver,e2mfc	3	drawFalloffCone, prepareSpotLight, setFalloffAngle
+P_SpotLight	0x15c	undefined4*	driver,e2mfc	3	copyContents, prepareSceneSpotLight
+P_Sprite	0xc	code**	e2mfc	4	dump
+P_Sprite	0x10	undefined***	e2mfc	2	P_Sprite, ~P_Sprite
+P_Sprite	0x90	float*	e2mfc	2	executeAlways
+P_Sprite	0x94	float*	e2mfc	2	executeAlways
+P_Sprite	0x98	float*	e2mfc	2	executeAlways
+P_Sprite	0x9c	float*	e2mfc	2	executeAlways
+P_Sprite	0xa0	float*	e2mfc	2	executeAlways
+P_Sprite	0xa4	float*	e2mfc	2	executeAlways
+P_Sprite	0xa8	float*	e2mfc	2	executeAlways
+P_Sprite	0xac	float*	e2mfc	2	executeAlways
+P_Sprite	0xb4	float*	e2mfc	1	executeAlways
+P_Sprite	0xb8	float*	e2mfc	1	executeAlways
+P_Sprite	0xc0	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xc4	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xc8	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xcc	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xd0	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xd4	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xd8	float*	e2mfc	1	calculateBoundingVolumes
+P_Sprite	0xe0	byte[]	e2mfc	1	executeAlways
+P_Sprite	0xe1	byte[]	e2mfc	2	calculateBoundingVolumes
+P_Sprite	0x140	undefined***	e2mfc	2	P_Sprite, ~P_Sprite
+P_Sprite	0x144	float*	e2mfc	3	calculateBoundingVolumes, executeAlways
+P_Sprite	0x148	float*	e2mfc	3	calculateBoundingVolumes, executeAlways
+P_Sprite	0x14c	float*	e2mfc	2	executeAlways
+P_Sprite	0x154	float*	e2mfc	1	executeAlways
+P_Sprite	0x158	float*	e2mfc	1	executeAlways
+P_Sprite	0x15c	float*	e2mfc	1	executeAlways
+P_Sprite	0x160	undefined4*	e2mfc	1	executeAlways
+P_Sprite	0x164	float*	e2mfc	2	executeAlways
+P_Sprite	0x168	float*	e2mfc	2	executeAlways
+P_Sprite	0x16c	float*	e2mfc	2	executeAlways
+P_Sprite	0x170	float*	e2mfc	2	executeAlways
+P_Sprite	0x174	float*	e2mfc	2	executeAlways
+P_Sprite	0x178	float*	e2mfc	3	dump, executeAlways
+P_Sprite	0x17c	float*	e2mfc	3	dump, executeAlways
+P_Sprite	0x180	float*	e2mfc	2	executeAlways
+P_Sprite	0x184	P_Material**	e2mfc	4	executeAlways
+P_Sprite	0x188	float*	e2mfc	5	executeAlways, setScreenPosition
+P_Sprite	0x188	undefined4*	e2mfc	4	P_Sprite, copyContents, setScreenPosition
+P_Sprite	0x18c	float*	e2mfc	5	executeAlways, setScreenPosition
+P_Sprite	0x18c	undefined4*	e2mfc	4	P_Sprite, copyContents, setScreenPosition
+P_TestParticleSystem	0x10	undefined***	e2mfc	1	~P_TestParticleSystem
+P_TestParticleSystem	0x1ac	int*	e2mfc	4	executeAlways
+P_TestParticleSystem	0x1b0	int*	e2mfc	2	executeAlways
+P_TestParticleSystem	0x1bc	P_Particle**	e2mfc	1	~P_TestParticleSystem
+P_TestParticleSystem	0x1bc	int*	e2mfc	3	executeAlways
+P_TestParticleSystem	0x1bc	undefined4*	e2mfc	1	~P_TestParticleSystem
+P_TestParticleSystem	0x1bc	void**	e2mfc	2	~P_TestParticleSystem
+P_TestParticleSystem	0x1c0	P_Particle**	e2mfc	1	~P_TestParticleSystem
+P_TestParticleSystem	0x1c0	undefined4*	e2mfc	1	~P_TestParticleSystem
+P_TestParticleSystem	0x1c4	undefined4*	e2mfc	1	~P_TestParticleSystem
+P_TestParticleSystem	0x1c8	float*	e2mfc	2	executeAlways
+P_TestParticleSystem	0x1cc	float**	e2mfc	1	executeAlways
+P_TestParticleSystem	0x1cc	int*	e2mfc	3	executeAlways
+P_TestParticleSystem	0x1d0	float*	e2mfc	4	executeAlways
+P_TestParticleSystem	0x1d0	undefined4*	e2mfc	1	executeAlways
+P_TestParticleSystem	0x1d4	float*	e2mfc	4	executeAlways
+P_TestParticleSystem	0x1d8	float*	e2mfc	1	executeAlways
+P_TestParticleSystem	0x1dc	float*	e2mfc	1	executeAlways
+P_Text	0xc	code**	e2mfc	4	dump
+P_Text	0x10	undefined***	e2mfc	3	P_Text, ~P_Text
+P_Text	0x30	float*	e2mfc	1	executeAlways
+P_Text	0x34	undefined4*	e2mfc	1	executeAlways
+P_Text	0x38	float*	e2mfc	1	executeAlways
+P_Text	0x3c	float*	e2mfc	1	executeAlways
+P_Text	0x40	undefined4*	e2mfc	1	executeAlways
+P_Text	0x44	undefined4*	e2mfc	1	executeAlways
+P_Text	0x48	undefined4*	e2mfc	1	executeAlways
+P_Text	0x4c	undefined4*	e2mfc	1	executeAlways
+P_Text	0x50	float*	e2mfc	1	executeAlways
+P_Text	0x54	float*	e2mfc	1	executeAlways
+P_Text	0x58	float*	e2mfc	1	executeAlways
+P_Text	0xc0	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xc4	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xc8	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xcc	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xd0	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xd4	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xd8	undefined4*	e2mfc	1	calculateBoundingVolumes
+P_Text	0xe0	ushort*	e2mfc	2	P_Text
+P_Text	0xe1	byte[]	e2mfc	2	calculateBoundingVolumes
+P_Text	0xf4	P_BaseObject**	e2mfc	1	executeAlways
+P_Text	0x100	undefined4*	e2mfc	1	dump
+P_Text	0x110	undefined4*	e2mfc	1	P_Text
+P_Text	0x134	undefined4*	e2mfc	1	dump
+P_Text	0x138	byte[]	e2mfc	1	P_Text
+P_Text	0x140	float*	e2mfc	4	executeAlways, getZAngle, setZAngle
+P_Text	0x140	undefined4*	e2mfc	3	P_Text, copyContents
+P_Text	0x144	ReferencePoint*	e2mfc	2	P_Text, getReferencePoint
+P_Text	0x144	undefined4*	e2mfc	3	copyContents, executeAlways
+P_Text	0x148	undefined8*	e2mfc	1	dump
+P_Text	0x14c	P_DirectionalLight**	e2mfc	2	append, copyContents
+P_Text	0x14c	int*	e2mfc	10	append, copyContents, executeAlways
+P_Text	0x14c	undefined1**	e2mfc	4	append, copyContents
+P_Text	0x14c	undefined4*	e2mfc	6	P_Text, clear, copyContents, print, ~P_Text
+P_Text	0x14c	undefined4**	e2mfc	5	P_Text, copyContents
+P_Text	0x14c	void**	e2mfc	4	append, copyContents, ~P_Text
+P_Text	0x150	int*	e2mfc	11	append, copyContents, executeAlways
+P_Text	0x150	undefined1**	e2mfc	8	append, copyContents
+P_Text	0x150	undefined4*	e2mfc	6	P_Text, clear, copyContents, print, ~P_Text
+P_Text	0x150	undefined4**	e2mfc	4	P_Text, append, copyContents
+P_Text	0x150	undefined8*	e2mfc	1	dump
+P_Text	0x154	int*	e2mfc	1	append
+P_Text	0x154	undefined1**	e2mfc	2	append, copyContents
+P_Text	0x154	undefined4*	e2mfc	3	P_Text, ~P_Text
+P_Text	0x158	undefined4*	e2mfc	1	dump
+P_Text	0x15c	char**	e2mfc	2	clear
+P_Text	0x15c	code**	e2mfc	14	copyContents, executeAlways, getString, print
+P_Text	0x15c	float*	e2mfc	1	dump
+P_Text	0x15c	int*	e2mfc	17	append, clear, copyContents, print, ~P_Text
+P_Text	0x15c	undefined4*	e2mfc	3	P_Text, copyContents, ~P_Text
+P_Text	0x15c	void**	e2mfc	2	clear
+P_Text	0x160	P_Text**	e2mfc	1	copyContents
+P_Text	0x160	float*	e2mfc	1	dump
+P_Text	0x160	int*	e2mfc	7	append, clear, print
+P_Text	0x160	uint*	e2mfc	10	append, clear, executeAlways, print
+P_Text	0x160	undefined4*	e2mfc	6	P_Text, append, copyContents, ~P_Text
+P_Text	0x164	float*	e2mfc	1	dump
+P_Text	0x164	uint*	e2mfc	1	clear
+P_Text	0x164	undefined4*	e2mfc	5	P_Text, copyContents, ~P_Text
+P_Text	0x168	P_Driver**	e2mfc	1	executeAlways
+P_Text	0x168	P_Font**	e2mfc	6	P_Text, executeAlways, getFont, getViewportSize, setFont
+P_Text	0x168	float*	e2mfc	1	dump
+P_Text	0x168	int*	e2mfc	2	executeAlways
+P_Text	0x168	undefined4*	e2mfc	2	copyContents
+P_Text	0x16c	float*	e2mfc	2	executeAlways, setPosition
+P_Text	0x16c	undefined4*	e2mfc	6	P_Text, copyContents, setPosition
+P_Text	0x170	float*	e2mfc	2	executeAlways, setPosition
+P_Text	0x170	undefined4*	e2mfc	6	P_Text, copyContents, setPosition
+P_Text	0x174	float*	e2mfc	7	executeAlways, getViewportSize, setScale
+P_Text	0x174	undefined4*	e2mfc	6	P_Text, copyContents, setScale
+P_Text	0x178	float*	e2mfc	7	executeAlways, getViewportSize, setScale
+P_Text	0x178	undefined4*	e2mfc	6	P_Text, copyContents, setScale
+P_Text	0x17c	float*	e2mfc	1	setColor
+P_Text	0x17c	undefined4*	e2mfc	4	P_Text, copyContents, setColor
+P_Text	0x180	float*	e2mfc	1	setColor
+P_Text	0x180	undefined4*	e2mfc	5	P_Text, copyContents, setColor
+P_Text	0x184	float*	e2mfc	1	setColor
+P_Text	0x184	undefined4*	e2mfc	5	P_Text, copyContents, setColor
+P_Text	0x188	float*	e2mfc	1	setColor
+P_Text	0x188	undefined4*	e2mfc	5	P_Text, copyContents, setColor
+P_Text	0x18c	P_BaseObject*	e2mfc	1	executeAlways
+P_Text	0x18c	P_VirtualObject*	e2mfc	1	executeAlways
+P_Text	0x18c	byte[]	e2mfc	14	P_Text, append, clear, copyContents, print, setColor ...
+P_TextureFormat	0x4	uint*	driver	2	DRV_allocateMap, FUN_1002c950
+P_TextureFormat	0x4	undefined4*	driver	2	DRV_allocateMap, FUN_1002c950
+P_TextureFormat	0x11	uint**	driver	1	FUN_1002c950
+P_TextureFormat	0x11	undefined4**	driver	1	FUN_1002c950
+P_TextureFormat	0x15	int*	driver	1	FUN_1002c950
+P_TextureFormat	0x15	uint*	driver	1	FUN_1002c950
+P_TextureFormat	0x18	int*	driver	1	FUN_1002b280
+P_TextureFormat	0x1c	undefined4*	driver	1	FUN_1002b280
+P_TextureFormat	0x20	byte[]	e2mfc	1	P_TextureFormat
+P_TextureFormat	0x22	byte[]	driver	6	DRV_allocateMap, FUN_1002c950
+P_TriangleMesh	0x10	P_TriangleMeshBase*	e2mfc	2	addLine
+P_TriangleMesh	0x10	byte[]	e2mfc	8	executeAlways
+P_TriangleMesh	0x14	P_TriangleMeshBase*	e2mfc	2	addLine
+P_TriangleMesh	0x14	byte[]	e2mfc	10	executeAlways
+P_TriangleMesh	0x18	P_ObjectContainer**	e2mfc	5	addLine, executeAlways
+P_TriangleMesh	0x18	int*	e2mfc	3	addLine, executeAlways, ~P_2DLineObject
+P_TriangleMesh	0x18	int**	e2mfc	57	addLine, executeAlways
+P_TriangleMesh	0x1c	P_ObjectContainer**	e2mfc	5	addLine, executeAlways
+P_TriangleMesh	0x1c	int*	e2mfc	1	executeAlways
+P_TriangleMesh	0x1c	int**	e2mfc	8	P_Bitmap, P_Sprite, addLine, executeAlways
+P_TriangleMesh	0x20	undefined4*	e2mfc	2	P_TriangleMesh
+P_TriangleMesh	0x24	undefined4*	e2mfc	2	P_TriangleMesh
+P_TriangleMeshBase	0x14	byte[]	e2mfc	7	areNormalsValid, calculateVertexNormals, drawVertexNormals, invalidateNormals, reCenter, setNormalsValid
+P_TriangleMeshBase	0x18	int*	e2mfc	1	isLocked
+P_TriangleMeshBase	0x18	int**	e2mfc	38	calculateVertexNormals, drawVertexNormals, getMidPoint, reCenter, scale
+P_TriangleMeshBase	0x1c	int**	e2mfc	15	calculateVertexNormals
+P_TriangleMeshBase	0x20	uint*	e2mfc	2	calculateVertexNormals, drawVertexNormals
+P_TriangleMeshBase	0x20	undefined4*	e2mfc	1	P_TriangleMeshBase
+P_TriangleMeshBase	0x24	undefined4*	e2mfc	1	P_TriangleMeshBase
+P_UserData	0x4	undefined4*	e2mfc	4	P_UserData, duplicate
+P_UserData	0xc	char**	e2mfc	5	P_UserData, setName, ~P_UserData
+P_UserData	0xc	code**	e2mfc	18	P_UserData, dump, duplicate
+P_UserData	0xc	int*	e2mfc	15	P_UserData, duplicate, setName, ~P_UserData
+P_UserData	0xc	undefined4*	e2mfc	5	P_UserData, duplicate, setName, ~P_UserData
+P_UserData	0xc	void**	e2mfc	4	P_UserData, ~P_UserData
+P_UserData	0x10	int*	e2mfc	6	P_UserData, duplicate, ~P_UserData
+P_UserData	0x10	uint*	e2mfc	11	P_UserData, duplicate, setName, ~P_UserData
+P_UserData	0x10	undefined4*	e2mfc	9	P_UserData, duplicate, setName, ~P_UserData
+P_UserData	0x14	uint*	e2mfc	3	P_UserData, setName
+P_UserData	0x14	undefined4*	e2mfc	9	P_UserData, duplicate, setName, ~P_UserData
+P_VertexFormat	0x4	P_VertexFormat**	driver	2	FUN_1000f380, FUN_10020070
+P_VertexFormat	0x4	int*	driver,e2mfc	21	FUN_1000f380, FUN_10020070, isZero
+P_VertexFormat	0x4	uint*	e2mfc	27	P_VertexFormat, getVSVectorCount, getVSVectorType, isUsageNPatches, isUsageReadAccess, isUsageSoftware ...
+P_VertexFormat	0x4	undefined4*	e2mfc	6	P_VertexFormat, construct, isDynamic, reset
+P_VertexFormat	0x4	undefined4**	driver	4	FUN_1000f380, FUN_10020070
+P_VertexFormat	0x8	P_VertexFormat**	driver	2	FUN_1000f380, FUN_10020070
+P_VertexFormat	0x8	int**	driver	2	FUN_1000f380, FUN_10020070
+P_VertexFormat	0x2c	int*	driver	10	FUN_1000f380, FUN_10020070
+P_VertexShader	0x8	int*	e2mfc	2	~P_VertexShader
+P_VertexShader	0x8	undefined4*	e2mfc	1	~P_VertexShader
+P_VertexShader	0xc	undefined4*	e2mfc	1	~P_VertexShader
+P_VertexShader	0x10	undefined4*	e2mfc	1	~P_VertexShader
+P_VertexShader	0x20	P_DeviceDependentVertexShader**	e2mfc	1	getDeviceDependent
+P_VirtualLight	0x10	undefined***	e2mfc	2	P_VirtualLight, ~P_VirtualLight
+P_VirtualLight	0xe0	ushort*	e2mfc	2	P_VirtualLight
+P_VirtualLight	0x108	float*	e2mfc	1	dump
+P_VirtualLight	0x10c	float*	e2mfc	1	dump
+P_VirtualLight	0x110	float*	e2mfc	1	dump
+P_VirtualLight	0x110	int*	e2mfc	1	getSceneIndex
+P_VirtualLight	0x114	undefined4*	e2mfc	3	P_VirtualLight, copyContents, linkToScene
+P_VirtualLight	0x118	float*	e2mfc	1	dump
+P_VirtualLight	0x118	undefined4*	e2mfc	2	copyContents
+P_VirtualLight	0x11c	float*	e2mfc	1	dump
+P_VirtualLight	0x11c	undefined4*	e2mfc	5	P_VirtualLight, copyContents
+P_VirtualLight	0x120	float*	e2mfc	1	dump
+P_VirtualLight	0x120	undefined4*	e2mfc	5	P_VirtualLight, copyContents
+P_VirtualLight	0x124	undefined4*	e2mfc	3	P_VirtualLight, copyContents
+P_VirtualLight	0x128	undefined4*	e2mfc	2	copyContents
+P_VirtualLight	0x12c	undefined4*	e2mfc	5	P_VirtualLight, copyContents
+P_VirtualLight	0x130	undefined4*	e2mfc	5	P_VirtualLight, copyContents
+P_VirtualLight	0x134	undefined4*	e2mfc	3	P_VirtualLight, copyContents
+P_VirtualLight	0x138	int*	e2mfc	2	P_VirtualLight, getIndex
+P_VirtualObject	0x4	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x8	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0xc	code**	e2mfc	4	dump
+P_VirtualObject	0xc	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x10	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x10	undefined***	e2mfc	3	P_VirtualObject, ~P_VirtualObject
+P_VirtualObject	0x14	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x18	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x1c	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x20	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x24	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x28	P_CPUDriver**	e2mfc	1	deletePrimitives
+P_VirtualObject	0x28	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x28	int**	e2mfc	1	setPrimitiveCount
+P_VirtualObject	0x2c	float*	e2mfc	1	drawBoundingBox
+P_VirtualObject	0x60	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x64	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x68	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x6c	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x70	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x74	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x78	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x7c	float*	e2mfc	2	drawVertexNormals
+P_VirtualObject	0x80	float*	e2mfc	2	drawVertexNormals, render
+P_VirtualObject	0x84	float*	e2mfc	2	drawVertexNormals, render
+P_VirtualObject	0x88	float*	e2mfc	2	drawVertexNormals, render
+P_VirtualObject	0x90	float*	driver	1	FUN_10019400
+P_VirtualObject	0x94	float*	driver	1	FUN_10019400
+P_VirtualObject	0x98	float*	driver	1	FUN_10019400
+P_VirtualObject	0x9c	float*	driver	1	FUN_10019400
+P_VirtualObject	0xa0	float*	driver	1	FUN_10019400
+P_VirtualObject	0xa4	float*	driver	1	FUN_10019400
+P_VirtualObject	0xa8	float*	driver	1	FUN_10019400
+P_VirtualObject	0xac	float*	driver	1	FUN_10019400
+P_VirtualObject	0xc0	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xc4	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xc8	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xcc	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xd0	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xd4	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xd8	float*	e2mfc	1	calculateBoundingVolumes
+P_VirtualObject	0xe0	byte[]	driver,e2mfc	7	FUN_10019400, drawBoundingBox, drawVertexNormals, render, visualization
+P_VirtualObject	0xe0	ushort*	e2mfc	9	calculateBoundingVolumes, deletePrimitive, duplicate, init, reCenter
+P_VirtualObject	0xe1	byte[]	e2mfc	2	calculateBoundingVolumes
+P_VirtualObject	0x100	undefined4*	e2mfc	1	render
+P_VirtualObject	0x104	undefined4*	e2mfc	1	render
+P_VirtualObject	0x108	undefined4*	e2mfc	2	render
+P_VirtualObject	0x10c	undefined4*	e2mfc	2	render
+P_VirtualObject	0x110	int*	e2mfc	1	render
+P_VirtualObject	0x110	undefined4*	e2mfc	3	copyContents, init
+P_VirtualObject	0x114	P_DeviceDependentBaseObject**	e2mfc	2	deletePrimitives
+P_VirtualObject	0x114	int*	e2mfc	1	setPrimitiveCount
+P_VirtualObject	0x114	int**	e2mfc	3	prepareProcess
+P_VirtualObject	0x114	undefined4*	driver,e2mfc	9	FUN_10012c90, FUN_10019400, FUN_1001b290, FUN_1001c9f0, deletePrimitives, init ...
+P_VirtualObject	0x11c	int*	e2mfc	72	calculateBoundingVolumes, calculateVertexNormals, deletePrimitive, deletePrimitives, drawVertexNormals, duplicate ...
+P_VirtualObject	0x11c	undefined4*	e2mfc	3	P_VirtualObject, ~P_VirtualObject
+P_VirtualObject	0x11c	undefined4**	e2mfc	2	deletePrimitives, ~P_VirtualObject
+P_VirtualObject	0x11c	void**	e2mfc	2	~P_VirtualObject
+P_VirtualObject	0x120	P_PrimitiveInstance**	e2mfc	5	setPrimitiveCount
+P_VirtualObject	0x120	int*	e2mfc	32	calculateBoundingVolumes, calculateVertexNormals, deletePrimitives, drawVertexNormals, duplicate, getLinePrimitiveCount ...
+P_VirtualObject	0x120	undefined4*	e2mfc	3	P_VirtualObject, ~P_VirtualObject
+P_VirtualObject	0x120	undefined4**	e2mfc	5	deletePrimitives, setPrimitiveCount, ~P_VirtualObject
+P_VirtualObject	0x124	undefined4*	e2mfc	3	P_VirtualObject, ~P_VirtualObject
+P_VirtualObject	0x12c	int*	e2mfc	6	copyContents
+P_VirtualObject	0x12c	undefined4*	e2mfc	6	P_VirtualObject, copyContents, init, ~P_VirtualObject
+P_VirtualObject	0x12c	undefined4**	e2mfc	4	copyContents
+P_VirtualObject	0x12c	void**	e2mfc	2	~P_VirtualObject
+P_VirtualObject	0x130	int*	e2mfc	8	copyContents
+P_VirtualObject	0x130	undefined4*	e2mfc	6	P_VirtualObject, copyContents, init, ~P_VirtualObject
+P_VirtualObject	0x130	undefined4**	e2mfc	5	copyContents
+P_VirtualObject	0x134	int*	e2mfc	1	copyContents
+P_VirtualObject	0x134	undefined4*	e2mfc	3	P_VirtualObject, ~P_VirtualObject
+P_VirtualObject	0x134	undefined4**	e2mfc	1	copyContents
+P_VirtualObject	0x138	byte[]	e2mfc	4	copyContents, init, prepareProcess
+P_VirtualObject	0x139	byte[]	e2mfc	8	calculateVertexNormals, copyContents, init, reCenter
+P_VirtualObject	0x13c	P_VirtualObject**	e2mfc	4	render
+P_VirtualObject	0x13c	undefined4*	e2mfc	3	copyContents, init, linkToScene
+Particle	0x2	undefined2*	e2mfc	3	Particle, operator=
+ParticleData	0x2c	int*	e2mfc	1	addParticle

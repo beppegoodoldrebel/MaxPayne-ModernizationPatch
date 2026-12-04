@@ -1,0 +1,31 @@
+class	size	seen	other_sizes	example_sites
+G_Image	0x21	1		e2mfc.dll:0x10032e27
+P_3DLineObject	0x144	1		e2mfc.dll:0x1001a32d
+P_Buffer	0x6c	1	0x34x1,0xc4x1,0x64x1,0x78x1	e2mfc.dll:0x10035e8d e2mfc.dll:0x10035fbd e2_d3d8_driver_mfc.dll:0x1000c760
+P_CollisionBuffer	0x14	1		e2mfc.dll:0x100188c3
+P_D3D	0x124	1		e2_d3d8_driver_mfc.dll:0x10025ebc
+P_D3DCPUDriver	0x10	1		e2_d3d8_driver_mfc.dll:0x10025fad
+P_D3DDDIndexBuffer	0x32	3		e2_d3d8_driver_mfc.dll:0x1000e43b e2_d3d8_driver_mfc.dll:0x10018919 e2_d3d8_driver_mfc.dll:0x100189fa
+P_D3DDDVertexBuffer	0x46	1		e2_d3d8_driver_mfc.dll:0x1001eeb7
+P_D3DIndexBufferManager	0x40	1		e2_d3d8_driver_mfc.dll:0x10026748
+P_D3DLinePrimitive	0x1c	2		e2_d3d8_driver_mfc.dll:0x1000c5ea e2_d3d8_driver_mfc.dll:0x1001308a
+P_D3DMap (inlined ctor)	0x38	1		e2_d3d8_driver_mfc.dll:0x10006c93
+P_D3DOutputPrimitive	0x27	1		e2_d3d8_driver_mfc.dll:0x10006fda
+P_D3DParticleBuffer	0x78	1		e2_d3d8_driver_mfc.dll:0x1000ca7a
+P_D3DParticlePrimitive	0x4c	2		e2_d3d8_driver_mfc.dll:0x1000c47a e2_d3d8_driver_mfc.dll:0x1001af7a
+P_D3DSkinMesh	0x2c	2		e2_d3d8_driver_mfc.dll:0x1000c30e e2_d3d8_driver_mfc.dll:0x1001c64e
+P_D3DTriangleMesh	0x2c	2		e2_d3d8_driver_mfc.dll:0x1000c19e e2_d3d8_driver_mfc.dll:0x1001cd4e
+P_D3DVirtualObject	0x34	1		e2_d3d8_driver_mfc.dll:0x1000c02a
+P_Map	0xb8	1		e2mfc.dll:0x100024b7
+P_Material	0xd4	3		e2mfc.dll:0x1000263e e2mfc.dll:0x10005a51 e2mfc.dll:0x10006719
+P_PixelShader	0x1c	1		e2mfc.dll:0x10024409
+P_ReferenceBaseObject	0x8	1		e2mfc.dll:0x10035b2a
+P_ReferenceCPUDriver	0x10	1		e2mfc.dll:0x1002dfed
+P_ReferenceSkinMesh	0x3c	2		e2mfc.dll:0x10035d6e e2mfc.dll:0x1003d6fe
+P_ReferenceTriangleMesh	0x3c	2		e2mfc.dll:0x10035c4e e2mfc.dll:0x1003ddce
+P_ReferenceVirtualObject	0x208	1		e2mfc.dll:0x10035a0d
+P_VertexShader	0x24	1		e2mfc.dll:0x1002417e
+R_File	0x56c	1		rlmfc.dll:0x1001ba0a
+R_FileStream	0x18	4		rlmfc.dll:0x10016ca8 rlmfc.dll:0x10016ed2 rlmfc.dll:0x10017054
+R_UnbufferedFileStream	0x39	2		sndmfc.dll:0x1000cbcc sndmfc.dll:0x1000e36d
+S_WaveLoader	0x246	1		sndmfc.dll:0x10009a98

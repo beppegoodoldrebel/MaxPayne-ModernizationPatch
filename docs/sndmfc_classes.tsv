@@ -1,0 +1,34 @@
+class	vtable	this_offset	slots	hierarchy
+S_Listener	0x1000f204	16	3	S_Listener > P_BaseObject > P_ObjectContainer > P_UserData
+S_Listener	0x1000f214	0	26	S_Listener > P_BaseObject > P_ObjectContainer > P_UserData
+R_MemoryException_Allocation	0x1000f280	0	8	R_MemoryException_Allocation > R_MemoryException > R_Exception > CException > CObject
+S_SoundException_InitializationFailed	0x1000f2a4	0	8	S_SoundException_InitializationFailed > S_SoundException > R_Exception > CException > CObject
+?$R_DLList@US_CHANNEL@S_Listener@@	0x1000f2c8	0	3	?$R_DLList@US_CHANNEL@S_Listener@@ > ?$R_DLListBase@US_CHANNEL@S_Listener@@VR_DLListBaseNode@@
+?$R_DLListBase@US_CHANNEL@S_Listener@@VR_DLListBaseNode@@	0x1000f2d8	0	3	?$R_DLListBase@US_CHANNEL@S_Listener@@VR_DLListBaseNode@@
+?$R_DLList@US_SoundList@S_Listener@@	0x1000f2e8	0	3	?$R_DLList@US_SoundList@S_Listener@@ > ?$R_DLListBase@US_SoundList@S_Listener@@VR_DLListBaseNode@@
+?$R_DLListBase@US_SoundList@S_Listener@@VR_DLListBaseNode@@	0x1000f2f8	0	3	?$R_DLListBase@US_SoundList@S_Listener@@VR_DLListBaseNode@@
+?$R_DLList@PAVS_Listener@@	0x1000f308	0	3	?$R_DLList@PAVS_Listener@@ > ?$R_DLListBase@PAVS_Listener@@VR_DLListBaseNode@@
+?$R_DLListBase@PAVS_Listener@@VR_DLListBaseNode@@	0x1000f318	0	3	?$R_DLListBase@PAVS_Listener@@VR_DLListBaseNode@@
+S_SoundException	0x1000f328	0	8	S_SoundException > R_Exception > CException > CObject
+S_Device	0x1000f370	0	1	S_Device
+R_MemoryException	0x1000f378	0	8	R_MemoryException > R_Exception > CException > CObject
+?$R_DLList@PAVS_Sound@@	0x1000f39c	0	3	?$R_DLList@PAVS_Sound@@ > ?$R_DLListBase@PAVS_Sound@@VR_DLListBaseNode@@
+?$R_DLListBase@PAVS_Sound@@VR_DLListBaseNode@@	0x1000f3ac	0	3	?$R_DLListBase@PAVS_Sound@@VR_DLListBaseNode@@
+S_Loader	0x1000f3bc	0	6	S_Loader
+?$R_DLList@PAD	0x1000f3d8	0	3	?$R_DLList@PAD > ?$R_DLListBase@PADVR_DLListBaseNode@@
+?$R_DLList@UTAG@S_Loader@@	0x1000f3e8	0	3	?$R_DLList@UTAG@S_Loader@@ > ?$R_DLListBase@UTAG@S_Loader@@VR_DLListBaseNode@@
+?$R_DLListBase@UTAG@S_Loader@@VR_DLListBaseNode@@	0x1000f3f8	0	3	?$R_DLListBase@UTAG@S_Loader@@VR_DLListBaseNode@@
+?$R_DLListBase@PADVR_DLListBaseNode@@	0x1000f408	0	3	?$R_DLListBase@PADVR_DLListBaseNode@@
+S_Sound	0x1000f424	16	3	S_Sound > P_BaseObject > P_ObjectContainer > P_UserData
+S_Sound	0x1000f434	0	25	S_Sound > P_BaseObject > P_ObjectContainer > P_UserData
+S_SoundException_InvalidFormat	0x1000f49c	0	8	S_SoundException_InvalidFormat > S_SoundException > R_Exception > CException > CObject
+S_SoundOmni	0x1000f4e4	16	3	S_SoundOmni > S_Sound > P_BaseObject > P_ObjectContainer > P_UserData
+S_SoundOmni	0x1000f4f4	0	25	S_SoundOmni > S_Sound > P_BaseObject > P_ObjectContainer > P_UserData
+S_SoundSpot	0x1000f55c	16	3	S_SoundSpot > S_SoundOmni > S_Sound > P_BaseObject > P_ObjectContainer > P_UserData
+S_SoundSpot	0x1000f56c	0	25	S_SoundSpot > S_SoundOmni > S_Sound > P_BaseObject > P_ObjectContainer > P_UserData
+S_WaveLoader	0x1000f5d4	0	6	S_WaveLoader > S_Loader
+R_FileStream	0x1000f5f0	0	6	R_FileStream
+R_UnbufferedFileStream	0x1000f60c	0	6	R_UnbufferedFileStream > R_FileStream
+S_LoaderException_InvalidFile	0x1000f628	0	8	S_LoaderException_InvalidFile > S_LoaderException > R_Exception > CException > CObject
+S_LoaderException	0x1000f64c	0	8	S_LoaderException > R_Exception > CException > CObject
+type_info	0x1000f6b0	0	1	type_info

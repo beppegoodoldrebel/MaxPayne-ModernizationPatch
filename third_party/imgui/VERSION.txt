@@ -1,0 +1,1 @@
+Dear ImGui v1.93.0 (https://github.com/ocornut/imgui, tag v1.93.0, archive SHA-256 E21907FD8DD5EA59AA00538632A02AD0A3EDEDB4DDC533B94702331FBCD6C470), downloaded 2026-11-29. MIT license (LICENSE.txt). Only the core files and the dx11 / win32 backends.

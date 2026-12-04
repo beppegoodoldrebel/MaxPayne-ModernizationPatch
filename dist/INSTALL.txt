@@ -1,0 +1,28 @@
+Max Payne Modern (DX11 driver, XAudio2 sound, launcher) - unofficial fan project
+================================================================================
+
+Needs: your own copy of Max Payne for PC, version 1.05 (Steam, GOG or a retail copy patched to 1.05),
+Windows 10 or 11, a DirectX 11 graphics card. MaxPayne.exe is not changed.
+
+INSTALL
+1. Back up the game's sndmfc.dll (for example rename it to sndmfc_original.dll): it is replaced.
+2. Copy everything in this archive into the game's folder (the one with MaxPayne.exe), merging the
+   e2driver folder.
+3. Start MaxPayneLauncher.exe, check the settings, press PLAY. The first time it selects the DirectX 11
+   driver by itself. Steam / GOG shortcuts still start the game; the launcher only sets things up.
+
+All the new features are optional: with the default settings the game looks and sounds as the original.
+Every setting is in the launcher, or in e2driver\e2_d3d11.ini and sndmfc.ini (with comments).
+
+PHOTO MODE (default keys): Home = enter / leave, End = save a PNG in the screenshots folder,
+Insert = effects panel, WASD / arrows + mouse = move the camera.
+
+UNINSTALL
+Delete MaxPayneLauncher.exe, sndmfc.ini, e2driver\e2_d3d11_driver_mfc.dll, e2driver\e2_d3d11.ini and
+e2driver\luts, put back the original sndmfc.dll, and pick the original driver in the game's startup dialog.
+
+If the game crashes at start on a modern CPU, that is the original game's known CPU check problem, not this
+package: use the community fix for it.
+
+Not made or endorsed by Remedy Entertainment or Rockstar Games. Max Payne is their trademark.
+Dear ImGui (e2driver\imgui_LICENSE.txt) is used under the MIT licence.

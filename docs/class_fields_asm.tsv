@@ -1,0 +1,1366 @@
+class	offset	sizes	kinds	types	methods
+G_Color	0x0	1	rw		??0, ??4, ??X, ??Y, ??Z, set
+G_Color	0x1	1	rw		??0, ??4, ??X, ??Y, ??Z, set
+G_Color	0x2	1	rw		??0, ??4, ??X, ??Y, ??Z, set
+G_Color	0x3	1	rw	unsigned char (setAlpha)	??0, ??4, ??X, ??Y, ??Z, set, setAlpha
+G_FColor	0x0	4	rw		HSVtoRGB, RGBtoHSV
+G_FColor	0x4	4	rw		HSVtoRGB, RGBtoHSV
+G_FColor	0x8	4	rw		HSVtoRGB, RGBtoHSV
+G_FColor	0xc	4	rw		HSVtoRGB, RGBtoHSV
+G_Image	0x0	4	w		??0, ??1
+G_Image	0x4	1	rw	bool (isConstructed)	construct, destruct, initializeMembers, isConstructed
+G_Image	0x5	4	rw	class G_Color * (getImageData)	??A, ??B, ??R, clear, construct, copy, copyWithScale, destruct ...
+G_Image	0x9	4	leaw		initializeMembers, makeDIB
+G_Image	0xd	4	rw	struct HBITMAP__ * (getDIB)	destruct, getDIB, initializeMembers, makeDIB
+G_Image	0x11	4	rw	bool (isDdsFormat); void * (getDdsFormatData)	construct, destruct, getDdsFormatData, initializeMembers, isDdsFormat
+G_Image	0x15	4	rw	unsigned int (getDdsFormatSize)	construct, getDdsFormatSize, initializeMembers
+G_Image	0x19	4	rw		??R, areaSample, clear, construct, copy, copyWithScale, initializeMembers, loadPCX ...
+G_Image	0x1d	4	rw		areaSample, clear, construct, copyWithScale, height, initializeMembers, loadPCX, loadSCX ...
+M_FPUControl	0x0	4	rw		??0, ??1
+M_Float16	0x0	2	rw		??0, ??4, ??B
+M_ScalarArray	0x0	4	rw	int (getAllocatedSize)	allocate, getAllocatedSize, resize, setMemory
+M_ScalarArray	0x4	4	rw	int (getCurrentSize)	??4, allocate, getCurrentSize, null, resize, setMemory
+M_ScalarArray	0x8	4	rw	float (get); float * (getMemory)	??0, ??1, ??4, allocate, get, getMemory, set, setMemory
+M_ScalarArray	0xc	4	rw		??0, ??1, allocate, setMemory
+M_ScalarArray	0x10	1	rw		??0, ??1, setMemory
+M_Vector2Array	0x0	4	rw	int (getAllocatedSize)	allocate, getAllocatedSize, resize, setMemory
+M_Vector2Array	0x4	4	rw	int (getCurrentSize)	??4, allocate, getCurrentSize, null, resize, setMemory
+M_Vector2Array	0x8	4	rw	float * (getMemory)	??0, ??1, ??4, allocate, getMemory, setMemory
+M_Vector2Array	0xc	4	rw		??0, ??1, allocate, setMemory
+M_Vector2Array	0x10	1	rw		??0, ??1, setMemory
+M_Vector3Array	0x0	4	rw	int (getAllocatedSize)	allocate, getAllocatedSize, resize, setMemory
+M_Vector3Array	0x4	4	rw	int (getCurrentSize)	??4, allocate, getCurrentSize, null, resize, setMemory
+M_Vector3Array	0x8	4	rw	float * (getMemory)	??0, ??1, ??4, allocate, getMemory, setMemory
+M_Vector3Array	0xc	4	rw		??0, ??1, allocate, setMemory
+M_Vector3Array	0x10	1	rw		??0, ??1, setMemory
+M_Vector4Array	0x0	4	rw	int (getAllocatedSize)	allocate, getAllocatedSize, resize, setMemory
+M_Vector4Array	0x4	4	rw	int (getCurrentSize)	??4, allocate, getCurrentSize, null, resize, setMemory
+M_Vector4Array	0x8	4	rw	float * (getMemory)	??0, ??1, ??4, allocate, getMemory, setMemory
+M_Vector4Array	0xc	4	rw		??0, ??1, allocate, setMemory
+M_Vector4Array	0x10	1	rw		??0, ??1, setMemory
+P_2DLineObject	0x0	4	w		??0, ??1
+P_2DLineObject	0x10	4	w		??0, ??1
+P_2DLineObject	0xe0	2	rw		??0
+P_2DLineObject	0x110	4	w		??0
+P_2DLineObject	0x11c	4	r		addLine
+P_2DLineObject	0x120	4	r		addLine
+P_2DLineObject	0x138	1	w		??0
+P_2DLineObject	0x140	4	rw		??0, addLine
+P_2DLineObject	0x144	4	rw	float (getLineWidth); float (setLineWidth)	??0, getLineWidth, setLineWidth
+P_3DLineObject	0x0	4	w		??0, ??1
+P_3DLineObject	0x10	4	w		??0, ??1
+P_3DLineObject	0xe0	2	rw		??0
+P_3DLineObject	0x11c	4	r		addLine
+P_3DLineObject	0x120	4	r		addLine
+P_3DLineObject	0x138	1	w		??0
+P_3DLineObject	0x140	4	rw		addLine, executeAlways
+P_BaseObject	0x0	4	rw		??1, addTo, drawSphere, getBoundingBoxMax, getBoundingBoxMin, getBoundingRadius, remove
+P_BaseObject	0x10	4	lea		??0, ??1, duplicate
+P_BaseObject	0x28	4	rw	class P_CPUDriver * (getCPUDriver)	??1, duplicate, getCPUDriver
+P_BaseObject	0x2c	4	lea		calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x38	4	lea		lookAt
+P_BaseObject	0x44	4	lea		lookAt
+P_BaseObject	0x50	4	leaw		accessPosition, getPosition, setPosition
+P_BaseObject	0x54	4	w		setPosition
+P_BaseObject	0x58	4	w		setPosition
+P_BaseObject	0x5c	4	lea		calculateObjectToWorldMatrix, executeHierarchy, lookAt
+P_BaseObject	0x68	4	lea		lookAt
+P_BaseObject	0x74	4	lea		lookAt
+P_BaseObject	0x80	4	lea		drawSphere, lookAt
+P_BaseObject	0xc0	4	rw		calculateBoundingVolumes, getBoundingRadius
+P_BaseObject	0xc4	4	lea		calculateBoundingVolumes, getBoundingBoxMin
+P_BaseObject	0xd0	4	lea		calculateBoundingVolumes, getBoundingBoxMax
+P_BaseObject	0xe0	1,2	rw		calculateObjectToWorldMatrix, drawSphere, enable, executeHierarchy, getBoundingBoxMax, getBoundingBoxMin, getBoundingRadius, invalidateMatrices ...
+P_BaseObject	0xe1	1	w		calculateBoundingVolumes
+P_BaseObject	0xe2	2	w		setClipMask
+P_BaseObject	0xe4	4	rw		??1, duplicate, isInsideViewVolume
+P_BaseObject	0xe8	4	rw		getCamera, updateScenePointersAndInvalidateMatrices
+P_BaseObject	0xec	4	rw		addTo, remove
+P_BaseObject	0xf0	4	rw		addTo, remove
+P_BaseObject	0xf4	4	rw		addTo, calculateObjectToWorldMatrix, lookAt, remove
+P_BaseObject	0xf8	4	w	int (setCollisionGroup)	setCollisionGroup
+P_BaseObject	0xfc	4	w	unsigned int (setCollisionMask)	setCollisionMask
+P_BaseObject	0x100	4	rw		addCollision, getFirstCollision
+P_BaseObject	0x104	4	rw		addCollision, getFirstCollision, getNextCollision
+P_BaseObject	0x108	4	rw		addLightCollision, getFirstLightCollision
+P_BaseObject	0x10c	4	rw		addLightCollision, getFirstLightCollision, getNextLightCollision
+P_Bitmap	0x0	4	w		??0, ??1
+P_Bitmap	0xc	4	r		dump
+P_Bitmap	0x10	4	w		??0, ??1
+P_Bitmap	0xc0	4	w		calculateBoundingVolumes
+P_Bitmap	0xc4	4	lea		calculateBoundingVolumes
+P_Bitmap	0xd0	4	lea		calculateBoundingVolumes
+P_Bitmap	0xe0	2	rw		??0, isInsideViewVolume
+P_Bitmap	0xe1	1	w		calculateBoundingVolumes
+P_Bitmap	0x130	4	lea		dump
+P_Bitmap	0x138	1	w		??0
+P_Bitmap	0x140	4	lea		??0, ??1, duplicate
+P_Bitmap	0x144	4	r		calculateBoundingVolumes
+P_Bitmap	0x148	4	r		calculateBoundingVolumes
+P_Bitmap	0x160	4	w		??0
+P_Bitmap	0x178	1	r		dump
+P_Bitmap	0x184	4	w		??0
+P_Bitmap	0x188	1	rw	bool (isZooming); bool (setZoom)	??0, copyContents, isZooming, setZoom
+P_BitmapInterface	0x0	4	w		??0, ??1
+P_BitmapInterface	0x4	4	learw		??0, copyContents, dump, getSize, setSize
+P_BitmapInterface	0x8	4	rw		??0, copyContents, dump, setSize
+P_BitmapInterface	0xc	4	learw	float (getZAngle); float (setZAngle)	??0, accessZAngle, copyContents, dump, getZAngle, setZAngle
+P_BitmapInterface	0x10	4	leaw		??0, copyContents, getColor, setColor
+P_BitmapInterface	0x14	4	w		??0
+P_BitmapInterface	0x18	4	w		??0
+P_BitmapInterface	0x1c	4	w		??0
+P_BitmapInterface	0x20	4	rw	enum P_BitmapInterface::ReferencePoint (getReferencePoint); enum P_BitmapInterface::ReferencePoint (setReferencePoint)	??0, copyContents, dump, getReferencePoint, setReferencePoint
+P_BitmapInterface	0x24	4	learw		??0, copyContents, dump, getUV0, setUV, setUV0
+P_BitmapInterface	0x28	4	rw		??0, copyContents, dump, setUV, setUV0
+P_BitmapInterface	0x2c	4	w		??0, copyContents, setUV, setUV1
+P_BitmapInterface	0x30	4	w		??0, copyContents, setUV, setUV0
+P_BitmapInterface	0x34	4	learw		??0, copyContents, dump, getUV1, setUV, setUV1
+P_BitmapInterface	0x38	4	rw		??0, copyContents, dump, setUV, setUV1
+P_BitmapInterface	0x3c	4	w		??0, copyContents, setUV, setUV0
+P_BitmapInterface	0x40	4	w		??0, copyContents, setUV, setUV1
+P_BitmapInterface	0x44	4	rw	class P_Material * (getMaterial); class P_Material * (setMaterial)	??0, copyContents, getMaterial, setMaterial
+P_Buffer	0x0	4	rw		??0, ??1, construct, destruct, invalidateDeviceDependent, lock, reallocate, unlock ...
+P_Buffer	0x4	4	rw	unsigned int (getMaximumCount)	construct, getMaximumCount, reallocate, validateDeviceDependent
+P_Buffer	0x8	4	rw	unsigned int (getUsedCount); unsigned int (setUsedCount)	construct, getUsedCount, setUsedCount
+P_Buffer	0xc	4	leaw		??0, construct, getFormat, reallocate, validateDeviceDependent
+P_Buffer	0x10	4	w		??0, construct
+P_Buffer	0x14	4	learw		??0, accessChanged, construct, getChanged, hasDataChanged, lock, unlock
+P_Buffer	0x18	4	rw		??0, construct, hasDataChanged, lock
+P_Buffer	0x1c	4	learw		??0, accessChangedDD, construct, getDeviceDependentChanged, invalidateDeviceDependent, reallocate, unlock, validateDeviceDependent
+P_Buffer	0x20	4	w		??0, construct, invalidateDeviceDependent, reallocate
+P_Buffer	0x24	1	rw	bool (isLocked)	isLocked, lock, unlock
+P_Buffer	0x25	1	rw	bool (isConstructed)	construct, destruct, isConstructed
+P_Buffer	0x26	4	rw	class P_CPUDriver * (getCPUDriver)	??0, getCPUDriver
+P_CPUDriver	0x0	4	w		??0, ??1
+P_CPUDriver	0x4	4	w		linkCPUDriver
+P_CPUDriver	0x8	4	w		linkCPUDriver
+P_CPUDriver	0xc	4	rw		??0, deinitialize, linkCPUDriver
+P_Camera	0x0	4	rw		??1, drawCenter, drawViewport
+P_Camera	0xc	4	r		dump
+P_Camera	0x10	4	w		??1
+P_Camera	0x5c	4	lea		prepare
+P_Camera	0x74	4	lea		prepare
+P_Camera	0x80	4	lea		prepare
+P_Camera	0x8c	4	lea		getViewportCoordinate
+P_Camera	0xe0	1,2	rw		getScreenRect, getViewPlaneRay, getViewportCoordinate, prepare, setBackPlane, setFOV, setFrontPlane, setSubViewport ...
+P_Camera	0x100	4	r		dump
+P_Camera	0x110	4	rw		copyContents, setFOV, validate
+P_Camera	0x114	4	leaw		??0, copyContents, getProjectionMatrix, prepare
+P_Camera	0x118	4	w		copyContents
+P_Camera	0x11c	4	w		copyContents
+P_Camera	0x120	4	w		copyContents
+P_Camera	0x124	4	rw		copyContents, prepare
+P_Camera	0x128	4	rw		copyContents, prepare
+P_Camera	0x12c	4	rw		copyContents, prepare
+P_Camera	0x130	4	w		copyContents, prepare
+P_Camera	0x134	4	rw		copyContents, prepare
+P_Camera	0x138	4	rw		copyContents, prepare
+P_Camera	0x13c	4	rw		copyContents, prepare
+P_Camera	0x140	4	w		copyContents, prepare
+P_Camera	0x144	4	rw		copyContents, prepare
+P_Camera	0x148	4	rw		copyContents, prepare
+P_Camera	0x14c	4	rw		copyContents, prepare
+P_Camera	0x150	4	w		copyContents, prepare
+P_Camera	0x154	4	leaw		??0, copyContents, getViewportMatrix, prepare
+P_Camera	0x158	4	w		copyContents, prepare
+P_Camera	0x15c	4	w		copyContents, prepare
+P_Camera	0x160	4	w		copyContents, prepare
+P_Camera	0x164	4	w		copyContents, prepare
+P_Camera	0x168	4	w		copyContents, prepare
+P_Camera	0x16c	4	w		copyContents, prepare
+P_Camera	0x170	4	w		copyContents, prepare
+P_Camera	0x174	4	w		copyContents, prepare
+P_Camera	0x178	4	w		copyContents, prepare
+P_Camera	0x17c	4	w		copyContents, prepare
+P_Camera	0x180	4	w		copyContents, prepare
+P_Camera	0x184	4	w		copyContents, prepare
+P_Camera	0x188	4	w		copyContents, prepare
+P_Camera	0x18c	4	w		copyContents, prepare
+P_Camera	0x190	4	w		copyContents, prepare
+P_Camera	0x194	4	lea		??0, getViewconeMatrix, prepare
+P_Camera	0x1a0	4	lea		prepare
+P_Camera	0x1ac	4	lea		prepare
+P_Camera	0x1b4	4	r		dump
+P_Camera	0x1b8	4	lear		dump, prepare
+P_Camera	0x1bc	4	r		dump
+P_Camera	0x1c0	4	r		dump
+P_Camera	0x1c4	4	rw		copyContents, dump, getScreenRect, prepare, setSubViewport, setViewport, validate
+P_Camera	0x1c8	4	rw		copyContents, dump, getScreenRect, prepare, setSubViewport, setViewport, validate
+P_Camera	0x1cc	4	learw		copyContents, getScreenRect, prepare, setSubViewport, setViewport, validate
+P_Camera	0x1d0	4	rw		getScreenRect, prepare, setSubViewport, setViewport, validate
+P_Camera	0x1d4	4	learw		copyContents, drawViewport, prepare, setBackPlane, setFrontPlane
+P_Camera	0x1d8	4	rw		drawViewport, prepare, setBackPlane
+P_Camera	0x1dc	4	learw		copyContents, getScreenRect, prepare, setSubViewport, setViewport
+P_Camera	0x1e0	4	rw		getScreenRect, prepare, setSubViewport, setViewport
+P_Camera	0x1e4	4	learw		copyContents, getScreenRect, prepare, setSubViewport, setViewport
+P_Camera	0x1e8	4	rw		getScreenRect, prepare, setSubViewport, setViewport
+P_Camera	0x1ec	1	rw		copyContents, getScreenRect, prepare
+P_Camera	0x1ed	1	rw		copyContents, usesGuardBandClipping
+P_Camera	0x1f0	4	lea		getScreenRect
+P_Camera	0x1f4	4	w		getScreenRect
+P_Camera	0x1f8	4	w		getScreenRect
+P_Camera	0x1fc	4	w		getScreenRect
+P_Camera	0x200	4	w		getViewPlaneRay, getViewportCoordinate, prepare, validate
+P_Camera	0x204	4	w		getViewPlaneRay, getViewportCoordinate, prepare, validate
+P_Camera	0x208	4	lea		??1, getSystemClippingPlanes, prepare
+P_Camera	0x218	4	lea		prepare
+P_Camera	0x224	4	lear		prepare
+P_Camera	0x234	4	lea		prepare
+P_Camera	0x240	4	lear		prepare
+P_Camera	0x250	4	lea		prepare
+P_Camera	0x25c	4	lear		prepare
+P_Camera	0x26c	4	lea		prepare
+P_Camera	0x278	4	lear		prepare
+P_Camera	0x288	4	lea		prepare
+P_Camera	0x294	4	lear		prepare
+P_Camera	0x2a4	4	lea		prepare
+P_Camera	0x2b0	4	lear		prepare
+P_Camera	0x2c0	4	lea		prepare
+P_Camera	0x2cc	4	lear		prepare
+P_Camera	0x2dc	4	lea		prepare
+P_Camera	0x2e8	4	lear		prepare
+P_Camera	0x2f8	4	lea		prepare
+P_Camera	0x304	4	lear		prepare
+P_Camera	0x314	4	lea		prepare
+P_Camera	0x3c8	4	w		prepare
+P_Camera	0x3cc	4	lea		??1, copyContents
+P_Camera	0x3dc	4	lea		prepare, setUserClippingPlanes
+P_Camera	0x474	4	rw		copyContents, prepare, setUserClippingPlanes
+P_Camera	0x478	1	rw		copyContents, prepare
+P_CollisionBuffer	0x0	4	rw		??0, ??4, add, relocate, reset, sort
+P_CollisionBuffer	0x4	4	rw		??0, add, relocate
+P_CollisionBuffer	0x8	4	rw		??0, ??1, add, relocate, sort
+P_CollisionBuffer	0xc	4	rw		??0, collide, collideLight, execute, removeFromBuffer
+P_CollisionBuffer	0x10	4	rw		??0, execute, removeFromBuffer
+P_D3D	0x0	4	rw		??0, ??1, DRV_allocateMap, DRV_clearBuffer, DRV_setFillMode, DRV_setViewMatrix, validateDevice
+P_D3D	0x14	4	r		DRV_setFullscreen
+P_D3D	0x18	4	r		DRV_setFullscreen
+P_D3D	0x1c	4	r		DRV_allocateMap, DRV_clearBuffer, DRV_setFullscreen
+P_D3D	0x20	4	r		DRV_setFullscreen
+P_D3D	0x24	1	r		DRV_setFillMode
+P_D3D	0x28	4	r		DRV_setFullscreen
+P_D3D	0x2c	1	r		DRV_setFullscreen
+P_D3D	0x2d	1	r		DRV_setFullscreen
+P_D3D	0x30	4	r		DRV_clearBuffer
+P_D3D	0x54	4	r		DRV_setFullscreen, DRV_setWindow
+P_D3D	0x9c	4	r		DRV_setGamma
+P_D3D	0xa0	4	r		DRV_setFullscreen
+P_D3D	0xcc	4	rw		??0, DRV_setFullscreen, DRV_setWindow
+P_D3D	0xd0	4	learw		DRV_addToTextureMemory, DRV_allocateMap, DRV_beginScene, DRV_clearBuffer, DRV_clearTextureMemory, DRV_deallocateMap, DRV_endScene, DRV_freeMode ...
+P_D3D	0xd8	4	leaw		DRV_beginScene, DRV_setFullscreen
+P_D3D	0xdc	4	w		DRV_setFullscreen
+P_D3D	0xe0	4	rw		DRV_getBackBuffer, DRV_setFullscreen
+P_D3D	0xe4	4	w		DRV_setFullscreen
+P_D3D	0xe8	4	w		DRV_setFullscreen
+P_D3D	0xec	4	w		DRV_setFullscreen
+P_D3D	0xf0	4	w		DRV_setFullscreen
+P_D3D	0xf4	4	rw		DRV_setFullscreen, DRV_swapBuffer
+P_D3D	0xf8	4	w		DRV_setFullscreen
+P_D3D	0xfc	4	rw		DRV_clearBuffer, DRV_setFullscreen
+P_D3D	0x100	4	w		DRV_setFullscreen
+P_D3D	0x104	4	w		DRV_setFullscreen
+P_D3D	0x108	4	w		DRV_setFullscreen
+P_D3D	0x10c	4	r		DRV_setFullscreen, DRV_setWindow
+P_D3D	0x110	4	rw		DRV_allocateMap, DRV_deinit, DRV_init, DRV_setFillMode, DRV_setFullscreen
+P_D3D	0x118	4	rw	class P_D3DVertexBufferManager * (getVBManager)	??1, DRV_endScene, getVBManager
+P_D3D	0x11c	4	rw	class P_D3DIndexBufferManager * (getIBManager)	??1, DRV_endScene, getIBManager
+P_D3D	0x120	1	r		DRV_beginScene
+P_D3D	0x121	1	rw		DRV_endScene
+P_D3DCPUDriver	0x0	4	w		??0, ??1
+P_D3DDDIndexBuffer	0x0	4	w		??0
+P_D3DDDIndexBuffer	0x2e	4	r	int (getIndex); unsigned short * (getIndexAddress)	getIndex, getIndexAddress, setIndex
+P_D3DDDVertexBuffer	0x0	4	w		??0
+P_D3DDDVertexBuffer	0xc	4	r		getWeight, setWeight
+P_D3DDDVertexBuffer	0x2e	4	r	unsigned char * (getPositionAddress); unsigned char * (getTextureCoordinateAddress); unsigned char * (getVertexAddress)	getAlpha, getDiffuseAddress, getDiffuseRGB, getDiffuseRGBA, getFog, getMatrixIndex, getMatrixIndexAddress, getNormalAddress ...
+P_D3DDDVertexBuffer	0x32	4	r	unsigned long (getFVF)	getFVF
+P_D3DDDVertexBuffer	0x36	2	r	int (getVertexSize)	getAlpha, getDiffuseRGB, getDiffuseRGBA, getFog, getMatrixIndex, getPosition, getSpecularRGB, getSpecularRGBA ...
+P_D3DDDVertexBuffer	0x38	1	r		getNormalAddress, getVertexNormal, setVertexNormal
+P_D3DDDVertexBuffer	0x39	1	r		getAlpha, getDiffuseAddress, getDiffuseRGB, getDiffuseRGBA, setAlpha, setDiffuseRGB, setDiffuseRGBA
+P_D3DDDVertexBuffer	0x3a	1	r		getFog, getSpecularAddress, getSpecularRGB, getSpecularRGBA, setFog, setSpecularRGB, setSpecularRGBA
+P_D3DDDVertexBuffer	0x3b	1	r		getWeight, getWeightAddress, setWeight
+P_D3DDDVertexBuffer	0x3c	1	r		getMatrixIndex, getMatrixIndexAddress, setMatrixIndex
+P_D3DDDVertexBuffer	0x3d	1	r		getVSVectorAddress
+P_D3DIndexBufferManager	0x0	4	w		??0, ??1
+P_D3DIndexBufferManager	0x4	4	lea		??0, ??1, deleteAll, recycle, request
+P_D3DIndexBufferManager	0x10	4	r		deleteAll, dump, request
+P_D3DIndexBufferManager	0x18	4	r		deleteAll
+P_D3DIndexBufferManager	0x1c	4	lea		??0, ??1, deleteAll, recycle, request
+P_D3DIndexBufferManager	0x28	4	r		deleteAll, dump
+P_D3DIndexBufferManager	0x34	4	rw	int (getFreeCount)	??0, deleteAll, getFreeCount, request
+P_D3DIndexBufferManager	0x38	4	rw	int (getUsedCount)	??0, deleteAll, getUsedCount, recycle, request
+P_D3DIndexBufferManager	0x3c	4	rw	class P_D3D * (getDriver)	??0, getDriver
+P_D3DLineBuffer	0x0	4	w		??0
+P_D3DLineBuffer	0x14	4	w		setEndAlpha, setEndDiffuseRGB, setEndDiffuseRGBA, setEndPosition, setStartAlpha, setStartDiffuseRGB, setStartDiffuseRGBA, setStartPosition
+P_D3DLineBuffer	0x18	4	w		setEndAlpha, setEndDiffuseRGB, setEndDiffuseRGBA, setEndPosition, setStartAlpha, setStartDiffuseRGB, setStartDiffuseRGBA, setStartPosition
+P_D3DLineBuffer	0x2c	4	r		getEndAlpha, getEndDiffuseRGB, getEndDiffuseRGBA, getEndPosition, getStartAlpha, getStartDiffuseRGB, getStartDiffuseRGBA, getStartPosition ...
+P_D3DLineBuffer	0x30	4	lea		??0
+P_D3DLineBuffer	0x55	1	r		isDeviceDependentValidated
+P_D3DLineBuffer	0x76	1	r		isDeviceDependentValidated
+P_D3DLinePrimitive	0x0	4	w		??0, ??1
+P_D3DLinePrimitive	0xc	4	rw		process
+P_D3DLinePrimitive	0x14	4	r		process
+P_D3DLinePrimitive	0x18	4	lea		??0, ??1, process
+P_D3DMaterialInfo	0x0	4	r		endValidation
+P_D3DMaterialInfo	0x4	4	r		endValidation, validate
+P_D3DMaterialInfo	0x8	4	rw		validate
+P_D3DOutputPrimitive	0x0	4	rw		??0, ??1, render, requestIndices, requestVertices, setIndices, setVertices
+P_D3DOutputPrimitive	0x14	4	rw	class P_DDVertexBuffer * (getVertexBuffer)	??0, containsData, getVertexBuffer, recycleVertices, requestVertices, setVertices
+P_D3DOutputPrimitive	0x18	4	rw	class P_DDVertexBuffer * (getClipperVertexBuffer)	??0, containsData, getClipperVertexBuffer, recycleClipperVertices
+P_D3DOutputPrimitive	0x1c	4	rw	class P_DDIndexBuffer * (getIndexBuffer)	??0, containsData, getIndexBuffer, recycleIndices, render, requestIndices, setIndices
+P_D3DOutputPrimitive	0x20	1	rw		??0, recycleVertices, requestVertices, setVertices
+P_D3DOutputPrimitive	0x21	1	rw		??0, recycleIndices, requestIndices, setIndices
+P_D3DOutputPrimitive	0x22	1	rw		??0, recycleVertices, setD3DProcessing, usesD3DClipping, usesD3DFogging, usesD3DLighting, usesD3DPipeline, usesD3DSoftwareProcessing ...
+P_D3DOutputPrimitive	0x23	4	rw	unsigned int (getD3DSkinningMatrices)	??0, getD3DSkinningMatrices, recycleVertices, setD3DProcessing
+P_D3DParticleBuffer	0x0	4	w		??0, ??1
+P_D3DParticleBuffer	0x2c	4	r		setParticleData
+P_D3DParticleBuffer	0x30	4	lea		??0, ??1
+P_D3DParticleBuffer	0x55	1	r		isDeviceDependentValidated
+P_D3DParticleBuffer	0x76	1	r		isDeviceDependentValidated
+P_D3DParticlePrimitive	0x0	4	w		??0, ??1
+P_D3DParticlePrimitive	0xc	4	rw		process
+P_D3DParticlePrimitive	0x14	4	lea		??0
+P_D3DParticlePrimitive	0x44	4	r		process
+P_D3DParticlePrimitive	0x48	4	lea		??0, ??1
+P_D3DSkinMesh	0x0	4	w		??0, ??1
+P_D3DSkinMesh	0xc	4	w		process
+P_D3DSkinMesh	0x18	4	r		process
+P_D3DSkinMesh	0x1c	4	r		process
+P_D3DSkinMesh	0x20	4	leaw		??0, createDuplicate
+P_D3DSkinMesh	0x24	4	w		??0
+P_D3DSkinMesh	0x28	4	lea		??0, ??1, process
+P_D3DTriangleBuffer	0x0	4	w		??0
+P_D3DTriangleBuffer	0x14	4	rw		setVertexIndex, setVertexIndices
+P_D3DTriangleBuffer	0x2c	4	r		getVertexIndex, setVertexIndex, setVertexIndices
+P_D3DTriangleBuffer	0x30	4	lea		??0
+P_D3DTriangleBuffer	0x55	1	r		isDeviceDependentValidated
+P_D3DTriangleBuffer	0x62	1	r		isDeviceDependentValidated
+P_D3DTriangleMesh	0x0	4	w		??0, ??1
+P_D3DTriangleMesh	0xc	4	rw		process
+P_D3DTriangleMesh	0x18	4	r		preload, process
+P_D3DTriangleMesh	0x1c	4	r		preload, process
+P_D3DTriangleMesh	0x20	4	leaw		??0, createDuplicate
+P_D3DTriangleMesh	0x24	1,4	rw		??0, preload
+P_D3DTriangleMesh	0x28	4	lea		??0, ??1
+P_D3DVertexBuffer	0x0	4	w		??0
+P_D3DVertexBuffer	0x10	4	r		getVSVector1, getVSVector2, getVSVector3, getVSVector4, setVSVector1, setVSVector2, setVSVector3, setVSVector4
+P_D3DVertexBuffer	0x14	4	rw		setAlpha, setDiffuseRGB, setDiffuseRGBA, setFog, setMatrixIndex, setPosition, setSpecularRGB, setSpecularRGBA ...
+P_D3DVertexBuffer	0x18	4	rw		setVSVector1, setVSVector2, setVSVector3, setVSVector4
+P_D3DVertexBuffer	0x2c	4	r		getPosition, setPosition
+P_D3DVertexBuffer	0x30	4	r		getVertexNormal, setVertexNormal
+P_D3DVertexBuffer	0x34	4	r		getAlpha, getDiffuseRGB, getDiffuseRGBA, setAlpha, setDiffuseRGB, setDiffuseRGBA
+P_D3DVertexBuffer	0x38	4	r		getFog, getSpecularRGB, getSpecularRGBA, setFog, setSpecularRGB, setSpecularRGBA
+P_D3DVertexBuffer	0x6c	4	r		getVSVector1, setVSVector1
+P_D3DVertexBuffer	0x70	4	r		getVSVector2, setVSVector2
+P_D3DVertexBuffer	0x74	4	r		getVSVector3, setVSVector3
+P_D3DVertexBuffer	0x78	4	r		getVSVector4, setVSVector4
+P_D3DVertexBuffer	0x7d	4	lea		??0
+P_D3DVertexBuffer	0xa2	1	r		isDeviceDependentValidated
+P_D3DVertexBuffer	0xc3	1	r		isDeviceDependentValidated
+P_D3DVertexBufferManager	0x0	4	w		??0, ??1
+P_D3DVertexBufferManager	0x4	4	lea		??0, ??1, deleteAll, recycle, request
+P_D3DVertexBufferManager	0x10	4	r		deleteAll, dump, request
+P_D3DVertexBufferManager	0x18	4	r		deleteAll
+P_D3DVertexBufferManager	0x1c	4	lea		??0, ??1, deleteAll, recycle, request
+P_D3DVertexBufferManager	0x28	4	r		deleteAll, dump
+P_D3DVertexBufferManager	0x34	4	rw	int (getFreeCount)	??0, deleteAll, getFreeCount, request
+P_D3DVertexBufferManager	0x38	4	rw	int (getUsedCount)	??0, deleteAll, getUsedCount, recycle, request
+P_D3DVertexBufferManager	0x3c	4	rw	class P_D3D * (getDriver)	??0, getDriver
+P_D3DVirtualObject	0x0	4	w		??0, ??1
+P_D3DVirtualObject	0x4	4	r		preparePointLight, prepareProcess, prepareSpotLight
+P_D3DVirtualObject	0x8	4	w		??0
+P_D3DVirtualObject	0xc	4	w		??0
+P_D3DVirtualObject	0x10	4	w		??0
+P_D3DVirtualObject	0x14	4	w		??0
+P_D3DVirtualObject	0x18	4	w		??0
+P_D3DVirtualObject	0x1c	4	w		??0
+P_D3DVirtualObject	0x20	4	lea		prepareDirectionalLight, preparePointLight, prepareSpotLight
+P_D3DVirtualObject	0x24	4	rw		??0, ??1, prepareDirectionalLight, preparePointLight, prepareSpotLight
+P_D3DVirtualObject	0x28	4	rw		??0, ??1, prepareDirectionalLight, preparePointLight, prepareSpotLight
+P_D3DVirtualObject	0x2c	4	w		??0, ??1
+P_D3DVirtualObject	0x30	1	w		prepareDirectionalLight
+P_D3DVirtualObject	0x31	1	w		preparePointLight, prepareSpotLight
+P_DDIndexBuffer	0x0	4	w		??0
+P_DDVertexBuffer	0x0	4	w		??0
+P_Device	0x0	4	w		??0, ??1
+P_Device	0x4	4	lea		??0
+P_Device	0x8	4	rw		??0, getFirstDriver, getNextDriver
+P_Device	0xc	4	lea		??0
+P_Device	0x10	4	w		??0
+P_Device	0x14	4	w		??0
+P_Device	0x18	4	w		??0
+P_Device	0x1c	4	w		??0
+P_Device	0x20	4	rw		??0, ??1
+P_Device	0x24	4	rw		??0, ??1
+P_Device	0x28	4	learw		??0, ??1
+P_Device	0x2c	4	lea		??0
+P_Device	0x30	4	w		??0
+P_Device	0x34	4	lea		??0
+P_Device	0x38	4	w		??0
+P_Device	0x3c	4	w		??0
+P_Device	0x40	4	w		??0
+P_Device	0x44	4	w		??0
+P_Device	0x48	4	rw		??0, ??1
+P_Device	0x4c	4	w		??0
+P_Device	0x50	4	leaw		??0, ??1
+P_Device	0x54	4	lea		??0
+P_Device	0x58	4	rw		??0, getFirstCPUDriver, getNextCPUDriver
+P_Device	0x5c	4	lea		??0
+P_Device	0x60	4	w		??0
+P_Device	0x64	4	w		??0
+P_Device	0x68	4	w		??0
+P_Device	0x6c	4	w		??0
+P_Device	0x70	4	rw		??0, ??1
+P_Device	0x74	4	w		??0
+P_Device	0x78	4	learw		??0, ??1
+P_Device	0x7c	4	lea		??0
+P_Device	0x80	4	w		??0
+P_Device	0x84	4	lea		??0
+P_Device	0x88	4	w		??0
+P_Device	0x8c	4	w		??0
+P_Device	0x90	4	w		??0
+P_Device	0x94	4	w		??0
+P_Device	0x98	4	rw		??0, ??1
+P_Device	0x9c	4	w		??0
+P_Device	0xa0	1	w		??0
+P_Device	0xa1	1	w		??0
+P_Device	0xa2	1	w		??0
+P_DeviceDependentBaseObject	0x0	4	w		??0, ??1
+P_DeviceDependentBaseObject	0x4	4	w		??0
+P_DeviceDependentPixelShader	0x0	4	w		??0, ??1
+P_DeviceDependentVertexShader	0x0	4	w		??0, ??1
+P_DeviceDependentVirtualObject	0x0	4	w		??0, ??1
+P_DeviceDependentVirtualObject	0x4	4	w		??0
+P_DirectionalLight	0x0	4	rw		??0, ??1, drawDirectionField
+P_DirectionalLight	0xc	4	r		dump
+P_DirectionalLight	0x10	4	w		??0, ??1
+P_DirectionalLight	0x5c	4	lea		drawDirectionField
+P_DirectionalLight	0xe0	1	r		drawDirectionField
+P_DirectionalLight	0x110	4	w		prepareProcessScene
+P_DirectionalLight	0x118	4	r		visualization
+P_DirectionalLight	0x11c	4	r		visualization
+P_DirectionalLight	0x120	4	r		visualization
+P_DirectionalLight	0x12c	4	r		dump
+P_DirectionalLight	0x130	4	r		dump
+P_DirectionalLight	0x134	4	r		dump
+P_DirectionalLight	0x13c	4	leaw		??0, drawDirectionField
+P_DirectionalLight	0x140	4	w		??0
+P_DirectionalLight	0x144	4	w		??0
+P_DisplayMode	0x0	4	w		??0, ??1
+P_DisplayMode	0x4	4	lea		??4
+P_DisplayMode	0x8	4	rw		??0, ??1
+P_DisplayMode	0xc	4	rw		??0, ??1, addMultiSampleMode
+P_DisplayMode	0x10	4	rw		??0, ??1, addMultiSampleMode
+P_DisplayMode	0x14	4	lea		??0, ??1, ??4, linkZBufferFormat
+P_DisplayMode	0x18	4	rw		??0
+P_DisplayMode	0x1c	4	rw		??0, linkZBufferFormat
+P_DisplayMode	0x20	4	w		??0
+P_DisplayMode	0x24	4	lea		??4, addRefreshRate
+P_DisplayMode	0x28	4	rw		??0, ??1, addRefreshRate
+P_DisplayMode	0x2c	4	rw		??0, ??1, addRefreshRate
+P_DisplayMode	0x30	4	w		??0, ??1
+P_DisplayMode	0x34	4	lea		??0, ??1, ??4
+P_DisplayMode	0x38	4	rw		??0
+P_DisplayMode	0x3c	4	rw		??0
+P_DisplayMode	0x40	4	w		??0
+P_DisplayMode	0x44	4	w		??0, ??4
+P_DisplayMode	0x48	4	w		??0, ??4
+P_DisplayMode	0x4c	4	w		??0, ??4
+P_DisplayMode	0x50	4	w		??0, ??4
+P_DisplayMode	0x54	4	w		??0, ??4
+P_DisplayMode	0x58	1	w		??0, ??4
+P_DisplayMode	0x59	1	w		??0, ??4
+P_DisplayMode	0x5a	1	w		??0, ??4
+P_DisplayMode	0x5b	1	w		??0, ??4
+P_DisplayMode	0x5c	1	w		??0, ??4
+P_DisplayMode	0x5d	4	w		??0, ??4
+P_DisplayMode	0x61	1	w		??0, ??4
+P_DisplayMode	0x62	4	leaw		??0, ??1, ??4, setRenderTargetFormat
+P_DisplayMode	0x82	1	w		??0
+P_DisplayMode	0x8d	4	leaw		??0, ??1, ??4, setRenderTargetFormat
+P_DisplayMode	0xa1	1,4	rw	bool (setCubeMapSupport); bool (setVolumeMapSupport)	??0, ??4, addMultiSampleMode, canRenderToTextures, setBumpSupport, setCubeMapSupport, setRenderTargetFormat, setVolumeMapSupport ...
+P_DisplayMode	0xa5	1	w		??0, ??4
+P_DisplayMode	0xa6	1	w		??0, ??4
+P_DisplayMode	0xa7	1	w		??0, ??4
+P_DisplayMode	0xa8	1	w		??0, ??4
+P_DisplayMode	0xa9	1	w		??0, ??4
+P_DisplayMode	0xaa	1	w		??0, ??4
+P_DisplayMode	0xab	1	w		??0, ??4
+P_DisplayMode	0xac	1	w		??0, ??4
+P_DisplayMode	0xad	1	w		??0, ??4
+P_DisplayMode	0xae	1	w		??0, ??4
+P_DisplayMode	0xaf	1	w		??0, ??4
+P_DisplayMode	0xb0	1	w		??0, ??4
+P_DisplayMode	0xb1	1	w		??0, ??4
+P_DisplayMode	0xb2	1	w		??0, ??4
+P_DisplayMode	0xb3	1	w		??0, ??4
+P_DisplayMode	0xb4	1	w		??0, ??4
+P_DisplayMode	0xb5	1	w		??0, ??4
+P_DisplayMode	0xb6	1	w		??0, ??4
+P_Driver	0x0	4	rw		??0, ??1, beginScene, clearScreen, clearTextureMemory, deinit, endScene, getBackBuffer ...
+P_Driver	0x4	4	rw		??0, getBackBuffer, getScreenShot, getWidth, saveScreenShot, setFullscreenMode, setWindowMode, swapScreen
+P_Driver	0x8	4	rw		??0, getBackBuffer, getHeight, getScreenShot, saveScreenShot, setFullscreenMode, setWindowMode, swapScreen
+P_Driver	0xc	4	rw		??0, getBitsPerPixel, setFullscreenMode
+P_Driver	0x10	4	rw		??0, getBytesPerPixel, setFullscreenMode
+P_Driver	0x14	4	rw		??0, clearScreenBuffers, setFullscreenMode, setWindowMode
+P_Driver	0x18	4	w		??0, setFullscreenMode
+P_Driver	0x1c	4	rw		??0, setFullscreenMode
+P_Driver	0x20	4	w		??0, setFullscreenMode
+P_Driver	0x24	1	w		??0, setFullscreenMode
+P_Driver	0x28	4	w		??0, setFullscreenMode
+P_Driver	0x2c	1	w		??0, setFullscreenMode
+P_Driver	0x2d	1	w		setFullscreenMode
+P_Driver	0x30	4	rw	class P_Map * (getRenderTarget)	??0, getBitsPerPixel, getBytesPerPixel, getHeight, getRenderTarget, getWidth, setFullscreenMode, setRenderTarget
+P_Driver	0x34	4	rw		getWidth, setRenderTarget
+P_Driver	0x38	4	rw		getHeight, setRenderTarget
+P_Driver	0x3c	4	rw		getBitsPerPixel, setRenderTarget
+P_Driver	0x40	4	rw		getBytesPerPixel, setRenderTarget
+P_Driver	0x44	4	lea		??1, linkHWAccelerationLevel
+P_Driver	0x48	4	rw	class P_Driver::P_HWAccelerationLevel const * (getFirstHWAccelerationLevel)	??0, ??1, getFirstHWAccelerationLevel, getNextHWAccelerationLevel, init
+P_Driver	0x4c	4	rw		??0, getNextHWAccelerationLevel, init, linkHWAccelerationLevel
+P_Driver	0x50	4	w		??0
+P_Driver	0x54	4	rw	class P_DriverCaps const * (getDriverCaps)	??0, deinit, getDriverCaps, init
+P_Driver	0x58	4	w		??0
+P_Driver	0x5c	4	lea		??0, linkDriver
+P_Driver	0x6c	4	lea		??0, ??1
+P_Driver	0x7c	4	lea		??0, ??1
+P_Driver	0x8c	4	lea		??1
+P_Driver	0x90	4	w		??0
+P_Driver	0x94	4	w		??0
+P_Driver	0x98	4	w		??0
+P_Driver	0x9c	4	w		??0, setGamma
+P_Driver	0xa0	4	w		??0, setFullscreenMode, setWindowMode
+P_Driver	0xa4	4	lea		??0, ??1
+P_Driver	0xbc	4	rw		??0, ??1, clearTextureMemory, deinit, init, restoreDisplayMode, setFullscreenMode, setGamma ...
+P_Driver	0xc0	4	rw		??0, init
+P_Driver	0xc4	4	rw		??0, setFullscreenMode
+P_Driver	0xc8	1	w		??0, beginScene, endScene, init
+P_DriverCaps	0x0	4	w		??0, ??1
+P_DriverCaps	0x4	1	w		??0, ??4
+P_DriverCaps	0x5	1	w		??0, ??4
+P_DriverCaps	0x6	1	w		??0, ??4
+P_DriverCaps	0x7	1	rw		??0, ??4, canRenderToWindow
+P_DriverCaps	0x8	1	w		??0, ??4
+P_DriverCaps	0x9	1	w		??0, ??4
+P_DriverCaps	0xa	1	w		??0, ??4
+P_DriverCaps	0xb	1	w		??0, ??4
+P_DriverCaps	0xc	1	w		??0, ??4
+P_DriverCaps	0xd	1	w		??0, ??4
+P_DriverCaps	0xe	1	w		??0, ??4
+P_DriverCaps	0xf	1	w		??0, ??4
+P_DriverCaps	0x10	4	w		??0, ??4
+P_DriverCaps	0x14	4	w		??0, ??4
+P_DriverCaps	0x18	1	w		??0, ??4
+P_DriverCaps	0x19	1	w		??0, ??4
+P_DriverCaps	0x1a	1	w		??0, ??4
+P_DriverCaps	0x1b	1	w		??0, ??4
+P_DriverCaps	0x1c	1	w		??0, ??4
+P_DriverCaps	0x1d	1	w		??0, ??4
+P_DriverCaps	0x1e	1	w		??0, ??4
+P_DriverCaps	0x1f	1	w		??0, ??4
+P_DriverCaps	0x20	1	w		??0, ??4
+P_DriverCaps	0x21	1	w		??0, ??4
+P_DriverCaps	0x24	4	w		??0, ??4
+P_DriverCaps	0x28	4	w		??0, ??4
+P_DriverCaps	0x2c	4	w		??0, ??4
+P_DriverCaps	0x30	4	w		??0, ??4
+P_DriverCaps	0x34	4	w		??0, ??4
+P_DriverCaps	0x38	4	w		??0, ??4
+P_DriverCaps	0x3c	4	w		??0, ??4
+P_DriverCaps	0x40	4	w		??0, ??4
+P_DriverCaps	0x44	4	w		??0, ??4
+P_DriverCaps	0x48	1	w		??0, ??4
+P_DriverCaps	0x49	1	w		??0, ??4
+P_DriverCaps	0x7f	4	lea		??0, ??1, linkWindowMode
+P_DriverCaps	0x138	4	lea		??1, ??4, linkMode
+P_DriverCaps	0x13c	4	rw		??0
+P_DriverCaps	0x140	4	rw		??0, linkMode
+P_DriverCaps	0x144	4	w		??0
+P_DriverException_DirectDrawError	0x0	4	w		??0
+P_DriverMap	0x0	4	w		??0, ??1
+P_DriverMap	0x4	4	w		??0, ??1
+P_DriverMap	0x24	1	w		??0
+P_Font	0x5	4	r		validate
+P_Font	0x19	4	r		validate
+P_Font	0x1d	4	r		validate
+P_Font	0x21	4	lea		??0, ??1, validate
+P_Font	0x42	1	rw		??0, validate
+P_Font	0x44	4	rw		??0, ??1, validate
+P_Font	0x48	4	rw		??0, ??1, validate
+P_Font	0x4c	4	rw		getViewportSize, validate
+P_Font	0x50	4	lea		validate
+P_Font	0x450	4	lea		??0
+P_Font	0x45c	4	lea		validate
+P_LODObject	0x0	4	rw		??0, ??1, calculateLOD
+P_LODObject	0x10	4	w		??0, ??1
+P_LODObject	0x80	4	lea		calculateLOD
+P_LODObject	0xe0	1,2	rw		??0, calculateLOD
+P_LODObject	0x110	4	rw	int (getUsedLOD)	??0, calculateLOD, copyContents, getUsedLOD, getUsedLODObject, removeLODObject
+P_LODObject	0x114	4	rw	bool (getForce); int (getForcedLOD)	??0, calculateLOD, copyContents, forceOff, forceOn, getForce, getForcedLOD
+P_LODObject	0x118	4	rw	int (getLevelCount)	??0, ??1, calculateLOD, copyContents, deleteAllLODObjects, getLevelCount, getUsedLODObject
+P_LODObject	0x11c	4	rw	class P_BaseObject * (getLODObject); float (getRange)	??0, ??1, calculateLOD, copyContents, deleteAllLODObjects, getLODObject, getRange, getUsedLODObject ...
+P_LayerArray	0x4	4	rw		??0, ??1, insertLayer, isAssociative, removeLayer, setInfo, verbose
+P_LayerArray	0x8	4	rw		??0, ??1, insertLayer, removeLayer, verbose
+P_LayerArray	0xc	4	w		??0, ??1
+P_LineBuffer	0x0	4	w		??0
+P_LinePrimitive	0x0	4	w		??0, ??1
+P_LinePrimitive	0x4	4	r		??0, ??1
+P_LinePrimitive	0xc	4	w		recycle
+P_LinePrimitive	0x14	4	rw		??0, ??1, calculateBoundingVolumes, copyContents, deleteDeviceDependent
+P_Map	0x0	1	rw	bool (isConstructed)	construct, destruct, isConstructed
+P_Map	0x4	4	rw		validate
+P_Map	0x8	4	rw		construct, validate
+P_Map	0xc	4	lea		??0, validate
+P_Map	0x10	4	rw		??1, destruct, validate
+P_Map	0x14	4	rw		??1, validate
+P_Map	0x18	4	w		??1
+P_Map	0x1c	4	lea		validate
+P_Map	0x20	4	rw		??0, ??1, validate
+P_Map	0x24	4	rw		??0, ??1, validate
+P_Map	0x28	4	w		??0, ??1
+P_Map	0x2c	4	lea		??0, ??1, construct, validate
+P_Map	0x31	4	r		validate
+P_Map	0x3d	4	r		validate
+P_Map	0x45	4	r		validate
+P_Map	0x49	4	r		validate
+P_Map	0x4d	4	lea		??0, ??1, validate
+P_Map	0x51	1	r		validate
+P_Map	0x52	4	r		validate
+P_Map	0x66	4	r		validate
+P_Map	0x6a	4	r		validate
+P_Map	0x70	4	rw		setValues, validate
+P_Map	0x74	4	learw		setValues, update, validate
+P_Map	0x78	4	learw		setValues, update, validate
+P_Map	0x7c	4	lear		validate
+P_Map	0x80	4	lear		validate
+P_Map	0x84	4	rw	class P_TextureFormat const * (getTextureFormat)	getTextureFormat, setValues, validate
+P_Map	0x8c	4	r		getTextureFormat, validate
+P_Map	0x90	4	r		addToTextureMemory, removeFromTextureMemory
+P_Map	0x9c	4	rw		??0, ??1
+P_Map	0xa0	4	w		??0, ??1
+P_Map	0xa4	4	w		??0, ??1
+P_Map	0xac	4	w		validate
+P_Map	0xb0	4	rw	int (getUsageCount)	addUsageCount, getUsageCount, resetUsageCount
+P_Material	0x0	4	w		??0, ??1
+P_Material	0x4	4	rw	bool (isBlendingEnabled); bool (isOpaque); class P_DeviceMaterialInfo * (getDeviceMaterial); class P_MaterialInfo * (getInfoBlock); class P_MaterialSwitchObject * (getMaterialSwitchObjectAfter); class P_MaterialSwitchObject * (getMaterialSwitchObjectBefore); enum P_MaterialDefinitions::TextureCoordinateSource (getTextureCoordinateSource); int (getMappingCount); unsigned int (getPassCount)	??0, ??1, addFogLayer, addLayer, addShadingLayer, addTextureLayer, enableAlphaTest, enableFogging ...
+P_Material	0x8	4	lea		??0, init
+P_Material	0xc	4	rw	class P_Map * (getTexture)	??0, ??1, getTexture, getTextureCount, init, setTexture
+P_Material	0x10	4	rw		??0, ??1, getTextureCount, init
+P_Material	0x14	4	w		??0, ??1
+P_Material	0x18	4	rw		??0, getFogSource, init, setFogSource
+P_Material	0x1c	4	rw	enum P_MaterialDefinitions::AlphaSource (getAlphaSource)	??0, getAlphaSource, init, setAlphaSource
+P_Material	0x20	4	rw	enum P_MaterialDefinitions::DiffuseSource (getDiffuseSource)	??0, enableLighting, getDiffuseSource, init, setDiffuseSource, setLightingColorSource
+P_Material	0x24	4	rw	enum P_MaterialDefinitions::SpecularSource (getSpecularSource)	??0, enableLighting, enableSpecular, getSpecularSource, init, setLightingColorSource, setSpecularSource
+P_Material	0x28	4	rw	enum P_MaterialDefinitions::VertexNormalSource (getVertexNormalSource)	??0, enableLighting, getVertexNormalSource, init, setVertexNormalSource
+P_Material	0x2c	4	rw	unsigned int (getLightingColorSource)	??0, enableLighting, enableSpecular, getLightingColorSource, init, setLightingColorSource
+P_Material	0x30	1	rw	bool (isLightingEnabled)	??0, enableLighting, enableSpecular, init, isLightingEnabled, setLightingColorSource
+P_Material	0x31	1	rw	bool (isSpecularEnabled)	??0, enableLighting, enableSpecular, init, isSpecularEnabled, setLightingColorSource
+P_Material	0x34	4	lea		??0, getAmbientColor, init, setAmbientColor
+P_Material	0x44	4	leaw		??0, getDiffuseColor, init, setDiffuseColor
+P_Material	0x48	4	w		??0
+P_Material	0x4c	4	w		??0
+P_Material	0x50	4	w		??0
+P_Material	0x54	4	leaw		??0, getSpecularColor, init, setSpecularColor
+P_Material	0x58	4	w		??0
+P_Material	0x5c	4	w		??0
+P_Material	0x60	4	w		??0
+P_Material	0x64	4	leaw		??0, getEmissiveColor, init, setEmissiveColor
+P_Material	0x68	4	w		??0
+P_Material	0x6c	4	w		??0
+P_Material	0x70	4	w		??0
+P_Material	0x74	4	leaw		??0, getFogColor, init, setFogColor
+P_Material	0x78	4	w		??0
+P_Material	0x7c	4	w		??0
+P_Material	0x80	4	w		??0
+P_Material	0x84	4	rw	float (getSpecularExponent)	??0, getSpecularExponent, init, setSpecularExponent
+P_Material	0x88	4	rw	unsigned long (getFactor)	??0, getFactor, init, setFactor
+P_Material	0x8c	1	rw	unsigned char (getAlphaReference)	??0, getAlphaReference, init, setAlphaReference
+P_Material	0x90	4	learw		??0, getPipelineVertexFormat, setPipelineVertexFormat
+P_Material	0x94	4	w		??0, setPipelineVertexFormat
+P_Material	0x98	4	rw	float (getTesselation)	??0, getTesselation, init, setTesselation
+P_Material	0x9c	4	rw	unsigned int (getSortPriority); unsigned int (setSortPriority)	??0, getSortPriority, init, setSortPriority, validate
+P_Material	0xa0	4	rw	float (getDetailOffset); float (setDetailOffset)	??0, getDetailOffset, init, setDetailOffset
+P_Material	0xa4	4	rw	enum P_MaterialDefinitions::CullingMode (getBackfaceCullingMode)	??0, getBackfaceCullingMode, init, setBackfaceCullingMode
+P_Material	0xa8	4	rw	enum P_MaterialDefinitions::DepthBufferMode (getDepthBufferMode)	??0, getDepthBufferMode, init, setDepthBufferMode, validate
+P_Material	0xac	4	r	unsigned int (getUniqueID)	getUniqueID
+P_Material	0xb0	1	rw	bool (hasChanged); bool (setChanged)	??0, enableAlphaTest, enableFogging, enableLighting, enableSpecular, enableTextureProjection, enableTextureTransformation, hasChanged ...
+P_Material	0xb4	4	lea		??0, ??1, getDeviceDependentVertexShader, getVertexShader, setVertexShaderFromFile
+P_Material	0xbc	4	r		??0, ??1, getDeviceDependentVertexShader, setVertexShaderFromFile
+P_Material	0xc4	4	lea		??0, ??1, getDeviceDependentPixelShader, getPixelShader, setPixelShaderFromFile
+P_Material	0xcc	4	r		??0, ??1, getDeviceDependentPixelShader, setPixelShaderFromFile
+P_MaterialInfo	0x28	4	r		getTextureCoordinateSource
+P_MaterialInfo	0x2c	4	r		usesTextureProjection, usesTextureTransformation
+P_MaterialInfo	0x40	4	r	unsigned int (getUniqueID)	getUniqueID
+P_MaterialInfo	0x44	4	r	enum P_MaterialInfo::State (getState)	getState
+P_ObjectContainer	0x0	4	w		??0, ??1
+P_ObjectContainer	0x4	4	w		??0
+P_ObjectContainer	0x8	4	rw	class P_BaseObject * (getFirstChild); class P_BaseObject * (setFirstChild)	??0, getFirstChild, setFirstChild
+P_ObjectContainer	0xc	4	rw	class P_BaseObject * (getLastChild); class P_BaseObject * (setLastChild)	??0, getLastChild, setLastChild
+P_OutputPrimitive	0x0	4	rw		??0, ??1, recycle
+P_OutputPrimitive	0x4	4	rw	class P_VirtualObject * (getObject)	??0, getObject, getPrimitiveInstance, setPrimitiveInstance
+P_OutputPrimitive	0x8	4	rw	int (getPrimitiveInstanceIndex)	??0, getPrimitiveInstance, getPrimitiveInstanceIndex, setPrimitiveInstance
+P_OutputPrimitive	0xc	4	rw	enum P_MaterialDefinitions::CullingMode (getBackfaceCullingMode); enum P_MaterialDefinitions::CullingMode (setBackfaceCullingMode)	??0, getBackfaceCullingMode, setBackfaceCullingMode
+P_OutputPrimitive	0x10	4	rw	enum P_OutputPrimitive::Type (getType); enum P_OutputPrimitive::Type (setType)	??0, getType, setType
+P_ParticleBuffer	0x0	4	w		??0
+P_ParticlePrimitive	0x0	4	w		??0, ??1
+P_ParticlePrimitive	0x4	4	r		??1
+P_ParticlePrimitive	0xc	4	w		recycle
+P_ParticlePrimitive	0x14	4	lea		??0, getReferenceMatrix
+P_ParticlePrimitive	0x44	4	r		??1, deleteDeviceDependent
+P_ParticleSystemBase	0x0	4	w		??1
+P_ParticleSystemBase	0x10	4	w		??1
+P_ParticleSystemBase	0x130	4	r		dump
+P_ParticleSystemBase	0x140	4	r		createParticle
+P_ParticleSystemBase	0x144	4	lea		beginParticleDump, getReferenceMatrix
+P_ParticleSystemBase	0x174	2,4	rw	int (getFirstAliveParticle)	createParticle, dump, getFirstAliveParticle, killParticle, reset
+P_ParticleSystemBase	0x178	4	rw		createParticle, killParticle, reset
+P_ParticleSystemBase	0x17c	2,4	rw		baseallocate, createParticle, killParticle, reset
+P_ParticleSystemBase	0x180	2,4	rw		baseallocate, createParticle, killParticle, reset
+P_ParticleSystemBase	0x184	4	rw		createParticle, endParticleDump, killParticle, reset
+P_ParticleSystemBase	0x188	4	lea		baseallocate, dump
+P_ParticleSystemBase	0x18c	4	rw		??1, addParticle, baseallocate, beginParticleDump, endParticleDump
+P_ParticleSystemBase	0x190	4	rw		??1, baseallocate, beginParticleDump, endParticleDump
+P_ParticleSystemBase	0x194	4	w		??1
+P_ParticleSystemBase	0x198	4	lea		baseallocate
+P_ParticleSystemBase	0x19c	4	rw	int (getNextAliveParticle)	??1, baseallocate, createParticle, getNextAliveParticle, killParticle, reset
+P_ParticleSystemBase	0x1a0	4	rw		??1, baseallocate, createParticle, reset
+P_ParticleSystemBase	0x1a4	4	w		??1
+P_ParticleSystemBase	0x1a8	4	lea		baseallocate
+P_ParticleSystemBase	0x1ac	4	rw		??1, addParticle, baseallocate
+P_ParticleSystemBase	0x1b0	4	w		??1
+P_ParticleSystemBase	0x1b4	4	w		??1
+P_PixelShader	0x0	4	w		??0, ??1
+P_PixelShader	0x4	4	lea		??0
+P_PixelShader	0x8	4	rw		??1
+P_PixelShader	0xc	4	w		??1
+P_PixelShader	0x10	4	w		??1
+P_PixelShader	0x18	4	r	class P_DeviceDependentPixelShader * (getDeviceDependent)	getDeviceDependent
+P_PointLight	0x0	4	w		??0, ??1
+P_PointLight	0xc	4	r		dump
+P_PointLight	0x10	4	w		??0, ??1
+P_PointLight	0x110	4	w		prepareProcessScene
+P_PointLight	0x118	4	r		visualization
+P_PointLight	0x11c	4	r		visualization
+P_PointLight	0x120	4	r		visualization
+P_PointLight	0x12c	4	r		dump
+P_PointLight	0x13c	4	rw	float (getBoundingRadius); float (getFalloffRange)	??0, copyContents, drawFalloffRange, getAttenuation, getBoundingRadius, getFalloffRange, setFalloffRange
+P_PointLight	0x140	4	leaw		??0, getAttenuation
+P_PointLight	0x144	4	w		??0
+P_PointLight	0x148	4	w		??0
+P_Primitive	0x0	4	w		??0, ??1
+P_Primitive	0x4	4	rw	class P_CPUDriver * (getCPUDriver)	??0, getCPUDriver
+P_Primitive	0x8	4	rw	int (getReferenceCount)	??0, addReference, getReferenceCount, removeReference
+P_Primitive	0xc	4	w		??0
+P_Primitive	0x10	1	rw	bool (setBoundingVolumesValid)	??0, areBoundingVolumesValid, copyContents, invalidateBoundingVolumes, setBoundingVolumesValid
+P_PrimitiveInstance	0x0	4	w		??0, ??1
+P_PrimitiveInstance	0x4	4	rw	class P_Primitive * (getPrimitive)	??0, ??1, ??4, duplicate, getPrimitive, reset, setPrimitive
+P_PrimitiveInstance	0x8	4	rw	class P_OutputPrimitive * (getOutputPrimitive)	??0, ??1, ??4, duplicate, getOutputPrimitive, reset, setPrimitive
+P_PrimitiveInstance	0xc	4	rw	class P_Material * (getMaterial)	??0, getMaterial, reset, setMaterial
+P_PrimitiveInstance	0x10	4	lea		copyContents, reset, setTextureMatrix
+P_PrimitiveInstance	0x14	4	rw	class M_Matrix4Template<float> const & (getTextureMatrix)	??0, ??1, getTextureMatrix, removeTextureMatrices, setTextureMatrix
+P_PrimitiveInstance	0x18	4	rw		??0, ??1, removeTextureMatrices
+P_PrimitiveInstance	0x1c	4	w		??0, ??1
+P_PrimitiveInstance	0x20	4	lea		reset
+P_PrimitiveInstance	0x24	4	rw	class M_Vector4Template<float> * (getVertexShaderConstants); class M_Vector4Template<float> const & (getVertexShaderConstant)	??0, ??1, getVertexShaderConstant, getVertexShaderConstantCount, getVertexShaderConstants, reset, setVertexShaderConstant, setVertexShaderConstantCount ...
+P_PrimitiveInstance	0x28	4	rw		??0, ??1, getVertexShaderConstantCount, reset
+P_PrimitiveInstance	0x2c	4	w		??0, ??1
+P_PrimitiveInstance	0x30	4	lea		reset
+P_PrimitiveInstance	0x34	4	rw	class M_Vector4Template<float> * (getPixelShaderConstants); class M_Vector4Template<float> const & (getPixelShaderConstant)	??0, ??1, getPixelShaderConstant, getPixelShaderConstantCount, getPixelShaderConstants, reset, setPixelShaderConstant, setPixelShaderConstantCount ...
+P_PrimitiveInstance	0x38	4	rw		??0, ??1, getPixelShaderConstantCount, reset
+P_PrimitiveInstance	0x3c	4	w		??0, ??1
+P_PrimitiveInstance	0x40	1	rw	bool (isSorting)	??0, copyContents, disableSorting, enableSorting, isSorting, reset, setMaterial
+P_PrimitiveInstance	0x41	1	rw	bool (isEnabled)	??0, copyContents, disable, enable, isEnabled, reset
+P_ReferenceBaseObject	0x0	4	w		??0, ??1
+P_ReferenceBaseObject	0x4	4	r		isInsideViewVolume
+P_ReferenceCPUDriver	0x0	4	w		??0, ??1
+P_ReferenceMeshImplementation	0x0	4	w		??0
+P_ReferenceSkinMesh	0x0	4	w		??0, ??1
+P_ReferenceSkinMesh	0xc	4	rw		process
+P_ReferenceSkinMesh	0x18	4	r		debugGetBoundingVolumes, process
+P_ReferenceSkinMesh	0x1c	4	r		process
+P_ReferenceSkinMesh	0x20	4	leaw		??0, createDuplicate
+P_ReferenceSkinMesh	0x24	4	w		??0
+P_ReferenceSkinMesh	0x28	4	lea		??0, ??1, process
+P_ReferenceSkinMesh	0x30	4	w		process
+P_ReferenceTriangleBuffer	0x0	4	w		??0
+P_ReferenceTriangleBuffer	0x14	4	rw		setVertexIndex, setVertexIndices
+P_ReferenceTriangleBuffer	0x2c	4	r		getVertexIndex, setVertexIndex, setVertexIndices
+P_ReferenceTriangleMesh	0x0	4	w		??0, ??1
+P_ReferenceTriangleMesh	0xc	4	w		process
+P_ReferenceTriangleMesh	0x18	4	r		process
+P_ReferenceTriangleMesh	0x1c	4	r		process
+P_ReferenceTriangleMesh	0x20	4	leaw		??0, createDuplicate
+P_ReferenceTriangleMesh	0x24	4	w		??0
+P_ReferenceTriangleMesh	0x28	4	lea		??0, ??1, process
+P_ReferenceTriangleMesh	0x30	4	w		process
+P_ReferenceVertexBuffer	0x0	4	w		??0
+P_ReferenceVertexBuffer	0x14	4	rw		setAlpha, setDiffuseRGB, setDiffuseRGBA, setFog, setMatrixIndex, setPosition, setSpecularRGB, setSpecularRGBA ...
+P_ReferenceVertexBuffer	0x2c	4	r		getPosition, setPosition
+P_ReferenceVertexBuffer	0x30	4	r		getVertexNormal, setVertexNormal
+P_ReferenceVertexBuffer	0x34	4	r	float (getAlpha)	getAlpha, getDiffuseRGB, getDiffuseRGBA, setAlpha, setDiffuseRGB, setDiffuseRGBA
+P_ReferenceVertexBuffer	0x38	4	r	float (getFog)	getFog, getSpecularRGB, getSpecularRGBA, setFog, setSpecularRGB, setSpecularRGBA
+P_ReferenceVirtualObject	0x0	4	w		??1
+P_ReferenceVirtualObject	0x4	4	r		preparePointLight, prepareProcess
+P_ReferenceVirtualObject	0x8	4	w		??0
+P_ReferenceVirtualObject	0xc	4	w		??0
+P_ReferenceVirtualObject	0x10	4	w		??0
+P_ReferenceVirtualObject	0x18	4	lea		prepareProcess
+P_ReferenceVirtualObject	0x200	4	r		preparePointLight
+P_ReferenceVirtualObject	0x204	4	r		??1, preparePointLight
+P_Scene	0x0	4	w		??0, ??1
+P_Scene	0x10	4	leaw		??0, ??1
+P_Scene	0x28	4	rw		??0, collide, insertToCollisionBuffer, linkVisible
+P_Scene	0x2c	4	rw		??0, collide, linkVisible
+P_Scene	0x30	4	rw		??0, collide, linkVisible
+P_Scene	0x34	4	rw		??0, collide, linkVisible
+P_Scene	0x38	4	rw	class P_Camera * (getCamera)	??0, getCamera, render
+P_Scene	0x3c	4	rw	float (getLineWidth2D); float (setLineWidth2D)	??0, ??1, drawLine, getLineWidth2D, setLineWidth2D
+P_Scene	0x40	4	rw		??0, ??1, drawLine
+P_Scene	0x44	4	learw		??0, drawLine, dump, getLineColor, setLineColor
+P_Scene	0x48	4	rw		??0, dump
+P_Scene	0x4c	4	rw		??0, dump
+P_Scene	0x50	4	rw		??0, dump
+P_Scene	0x54	4	learw		??0, dump, getAmbientColor, setAmbientColor
+P_Scene	0x58	4	rw		??0, dump
+P_Scene	0x5c	4	rw		??0, dump
+P_Scene	0x60	4	rw		??0, dump
+P_Scene	0x64	4	rw	float (getFogStart); float (setFogStart)	??0, getFogStart, setFogStart
+P_Scene	0x68	4	rw	float (getFogEnd); float (setFogEnd)	??0, getFogEnd, setFogEnd
+P_Scene	0x6c	4	rw	float (getFogDensity); float (setFogDensity)	??0, getFogDensity, setFogDensity
+P_Scene	0x70	4	w		??0
+P_Scene	0x78	4	rw	enum P_Scene::FillMode (getFillMode); enum P_Scene::FillMode (setFillMode)	??0, getFillMode, setFillMode
+P_Scene	0x7c	1	rw		??0, disableRendering, doesRendering, enableRendering
+P_SkinMesh	0x0	4	w		??0, ??1
+P_SkinMesh	0x10	1	w		calculateBoundingVolumes
+P_SkinMesh	0x18	4	r		allocate
+P_SkinMesh	0x1c	4	r		allocate
+P_SkinMesh	0x20	4	leaw		??0, allocate
+P_SkinMesh	0x24	1,4	rw		??0, allocate
+P_SortBuffer	0x0	4	r		addEntry
+P_SortBuffer	0x4	4	r		addEntry
+P_SortBuffer	0x8	4	r		addEntry
+P_SortBuffer	0xc	4	r		addEntry
+P_SortBuffer	0x10	4	rw		addEntry
+P_SortBuffer	0x14	4	r		addEntry
+P_SpotLight	0x0	4	rw		??0, ??1, duplicate
+P_SpotLight	0xc	4	r		dump
+P_SpotLight	0x10	4	w		??0, ??1
+P_SpotLight	0x110	4	w		prepareProcessScene
+P_SpotLight	0x118	4	r		visualization
+P_SpotLight	0x11c	4	r		visualization
+P_SpotLight	0x120	4	r		visualization
+P_SpotLight	0x12c	4	r		dump
+P_SpotLight	0x130	4	r		dump
+P_SpotLight	0x134	4	r		dump
+P_SpotLight	0x13c	4	leaw		??0, copyContents
+P_SpotLight	0x140	4	w		??0
+P_SpotLight	0x144	4	rw		??0, dump
+P_SpotLight	0x148	4	learw		??0, dump, getAttenuation
+P_SpotLight	0x14c	4	rw		??0, dump
+P_SpotLight	0x150	4	w		??0
+P_SpotLight	0x154	4	rw	float (getBoundingRadius)	copyContents, drawFalloffCone, drawHotspotCone, getAttenuation, getBoundingRadius, setFalloffRange
+P_SpotLight	0x158	4	rw	float (setHotspotAngle)	copyContents, drawHotspotCone, setFalloffAngle, setHotspotAngle
+P_SpotLight	0x15c	4	rw		copyContents, drawFalloffCone, setFalloffAngle
+P_Sprite	0x0	4	w		??0, ??1
+P_Sprite	0xc	4	r		dump
+P_Sprite	0x10	4	w		??0, ??1
+P_Sprite	0x50	4	lea		accessPosition, getPosition
+P_Sprite	0x8c	4	lea		executeAlways
+P_Sprite	0xc0	4	w		calculateBoundingVolumes
+P_Sprite	0xc4	4	lea		calculateBoundingVolumes
+P_Sprite	0xd0	4	lea		calculateBoundingVolumes
+P_Sprite	0xe0	1,2	rw		??0, executeAlways
+P_Sprite	0xe1	1	w		calculateBoundingVolumes
+P_Sprite	0x110	4	w		??0
+P_Sprite	0x130	4	lea		dump
+P_Sprite	0x138	1	w		??0
+P_Sprite	0x140	4	lea		??0, ??1, duplicate
+P_Sprite	0x144	4	r		calculateBoundingVolumes, executeAlways
+P_Sprite	0x148	4	r		calculateBoundingVolumes, executeAlways
+P_Sprite	0x14c	4	r		executeAlways
+P_Sprite	0x150	4	lea		executeAlways
+P_Sprite	0x160	4	rw		??0, executeAlways
+P_Sprite	0x164	4	r		executeAlways
+P_Sprite	0x168	4	r		executeAlways
+P_Sprite	0x16c	4	r		executeAlways
+P_Sprite	0x170	4	r		executeAlways
+P_Sprite	0x174	4	r		executeAlways
+P_Sprite	0x178	4	r		dump, executeAlways
+P_Sprite	0x17c	4	r		dump, executeAlways
+P_Sprite	0x180	4	r		executeAlways
+P_Sprite	0x184	4	rw		??0, executeAlways
+P_Sprite	0x188	4	leaw		??0, copyContents, executeAlways, getScreenPosition, setScreenPosition
+P_Sprite	0x18c	4	w		??0, copyContents, executeAlways, setScreenPosition
+P_TestParticleSystem	0x0	4	w		??0, ??1
+P_TestParticleSystem	0x10	4	w		??0, ??1
+P_TestParticleSystem	0x19c	4	r		??0
+P_TestParticleSystem	0x1a0	4	r		??0
+P_TestParticleSystem	0x1ac	4	r		executeAlways
+P_TestParticleSystem	0x1b0	4	r		executeAlways
+P_TestParticleSystem	0x1b8	4	lea		??0, ??1
+P_TestParticleSystem	0x1bc	4	r		??0, executeAlways
+P_TestParticleSystem	0x1c8	4	w		??0, executeAlways
+P_TestParticleSystem	0x1cc	4	rw		??0, executeAlways
+P_TestParticleSystem	0x1d0	4	rw		??0, executeAlways
+P_TestParticleSystem	0x1d4	4	rw		??0, executeAlways
+P_TestParticleSystem	0x1d8	4	w		??0, executeAlways
+P_TestParticleSystem	0x1dc	4	rw		??0, executeAlways
+P_Text	0x0	4	w		??0, ??1
+P_Text	0xc	4	r		dump
+P_Text	0x10	4	w		??0, ??1
+P_Text	0x50	4	lea		accessPosition, getPosition
+P_Text	0xc0	4	w		calculateBoundingVolumes
+P_Text	0xc4	4	lea		calculateBoundingVolumes
+P_Text	0xd0	4	lea		calculateBoundingVolumes
+P_Text	0xe0	2	rw		??0
+P_Text	0xe1	1	w		calculateBoundingVolumes
+P_Text	0xf4	4	r		executeAlways
+P_Text	0x100	4	r		dump
+P_Text	0x110	4	w		??0
+P_Text	0x130	4	r		dump
+P_Text	0x134	4	r		dump
+P_Text	0x138	1	w		??0
+P_Text	0x140	4	rw	float (getZAngle); float (setZAngle)	??0, copyContents, executeAlways, getZAngle, setZAngle
+P_Text	0x144	4	rw	enum P_Text::ReferencePoint (getReferencePoint); enum P_Text::ReferencePoint (setReferencePoint)	??0, copyContents, executeAlways, getReferencePoint, setReferencePoint
+P_Text	0x148	4	lea		??0, copyContents, dump
+P_Text	0x14c	4	rw		??0, ??1, clear
+P_Text	0x150	4	rw		??0, ??1, clear
+P_Text	0x154	4	w		??0, ??1
+P_Text	0x158	4	lear		??0, append, clear, copyContents, dump, print
+P_Text	0x15c	4	rw	char const * (getString)	??0, ??1, clear, dump, executeAlways, getString, getViewportSize, print
+P_Text	0x160	4	rw		??0, ??1, append, dump, executeAlways
+P_Text	0x164	4	rw		??0, ??1, dump
+P_Text	0x168	4	rw	class P_Font * (getFont)	??0, copyContents, dump, executeAlways, getFont, getViewportSize, setFont
+P_Text	0x16c	4	learw		??0, copyContents, dump, executeAlways, getPosition, setPosition
+P_Text	0x170	4	rw		??0, copyContents, dump, executeAlways, setPosition
+P_Text	0x174	4	learw		??0, copyContents, dump, executeAlways, getScale, getViewportSize, setScale
+P_Text	0x178	4	w		??0, copyContents, executeAlways, getViewportSize, setScale
+P_Text	0x17c	4	learw		??0, copyContents, getColor, setColor
+P_Text	0x180	4	w		??0
+P_Text	0x184	4	w		??0
+P_Text	0x188	4	w		??0
+P_Text	0x18c	1	w		??0, copyContents, setColor, setFont
+P_TextureFormat	0x0	4	w		??0, ??1
+P_TextureFormat	0x4	4	w		??4, setFormat
+P_TextureFormat	0x8	4	w		??4, setFormat
+P_TextureFormat	0xc	4	w		??4, setFormat
+P_TextureFormat	0x10	4	w		??4, setFormat
+P_TextureFormat	0x14	4	w		??4, setFormat
+P_TextureFormat	0x18	4	rw		??4, setFormat, verbose
+P_TextureFormat	0x1c	4	rw		??4, setFormat, verbose
+P_TextureFormat	0x20	1	rw		??0, ??4, setFormat, verbose
+P_TextureFormat	0x21	1	rw		??4, setFormat, verbose
+P_TextureFormat	0x22	1	w		??4, setFormat
+P_TextureFormat	0x23	1	rw		??4, setFormat, verbose
+P_TextureFormat	0x24	1	rw		??4, setFormat, verbose
+P_TextureFormat	0x25	1	rw		??4, setFormat, verbose
+P_TextureFormat	0x26	1	rw		??4, setFormat, verbose
+P_TextureFormat	0x27	1	w		??4, setFormat
+P_TextureFormat	0x28	1	w		??4, setFormat
+P_TextureFormat	0x29	1	w		??4, setFormat
+P_TextureFormat	0x2a	1	w		??4, setFormat
+P_TriangleBuffer	0x0	4	w		??0
+P_TriangleMesh	0x0	4	w		??0, ??1
+P_TriangleMesh	0x10	1	w		calculateBoundingVolumes
+P_TriangleMesh	0x18	4	r		allocate, calculateBoundingVolumes
+P_TriangleMesh	0x1c	4	r		allocate
+P_TriangleMesh	0x20	4	leaw		??0, allocate
+P_TriangleMesh	0x24	1,4	rw		??0, allocate
+P_TriangleMeshBase	0x0	4	w		??0, ??1
+P_TriangleMeshBase	0x4	4	r		??0, ??1
+P_TriangleMeshBase	0xc	4	w		recycle
+P_TriangleMeshBase	0x10	1	w		unlock
+P_TriangleMeshBase	0x14	1	rw	void (setNormalsValid)	??0, areNormalsValid, copyContents, invalidateNormals, setNormalsValid, unlock
+P_TriangleMeshBase	0x18	4	rw	bool (isLocked)	??0, ??1, copyContents, deleteDeviceDependent, isLocked, lock, unlock
+P_TriangleMeshBase	0x1c	4	rw		??0, ??1, copyContents, deleteDeviceDependent, lock, unlock
+P_TriangleMeshBase	0x20	4	w		??0, copyContents
+P_TriangleMeshBase	0x24	4	w		??0, copyContents
+P_UserData	0x0	4	w		??0, ??1
+P_UserData	0x4	4	w		??0, duplicate
+P_UserData	0x8	4	lea		??0, ??1, duplicate, setName
+P_UserData	0xc	4	r		??1, dump
+P_VertexBuffer	0x0	4	w		??0
+P_VertexFormat	0x0	4	rw	bool (hasDiffuseAndAlpha); bool (hasNormal); bool (hasPosition); bool (hasSpecularAndFog); bool (hasTriangleIndices); bool (hasTriangleNormals); bool (isTransformed); int (getBoneCount); int (getTextureCoordinateCount); int (setTextureCoordinateCount); void (setBoneCountChanged); void (setHasDiffuseAndAlpha); void (setHasNormal); void (setHasPosition); void (setHasSpecularAndFog); void (setHasTriangleIndices); void (setHasTriangleNormals); void (setTextureCoordinateCountChanged); void (setTransformed); void (setTrianglesAreDynamic)	??0, areTrianglesDynamic, clearHasDiffuseAndAlpha, clearHasNormal, clearHasPosition, clearHasSpecularAndFog, clearHasTriangleIndices, clearHasTriangleNormals ...
+P_VertexFormat	0x4	4	rw	bool (isDynamic); bool (isUsageNPatches); bool (isUsageReadAccess); bool (isUsageSoftware); bool (isUsageSystemMemory); class P_VertexFormat const (getUsageBits); int (getVSVectorCount); int (getVSVectorType); void (setDynamic); void (setUsageNPatches); void (setUsageReadAccess); void (setUsageSoftware); void (setUsageSystemMemory); void (setVSVectorCountChanged)	??0, constructFromOldVertexFormat, getFormatBits, getOldFormat, getUsageBits, getVSVectorCount, getVSVectorType, invert ...
+P_VertexShader	0x0	4	w		??0, ??1
+P_VertexShader	0x4	4	lea		??0
+P_VertexShader	0x8	4	rw		??1
+P_VertexShader	0xc	4	w		??1
+P_VertexShader	0x10	4	w		??1
+P_VertexShader	0x14	4	w		??0
+P_VertexShader	0x18	4	w		??0
+P_VertexShader	0x20	4	r	class P_DeviceDependentVertexShader * (getDeviceDependent)	getDeviceDependent
+P_VirtualLight	0x0	4	rw		??0, ??1, linkToScene
+P_VirtualLight	0x10	4	w		??0, ??1
+P_VirtualLight	0xe0	2	rw		??0
+P_VirtualLight	0x108	4	r		dump
+P_VirtualLight	0x10c	4	r		dump
+P_VirtualLight	0x110	4	r	int (getSceneIndex)	dump, getSceneIndex
+P_VirtualLight	0x114	4	w		??0, copyContents, linkToScene
+P_VirtualLight	0x118	4	learw		??0, copyContents, dump
+P_VirtualLight	0x11c	4	rw		??0, dump
+P_VirtualLight	0x120	4	rw		??0, dump
+P_VirtualLight	0x124	4	w		??0
+P_VirtualLight	0x128	4	leaw		??0
+P_VirtualLight	0x12c	4	w		??0
+P_VirtualLight	0x130	4	w		??0
+P_VirtualLight	0x134	4	w		??0
+P_VirtualLight	0x138	4	rw	int (getIndex)	??0, getIndex
+P_VirtualObject	0x0	4	rw		??0, ??1, drawBoundingBox, drawBoundingSphere, drawVertexNormals, init, linkToScene, prepareProcess
+P_VirtualObject	0xc	4	r		dump
+P_VirtualObject	0x10	4	w		??0, ??1
+P_VirtualObject	0x28	4	r		createLinePrimitive, createParticlePrimitive, createSkinMesh, createTriangleMesh, deletePrimitives, setPrimitiveCount
+P_VirtualObject	0x5c	4	lea		drawVertexNormals
+P_VirtualObject	0xbc	4	r		drawBoundingSphere
+P_VirtualObject	0xc0	4	w		calculateBoundingVolumes
+P_VirtualObject	0xc4	4	lea		calculateBoundingVolumes
+P_VirtualObject	0xd0	4	lea		calculateBoundingVolumes
+P_VirtualObject	0xe0	1,2	rw		??0, calculateBoundingVolumes, deletePrimitive, drawBoundingBox, drawVertexNormals, duplicate, init, reCenter ...
+P_VirtualObject	0xe1	1	w		calculateBoundingVolumes
+P_VirtualObject	0x110	4	w		copyContents, init
+P_VirtualObject	0x114	4	rw	class P_DeviceDependentVirtualObject * (getDeviceDependentVirtualObject)	??0, deletePrimitives, getDeviceDependentVirtualObject, init, prepareProcess, setPrimitiveCount
+P_VirtualObject	0x118	4	lea		??0, ??1
+P_VirtualObject	0x11c	4	rw		??0, calculateBoundingVolumes, calculateVertexNormals, createLinePrimitive, createParticlePrimitive, createSkinMesh, createTriangleMesh, deletePrimitive ...
+P_VirtualObject	0x120	4	rw		??0, calculateBoundingVolumes, calculateVertexNormals, deletePrimitives, drawVertexNormals, getLinePrimitiveCount, getLinePrimitiveIndex, getMidPoint ...
+P_VirtualObject	0x124	4	w		??0
+P_VirtualObject	0x128	4	lea		copyContents, getBoneMatrices
+P_VirtualObject	0x12c	4	rw		??0, ??1, init, setBoneMatrices
+P_VirtualObject	0x130	4	rw		??0, ??1, init
+P_VirtualObject	0x134	4	w		??0, ??1
+P_VirtualObject	0x138	1	rw		copyContents, init, prepareProcess
+P_VirtualObject	0x139	1	rw		copyContents, init, reCenter, scale
+P_VirtualObject	0x13c	4	w		copyContents, init, linkToScene
+P_ZBufferFormat	0x0	4	w		??0, ??1
+P_ZBufferFormat	0x4	1	w		??0, ??4
+P_ZBufferFormat	0x5	4	w		??0, ??4
+P_ZBufferFormat	0x9	4	w		??0, ??4
+P_ZBufferFormat	0xd	4	w		??0, ??4
+P_ZBufferFormat	0x11	1	w		??0, ??4
+P_ZBufferFormat	0x12	1	w		??0, ??4
+P_ZBufferFormat	0x13	1	w		??0, ??4
+R_CPUDriver	0x0	4	w		??0
+R_CPUReference	0x0	4	rw		??0, abs, add, clamp, clampMax, clampMin, divide, divide_lo ...
+R_Exception	0x0	4	rw		??0, ??1, GetErrorMessage, ReportError
+R_Exception	0x8	4	rw	char const * (getErrorMessage)	??0, ??4, getErrorMessage
+R_File	0x0	1,4	w		findFirst
+R_File	0x100	4	rw		findFirst, findNext
+R_File	0x104	4	w		findFirst
+R_File	0x248	4	rw		??1, findFirst, loadArchives
+R_File	0x24c	4	w		findFirst
+R_File	0x250	4	lea		findFirst
+R_File	0x350	4	lea		findFirst
+R_File	0x550	4	w		findFirst
+R_File	0x568	4	rw	int (setOverride)	save, setOverride
+R_FileDirectoryChange	0x4	4	rw		??0, ??1, destruct, initializeMembers
+R_FileDirectoryChange	0x8	4	w		??0, ??1, initializeMembers
+R_FileDirectoryChange	0xc	4	rw		??0, ??1, initializeMembers
+R_FileDirectoryChange	0x10	1	rw	bool (isConstructed)	construct, initializeMembers, isConstructed
+R_FileStream	0x0	4	rw		??0, ??1, read
+R_FileStream	0x4	4	rw		??0, ??4, getPosition, size
+R_FileStream	0x8	4	rw		??0, ??4, getPosition, read
+R_FileStream	0xc	4	rw		??0, ??4, read, size
+R_FileStream	0x10	4	rw		??0, ??4, read
+R_FileStream	0x14	4	rw		??0, ??1, ??4, getName, read, seek
+R_MemoryFile	0x0	1	w		construct, initializeMembers
+R_MemoryFile	0x1	1	rw		construct, destruct, initializeMembers
+R_MemoryFile	0x2	4	rw	void const * (getAddress)	construct, destruct, getAddress, initializeMembers, read, save, write
+R_MemoryFile	0x6	4	rw	unsigned int (getSize)	construct, getSize, initializeMembers, peekChunk, read, save, seek, write
+R_MemoryFile	0xa	4	rw		construct, initializeMembers, write
+R_MemoryFile	0xe	4	rw		construct, initializeMembers, write
+R_MemoryFile	0x12	4	w		construct, initializeMembers, toRead
+R_MemoryFile	0x16	4	rw		construct, initializeMembers, openChunk, peekChunk, read
+R_MemoryFile	0x1a	4	lea		construct, setFilename
+R_MemoryFile	0x1e	4	rw	char const * (getFilename)	??0, ??1, getFilename
+R_MemoryFile	0x22	4	w		??0, ??1
+R_MemoryFile	0x26	4	w		??0, ??1
+R_MemoryFile	0x2a	1	rw		areTagsEnabled, construct, disableTags, enableTags, initializeMembers
+R_MemoryFile	0x2b	4	rw		construct, destruct, initializeMembers, openChunk, peekChunk, read, seek
+R_MemoryFile	0x2f	4	rw	unsigned int (getPosition)	construct, getPosition, initializeMembers, read, seek, write
+R_MemoryFile	0x33	4	lea		construct
+R_MemoryFile	0x37	4	rw		??0, ??1, initializeMembers
+R_MemoryFile	0x3b	4	rw		??0, ??1, closeChunk, createChunk, initializeMembers
+R_MemoryFile	0x3f	4	rw		??0, ??1, createChunk
+R_Mutex	0x0	4	rw		??0, ??1, ??4, lock, unlock
+R_MutexLock	0x0	4	rw		??0, ??1, ??4
+R_Profile	0x0	4	rw		??0, ??1
+R_Profile	0x4	4	rw		??0, ??1
+R_Profile	0x8	1	w		??0
+R_Script	0x0	4	rw		??0, ??1
+R_Script	0x4	4	rw	char const * (getBlockName); unsigned int (getIndent)	??0, ??1, blockCheck, count, countLvalues, findNthBlock, getAssignment, getBlockIndex ...
+R_ScriptLock	0x0	4	rw		??0, ??1
+R_System	0x0	4	w		??0, ??1
+R_System	0x4	4	lea		??0
+R_System	0x8	4	rw		??0, getFirstCPUDriver, getNextCPUDriver
+R_System	0xc	4	lea		??0
+R_System	0x10	4	w		??0
+R_System	0x14	4	w		??0
+R_System	0x18	4	w		??0
+R_System	0x1c	4	w		??0
+R_System	0x20	4	rw		??0, ??1
+R_System	0x24	4	rw		??0, ??1
+R_System	0x28	4	leaw		??0, ??1
+R_System	0x2c	4	lea		??0
+R_System	0x30	4	w		??0
+R_System	0x34	4	lea		??0
+R_System	0x38	4	w		??0
+R_System	0x3c	4	w		??0
+R_System	0x40	4	w		??0
+R_System	0x44	4	w		??0
+R_System	0x48	4	rw		??0, ??1
+R_System	0x4c	4	w		??0
+R_System	0x50	4	rw	class R_CPUDriver * (getActiveCPUDriver); class R_CPUDriver * (getCPU); class R_CPUDriver * (setActiveCPUDriver)	getActiveCPUDriver, getCPU, setActiveCPUDriver
+R_System	0x58	4	rw		??0, ??1
+R_System	0x5c	4	lear		??0, ??1, ceaseVerbose, clearVerbose
+R_System	0xb4	4	rw	__fastcall*__thiscall R_System::setVerboseCallback(void (__fastcall*)(char const *)))(char const * (setVerboseCallback)	??0, setVerboseCallback
+R_System	0xb8	1	w	bool (setVerboseDoesTRACE)	??0, setVerboseDoesTRACE
+R_System	0x4b9	4	rw		??0, ??1, ceaseVerbose, clearVerbose
+R_System	0x4bd	4	learw		??0, ??1, add, free
+R_System	0x4c1	4	lea		??0
+R_System	0x4c5	4	rw		??0, add, dump, remove
+R_System	0x4c9	4	lear		??0, deinits
+R_System	0x4cd	4	w		??0
+R_System	0x4d1	4	w		??0
+R_System	0x4d5	4	w		??0
+R_System	0x4d9	4	w		??0
+R_System	0x4dd	4	rw		??0, ??1
+R_System	0x4e1	4	w		??0
+R_System	0x4e5	1	rw		??0, ceaseVerbose, clearVerbose
+R_System	0x4e6	1	w		??0, clearVerbose
+R_System	0x4e7	4	rw	unsigned int (getTLBCodeCacheSize)	determineProcessorCaps, getTLBCodeCacheSize
+R_System	0x4eb	4	rw	unsigned int (getTLBDataCacheSize)	determineProcessorCaps, getTLBDataCacheSize
+R_System	0x4ef	4	rw	unsigned int (getL1CodeCacheSize)	determineProcessorCaps, getL1CacheSize, getL1CodeCacheSize
+R_System	0x4f3	4	rw	unsigned int (getL1DataCacheSize)	determineProcessorCaps, getL1CacheSize, getL1DataCacheSize
+R_System	0x4f7	4	rw	unsigned int (getL2CacheSize)	determineProcessorCaps, getL2CacheSize
+R_System	0x4fb	4	rw	unsigned int (getL3CacheSize)	determineProcessorCaps, getL3CacheSize
+R_System	0x4ff	4	rw	unsigned int (getL1TraceCacheSize)	determineProcessorCaps, getL1TraceCacheSize
+R_System	0x503	4	rw	unsigned int (getProcessorCaps)	determineProcessorCaps, getProcessorCaps
+R_System	0x507	4	rw	enum R_System::ProcessorVendor (getProcessorVendor)	determineProcessorCaps, getProcessorVendor
+R_System	0x50b	4	rw	enum R_System::ProcessorType (getProcessorType)	determineProcessorCaps, getProcessorType
+R_System	0x50f	4	lea		determineProcessorCaps, getProcessorModel
+R_System	0x60f	4,8	rw		??0, determineProcessorSpeed, getProcessorSpeed
+R_System	0x613	4	w		??0
+R_System	0x617	4	rw		??0, determineProcessorSpeed, getProcessorSpeed, processorSpeedDetermined
+R_System	0x61b	1	rw		??0, getAppAge, getPerformanceCounter, getPerformanceFrequency
+R_System	0x61c	4	lear		??0, getAppAge, getPerformanceFrequency
+R_System	0x620	4	r		getAppAge, getPerformanceFrequency
+R_System	0x624	4	lear		??0, getAppAge
+R_System	0x628	4	r		getAppAge
+R_System	0x62c	4	learw		??0, getAppAge
+R_System	0x630	4	w		??0
+R_Timer	0x0	4	rw		getAge, setAge
+R_Timer	0x4	4	rw		getAge, setAge
+R_Timer	0x8	4	rw		getDelta, pause, resume, sample, setAge
+R_Timer	0xc	4	w		getDelta, pause, resume, sample, setAge
+R_Timer	0x10	4	rw		getAge, pause, resume
+R_Timer	0x14	1	rw	bool (isPaused)	getAge, isPaused, pause, reset, resume
+R_UnbufferedFileStream	0x0	4	w		??0, ??1
+R_UnbufferedFileStream	0x4	4	rw		??0, ??4, seek
+R_UnbufferedFileStream	0x8	4	rw		??0, ??4, read, seek
+R_UnbufferedFileStream	0xc	4	rw		??0, ??4, read, seek
+R_UnbufferedFileStream	0x10	4	w		??4
+R_UnbufferedFileStream	0x14	4	rw		??0, ??4, read
+R_UnbufferedFileStream	0x18	4	rw		??0, ??1, ??4, read, seek
+R_UnbufferedFileStream	0x1c	4	learw		??0, ??4, seek
+R_UnbufferedFileStream	0x20	4	rw		??0, ??4, read
+R_UnbufferedFileStream	0x24	4	rw		??0, ??1, ??4, read
+R_UnbufferedFileStream	0x28	4	rw		??0, ??1, ??4
+R_UnbufferedFileStream	0x2c	4	rw		??0, ??4, read, seek
+R_UnbufferedFileStream	0x30	4	rw		??0, ??4, read, seek
+R_UnbufferedFileStream	0x34	4	leaw		??0, ??4, read, seek
+R_UnbufferedFileStream	0x38	1	rw		??0, ??4, read, seek
+S_Device	0x0	4	w		??0, ??1
+S_Device	0x4	4	lea		??0
+S_Device	0x8	4	rw	char const * (getDescription)	??1, getDescription
+S_Device	0xc	4	w		??1
+S_Device	0x10	4	w		??1
+S_Device	0x18	4	rw	char const * (getDriverName)	??0, ??1, getDriverName
+S_Device	0x1c	4	w		??0, ??1
+S_Device	0x20	4	w		??0, ??1
+S_Device	0x24	4	rw	struct _GUID const * (getGUID)	??0, getGUID
+S_Device	0x28	4	lea		??0, getCaps
+S_Listener	0x0	4	rw		??1, construct
+S_Listener	0x10	4	w		??1
+S_Listener	0x2c	4	lea		setMatrix, setRotation
+S_Listener	0x38	4	lea		setRotation
+S_Listener	0x44	4	lea		setRotation
+S_Listener	0x80	4	lea		addTo, construct
+S_Listener	0x8c	4	lea		executeAlways
+S_Listener	0xe0	1,2	rw		addTo, construct, executeAlways
+S_Listener	0x110	1	rw	bool (isConstructed)	construct, destruct, isConstructed
+S_Listener	0x111	4	lea		setDoppler
+S_Listener	0x14d	4	leaw		construct, destruct
+S_Listener	0x151	4	w		destruct
+S_Listener	0x155	4	w		destruct
+S_Listener	0x159	4	leaw		construct, destruct, setVelocity
+S_Listener	0x15d	4	w		destruct
+S_Listener	0x161	4	w		destruct
+S_Listener	0x165	4	rw	float (getMusicVolume)	construct, destruct, getMusicVolume, setMusicVolume
+S_Listener	0x169	4	rw	float (getEffectsVolume)	construct, destruct, getEffectsVolume, setEffectsVolume
+S_Listener	0x16d	4	rw	float (get2DSoundFrequency)	construct, destruct, get2DSoundFrequency, set2DSoundFrequency
+S_Listener	0x171	4	rw	float (get3DSoundFrequency)	construct, destruct, get3DSoundFrequency, set3DSoundFrequency
+S_Listener	0x175	4	rw	float (getMusicFrequency)	construct, destruct, getMusicFrequency, setMusicFrequency
+S_Listener	0x179	4	rw	float (getScaleFactor)	destruct, getScaleFactor, setScaleFactor
+S_Listener	0x17d	1	w		destruct, mute, unmute
+S_Listener	0x17e	1	rw	bool (getDoppler)	destruct, getDoppler, setDoppler
+S_Listener	0x17f	1	rw		construct, destruct, pause, resume, stop
+S_Listener	0x180	1	w		destruct, setPosition
+S_Listener	0x181	4	rw	float (getPriorityTimeFactor); float (setPriorityTimeFactor)	destruct, getPriorityTimeFactor, setPriorityTimeFactor
+S_Listener	0x185	4	rw	float (getPriorityVolumeFactor); float (setPriorityVolumeFactor)	destruct, getPriorityVolumeFactor, setPriorityVolumeFactor
+S_Listener	0x189	4	rw	enum S_Listener::PriorityType (getPriorityFormula); enum S_Listener::PriorityType (setPriorityFormula)	destruct, getPriorityFormula, setPriorityFormula
+S_Listener	0x18d	4	rw		construct, destruct
+S_Listener	0x191	4	rw		construct, destruct
+S_Listener	0x195	4	rw		construct, destruct, mute, pause, resume, setActive, setDoppler, stop ...
+S_Loader	0x0	4	w		??0, ??1
+S_Loader	0x4	4	leaw		??0, ??1, construct
+S_Loader	0x8	4	leaw		??0
+S_Loader	0xc	4	w		??0
+S_Loader	0x10	4	leaw		??0
+S_Loader	0x14	4	w		??0
+S_Loader	0x18	4	w		??0
+S_Loader	0x1c	4	w		??0
+S_Loader	0x20	4	w		??0
+S_Loader	0x24	4	rw		??0, ??1
+S_Loader	0x28	4	w		??0
+S_Loader	0x2c	4	w		construct
+S_Loader	0x30	4	w		construct
+S_Loader	0x34	4	lea		construct, importPlaylist
+S_Loader	0x134	4	lea		??1, construct
+S_Loader	0x138	4	rw		??0, ??1
+S_Loader	0x13c	4	w		??0
+S_Loader	0x140	4	w		??0
+S_Loader	0x144	4	w	unsigned int (setLoopStart)	setLoopStart
+S_Loader	0x148	4	w	unsigned int (setLoopEnd)	setLoopEnd
+S_Loader	0x14c	4	rw	int (getLoopsLeft); unsigned int (setLoopCount)	getLoopsLeft, setLoopCount
+S_Loader	0x162	2	r	unsigned int (getChannels)	getChannels
+S_Loader	0x164	4	r	unsigned int (getSamplesPerSecond)	getSamplesPerSecond
+S_Loader	0x168	4	r	unsigned int (getAvgBytesPerSecond)	getAvgBytesPerSecond
+S_Loader	0x16e	2	r	unsigned int (getBitsPerSample)	getBitsPerSample
+S_Loader	0x170	4	leaw		??0, ??1, destruct
+S_Loader	0x174	4	leaw		??0
+S_Loader	0x178	4	rw		??0, destruct
+S_Loader	0x17c	4	leaw		??0
+S_Loader	0x180	4	w		??0
+S_Loader	0x184	4	w		??0
+S_Loader	0x188	4	w		??0
+S_Loader	0x18c	4	w		??0
+S_Loader	0x190	4	rw		??0, ??1
+S_Loader	0x194	4	w		??0
+S_Loader	0x198	4	leaw		??0, ??1
+S_Loader	0x19c	4	lea		??0
+S_Loader	0x1a0	4	w		??0
+S_Loader	0x1a4	4	lea		??0
+S_Loader	0x1a8	4	w		??0
+S_Loader	0x1ac	4	w		??0
+S_Loader	0x1b0	4	w		??0
+S_Loader	0x1b4	4	w		??0
+S_Loader	0x1b8	4	rw		??0, ??1
+S_Loader	0x1bc	4	w		??0
+S_Sound	0x0	4	rw		??0, ??1, destroy, destruct, stop
+S_Sound	0x10	4	w		??0, ??1
+S_Sound	0x80	4	lea		addTo, executeAlways
+S_Sound	0xe0	1,2	rw		addTo, construct, executeAlways
+S_Sound	0xf4	4	r		destroy, destruct
+S_Sound	0x110	4	lea		??0, construct, getFileName
+S_Sound	0x114	4	rw		??1, construct
+S_Sound	0x118	4	w		??1, construct
+S_Sound	0x11c	4	w		??1
+S_Sound	0x120	1,4	rw	unsigned int (getType); unsigned int (setType)	??0, construct, destruct, getType, setType, stop
+S_Sound	0x124	4	rw	float (getVolume)	??0, construct, destruct, getVolume, setVolume
+S_Sound	0x128	4	rw	float (getFrequency)	??0, construct, destruct, getFrequency, setFrequency
+S_Sound	0x12c	1	rw	bool (getListenerFrequencyAffects); bool (setListenerFrequencyAffects)	??0, construct, destruct, getListenerFrequencyAffects, setListenerFrequencyAffects
+S_Sound	0x12d	4	rw	unsigned int (getRepeatCount)	??0, construct, destruct, getRepeatCount, setRepeatCount
+S_Sound	0x131	4	rw	unsigned int (getLoopStart)	??0, construct, destruct, getLoopStart, setLoopStart
+S_Sound	0x135	4	rw	unsigned int (getLoopEnd)	??0, construct, destruct, getLoopEnd, setLoopEnd
+S_Sound	0x139	4	rw	unsigned int (getPlayStart); unsigned int (setPlayStart)	??0, construct, destruct, getPlayStart, setPlayStart
+S_Sound	0x13d	1	w		??0, construct, destruct, executeAlways, setFrequency, setVolume
+S_Sound	0x13e	1	rw	bool (getAudibility)	??0, construct, destruct, getAudibility, setAudibility
+S_Sound	0x13f	4	rw	int (getID); int (setID)	??0, construct, destruct, getID, setID
+S_Sound	0x143	4	rw		??0, construct, destruct, getPlayingPosition, pause, restart, setPlayingPosition, stop
+S_Sound	0x147	1	rw		??0, construct, destruct, executeAlways, play
+S_Sound	0x148	1	rw	bool (isSoundPaused)	??0, construct, destruct, isSoundPaused, pause, play, stop
+S_Sound	0x149	4	w		??0, construct, destruct
+S_Sound	0x14d	4	w		??0, construct, destruct
+S_Sound	0x151	4	leaw		??0, construct, destruct, executeAlways
+S_Sound	0x155	4	w		??0, construct, destruct
+S_Sound	0x159	4	w		??0, construct, destruct
+S_Sound	0x15d	4	leaw		??0, construct, destruct
+S_Sound	0x161	4	w		??0, construct, destruct
+S_Sound	0x165	4	w		??0, construct, destruct
+S_Sound	0x169	4	leaw		??0, executeAlways
+S_Sound	0x16d	4	w		??0
+S_Sound	0x171	4	w		??0
+S_Sound	0x175	4	leaw		??0, construct, destruct
+S_Sound	0x179	4	w		??0, construct, destruct
+S_Sound	0x17d	4	w		??0, construct, destruct
+S_Sound	0x181	4	w		??0, construct, destruct
+S_Sound	0x185	4	w		??0, construct, destruct
+S_Sound	0x189	4	rw		??0, attach, construct, destruct
+S_Sound	0x18d	1	rw		??0, construct, destruct, isSoundPlaying, pause, play, restart, stop
+S_Sound	0x18e	4	rw	float (getPriority); float (setPriority)	??0, construct, destruct, getPriority, setPriority
+S_Sound	0x192	1	rw	bool (getPriorityOverride); bool (setPriorityOverride)	??0, construct, destruct, getPriorityOverride, setPriorityOverride
+S_Sound	0x193	4	rw	float (getInternalPriority)	??0, construct, destruct, getInternalPriority
+S_Sound	0x197	1	w		??0, construct, destruct, restart
+S_Sound	0x198	4	w		??0, construct, destruct
+S_Sound	0x19c	1	rw		??0, construct, destruct, executeAlways, isSoundPlaying, stop
+S_Sound	0x19d	1	rw		??0, construct, destruct, executeAlways, isSoundPlaying, play, stop
+S_Sound	0x19e	4	rw		??0, attach, construct, destruct
+S_Sound	0x1a2	4	w		??0, construct, destruct
+S_Sound	0x1a6	4	rw		??0, construct, destruct, enumTagsPassed, setPlayingPosition
+S_Sound	0x1aa	4	rw		??0, construct, destruct, enumAllTags
+S_Sound	0x1ae	1	w		??0, construct, destruct
+S_Sound	0x1af	1	rw		??0, construct, destruct, executeAlways, play
+S_Sound	0x1b0	1	rw	bool (isConstructed)	??0, construct, destruct, isConstructed
+S_Sound	0x1b1	4	w		??0, construct, destruct, stop
+S_Sound	0x1b5	4	rw		??0, construct, destruct, getPlayingPosition, stop
+S_Sound	0x1b9	4	lea		??0, ??1, construct, destruct, pause
+S_Sound	0x1ce	4	w		??0, construct, destruct
+S_Sound	0x1d2	4	rw	char const * (getFormatString); unsigned int (getSamplesPerSecond); unsigned int (getSoundLength)	??0, construct, destruct, enumAllTags, enumTagsPassed, getBytesPerSample, getBytesPerSecond, getFormatString ...
+S_Sound	0x1d6	2,4	leaw		??0, construct, destruct
+S_Sound	0x1d8	2	rw		construct
+S_Sound	0x1da	4	w		construct
+S_Sound	0x1de	4	w		construct
+S_Sound	0x1e2	2	w		construct
+S_Sound	0x1e4	2	w		construct
+S_Sound	0x1e6	2	w		construct
+S_Sound	0x1e8	4	rw		??0, construct, destruct, getPlayingPosition, setPlayingPosition
+S_Sound	0x1ec	4	rw		??0, construct, destruct, getPlayingPosition, setPlayingPosition
+S_Sound	0x1f0	4	w		??0, construct, destruct, play
+S_SoundOmni	0x0	4	rw		??0, ??1, setPosition
+S_SoundOmni	0x10	4	w		??0, ??1
+S_SoundOmni	0x13d	1	w		setFalloff, setHotspot, setPosition, setVelocity
+S_SoundOmni	0x149	4	rw	float (getHotspot)	getHotspot, setFalloff, setHotspot
+S_SoundOmni	0x14d	4	rw	float (getFalloff)	getFalloff, setFalloff, setHotspot
+S_SoundOmni	0x15d	4	lea		setVelocity
+S_SoundOmni	0x1af	1	w		setPosition
+S_SoundOmni	0x1f4	1	r	bool (isConstructed)	isConstructed
+S_SoundSpot	0x0	4	w		??0, ??1
+S_SoundSpot	0x10	4	w		??0, ??1
+S_SoundSpot	0x13d	1	w		setAmbient, setSpotCone, setSpotOrientation
+S_SoundSpot	0x175	4	lea		setSpotOrientation
+S_SoundSpot	0x181	4	rw	float (getSpotCone)	getSpotCone, setSpotCone
+S_SoundSpot	0x185	4	rw	float (getAmbient)	getAmbient, setAmbient
+S_SoundSpot	0x1f5	1	r	bool (isConstructed)	isConstructed
+S_WaveLoader	0x0	4	rw		??0, ??1, getData, setDataOffset
+S_WaveLoader	0x30	4	r		getData, getWaveLength, setDataOffset
+S_WaveLoader	0x138	4	r	char const * (getFormatString)	getFormatString
+S_WaveLoader	0x144	4	r		getData
+S_WaveLoader	0x14c	4	rw		getData
+S_WaveLoader	0x160	2	r		getData, getWaveLength, setDataOffset
+S_WaveLoader	0x16c	2	r		setDataOffset
+S_WaveLoader	0x1c4	4	rw		destruct
+S_WaveLoader	0x1c8	4	rw		destruct, getWaveLength, setDataOffset
+S_WaveLoader	0x1cc	4	r		getData, getWaveLength
+S_WaveLoader	0x1d0	4	rw		getData, setDataOffset
+S_WaveLoader	0x1d8	4	r		getWaveLength, setDataOffset
+S_WaveLoader	0x1dc	4	r		getData, getWaveLength
+S_WaveLoader	0x1e0	4	rw		destruct, getData
+S_WaveLoader	0x1e4	4	rw		getData
+S_WaveLoader	0x1e8	4	rw		getData, setDataOffset
+S_WaveLoader	0x1ec	4	rw		getData, setDataOffset
+S_WaveLoader	0x1f0	4	rw		destruct, getData, setDataOffset
+S_WaveLoader	0x1f6	2	r		getData
+S_WaveLoader	0x1f8	2	r		getData
+S_WaveLoader	0x1fa	2	r		getData, setDataOffset
+S_WaveLoader	0x236	4	r		getWaveLength
+S_WaveLoader	0x23a	4	w		setDataOffset
+S_WaveLoader	0x23e	4	rw		getData, getDataOffset, setDataOffset
+S_WaveLoader	0x242	4	rw		getData, setDataOffset

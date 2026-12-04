@@ -1,0 +1,49 @@
+class	vtable	this_offset	slots	hierarchy
+P_D3DVertexShader	0x10063020	0	1	P_D3DVertexShader > P_DeviceDependentVertexShader
+P_DeviceDependentVertexShader	0x1006302c	0	1	P_DeviceDependentVertexShader
+P_D3DPixelShader	0x10063038	0	1	P_D3DPixelShader > P_DeviceDependentPixelShader
+P_DeviceDependentPixelShader	0x10063044	0	1	P_DeviceDependentPixelShader
+P_D3DMaterialInfo	0x10063050	0	8	P_D3DMaterialInfo > P_DeviceMaterialInfo > P_MaterialDefinitions
+P_MaterialDefinitions	0x1006307c	0	1	P_MaterialDefinitions
+P_DriverException_Failed	0x10063088	0	8	P_DriverException_Failed > P_DriverException > R_Exception > CException > CObject
+P_DriverException_DirectDrawError	0x100630b4	0	8	P_DriverException_DirectDrawError > P_DriverException_Failed > P_DriverException > R_Exception > CException > CObject
+R_MemoryException_Allocation	0x100630e0	0	8	R_MemoryException_Allocation > R_MemoryException > R_Exception > CException > CObject
+P_D3DMap	0x1006310c	0	1	P_D3DMap > P_DriverMap
+P_TextureFormat	0x10063118	0	1	P_TextureFormat
+P_DriverMap	0x10063124	0	1	P_DriverMap
+R_MemoryException	0x10063130	0	8	R_MemoryException > R_Exception > CException > CObject
+P_DriverException	0x1006315c	0	8	P_DriverException > R_Exception > CException > CObject
+P_D3DVertexBuffer	0x10063188	0	47	P_D3DVertexBuffer > P_VertexBuffer > P_Buffer
+P_VertexBuffer	0x10063270	0	46	P_VertexBuffer > P_Buffer
+P_D3DTriangleBuffer	0x10063354	0	13	P_D3DTriangleBuffer > P_TriangleBuffer > P_Buffer
+P_TriangleBuffer	0x10063398	0	13	P_TriangleBuffer > P_Buffer
+P_D3DTriangleMesh	0x100633dc	0	12	P_D3DTriangleMesh > P_TriangleMesh > P_TriangleMeshBase > P_Primitive
+P_TriangleMesh	0x1006341c	0	12	P_TriangleMesh > P_TriangleMeshBase > P_Primitive
+P_D3DSkinMesh	0x1006345c	0	13	P_D3DSkinMesh > P_SkinMesh > P_TriangleMeshBase > P_Primitive
+P_SkinMesh	0x100634a0	0	13	P_SkinMesh > P_TriangleMeshBase > P_Primitive
+P_D3DParticlePrimitive	0x100634e4	0	12	P_D3DParticlePrimitive > P_ParticlePrimitive > P_Primitive
+P_ParticlePrimitive	0x10063524	0	12	P_ParticlePrimitive > P_Primitive
+P_Primitive	0x10063564	0	11	P_Primitive
+P_D3DLineBuffer	0x100635a0	0	26	P_D3DLineBuffer > P_LineBuffer > P_Buffer
+P_LineBuffer	0x10063624	0	26	P_LineBuffer > P_Buffer
+P_D3DLinePrimitive	0x100636a8	0	12	P_D3DLinePrimitive > P_LinePrimitive > P_Primitive
+P_LinePrimitive	0x100636e8	0	12	P_LinePrimitive > P_Primitive
+P_D3DCPUDriver	0x10063728	0	15	P_D3DCPUDriver > P_CPUDriver
+P_D3DDDIndexBuffer	0x1006378c	0	13	P_D3DDDIndexBuffer > P_DDIndexBuffer > P_Buffer
+P_DriverException_OutOfMemory	0x100637d0	0	8	P_DriverException_OutOfMemory > P_DriverException_Failed > P_DriverException > R_Exception > CException > CObject
+P_DriverException_OutOfVideoMemory	0x100637fc	0	8	P_DriverException_OutOfVideoMemory > P_DriverException_Failed > P_DriverException > R_Exception > CException > CObject
+P_D3DIndexBufferManager	0x10063828	0	1	P_D3DIndexBufferManager
+P_D3DMeshImplementation	0x10063834	0	1	P_D3DMeshImplementation
+P_D3DOutputPrimitive	0x10063840	0	23	P_D3DOutputPrimitive > P_OutputPrimitive
+P_D3DParticleBuffer	0x100638b4	0	11	P_D3DParticleBuffer > P_ParticleBuffer > P_Buffer
+P_ParticleBuffer	0x100638f0	0	11	P_ParticleBuffer > P_Buffer
+P_D3DDDVertexBuffer	0x10063930	0	57	P_D3DDDVertexBuffer > P_DDVertexBuffer > P_VertexBuffer > P_Buffer
+P_D3DVertexBufferManager	0x10063a48	0	1	P_D3DVertexBufferManager
+P_D3DVirtualObject	0x10063a54	0	7	P_D3DVirtualObject > P_DeviceDependentVirtualObject
+P_D3D	0x10063a7c	0	43	P_D3D > P_Driver
+P_D3DDriverCaps	0x10063b50	0	1	P_D3DDriverCaps > P_DriverCaps
+P_ZBufferFormat	0x10063b68	0	1	P_ZBufferFormat
+G_ImageLoaderException_DDSDecode	0x10063b78	0	8	G_ImageLoaderException_DDSDecode > G_ImageLoaderException > G_ImageException > R_Exception > CException > CObject
+G_ImageException	0x10063ba4	0	8	G_ImageException > R_Exception > CException > CObject
+G_ImageLoaderException	0x10063bd0	0	8	G_ImageLoaderException > G_ImageException > R_Exception > CException > CObject
+type_info	0x10067694	0	1	type_info
