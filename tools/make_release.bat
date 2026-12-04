@@ -1,7 +1,7 @@
 @echo off
 rem Build everything and assemble the release: out\release\ (to copy into the game's folder as it is) and
 rem out\MaxPayneModern.zip. Usage: tools\make_release.bat
-rem MAXPAYNE_DIR = the game's folder (default below): only read, for e2mfc.dll's import library.
+rem MAXPAYNE_DIR = the game's folder (default below): only read, for e2mfc.dll's import library and rlmfc.dll.
 setlocal
 set "ROOT=%~dp0.."
 if not defined MAXPAYNE_DIR set "MAXPAYNE_DIR=%ProgramFiles(x86)%\Steam\steamapps\common\Max Payne"
@@ -24,6 +24,8 @@ mkdir "%REL%\e2driver\luts" || exit /b 1
 copy /y "%ROOT%\out\build\launcher\MaxPayneLauncher.exe" "%REL%\" >nul || exit /b 1
 copy /y "%ROOT%\out\build\sndmfc\sndmfc.dll" "%REL%\" >nul || exit /b 1
 copy /y "%ROOT%\dist\sndmfc.ini" "%REL%\" >nul || exit /b 1
+rem rlmfc.dll with the CPU-check fix, made from the game's own copy (never kept in the repository)
+python -I "%ROOT%\tools\patch_rlmfc.py" "%MAXPAYNE_DIR%\rlmfc.dll" "%REL%\rlmfc.dll" || exit /b 1
 copy /y "%ROOT%\out\build\driver\e2_d3d11_driver_mfc.dll" "%REL%\e2driver\" >nul || exit /b 1
 copy /y "%ROOT%\dist\e2driver\e2_d3d11.ini" "%REL%\e2driver\" >nul || exit /b 1
 python -I "%ROOT%\tools\make_luts.py" "%REL%\e2driver\luts" >nul || exit /b 1

@@ -5,12 +5,16 @@ Needs: your own copy of Max Payne for PC, version 1.05 (Steam, GOG or a retail c
 Windows 10 or 11, a DirectX 11 graphics card. MaxPayne.exe is not changed.
 
 INSTALL
-1. Back up the game's sndmfc.dll (for example rename it to sndmfc_original.dll): it is replaced.
+1. Back up the game's sndmfc.dll and rlmfc.dll (for example rename them to sndmfc_original.dll and
+   rlmfc_original.dll): they are replaced.
 2. Copy everything in this archive into the game's folder (the one with MaxPayne.exe), merging the
    e2driver folder.
 3. Start MaxPayneLauncher.exe, check the settings, press PLAY. The first time it selects the DirectX 11
    driver by itself. With the Steam version PLAY starts the game through Steam (Steam must be installed;
    it adds the Launch Options set for the game in Steam). Steam / GOG shortcuts still start the game too.
+
+rlmfc.dll is the game's own file with the well-known community fix of its CPU check (3 bytes), without
+which the game can fail to start on modern processors. Nothing else in it is changed.
 
 All the new features are optional: with the default settings the game looks and sounds as the original.
 Every setting is in the launcher, or in e2driver\e2_d3d11.ini and sndmfc.ini (with comments).
@@ -20,10 +24,8 @@ Insert = effects panel, WASD / arrows + mouse = move the camera.
 
 UNINSTALL
 Delete MaxPayneLauncher.exe, sndmfc.ini, e2driver\e2_d3d11_driver_mfc.dll, e2driver\e2_d3d11.ini and
-e2driver\luts, put back the original sndmfc.dll, and pick the original driver in the game's startup dialog.
-
-If the game crashes at start on a modern CPU, that is the original game's known CPU check problem, not this
-package: use the community fix for it.
+e2driver\luts, put back the original sndmfc.dll (and rlmfc.dll if you like), and pick the original driver
+in the game's startup dialog.
 
 Not made or endorsed by Remedy Entertainment or Rockstar Games. Max Payne is their trademark.
 Dear ImGui (e2driver\imgui_LICENSE.txt) is used under the MIT licence.
