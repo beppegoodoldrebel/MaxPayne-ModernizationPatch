@@ -43,6 +43,19 @@ struct EffectSettings {
     // photo mode, not an effect but saved with the panel: bullets in flight stay drawn (the driver holds the bullet-time
     // speed while the game is paused; driver.cpp photo_keys)
     bool bullets = true;
+    // photo mode shutter speed (2026-12-05, user): the moving objects drawn in their poses over the last shutter time
+    // of game time and the pictures averaged, as a long exposure. Index into kShutters (0 = off, a sharp instant)
+    int shutter = 0;
+    static constexpr int kShutterCount = 9;
+    static const char* const* shutter_names() {
+        static const char* const n[kShutterCount] = {"Off", "1/250 s", "1/125 s", "1/60 s", "1/30 s",
+                                                     "1/15 s", "1/8 s", "1/4 s", "1/2 s"};
+        return n;
+    }
+    static float shutter_seconds(int i) {
+        static const float s[kShutterCount] = {0, 1 / 250.f, 1 / 125.f, 1 / 60.f, 1 / 30.f, 1 / 15.f, 1 / 8.f, 0.25f, 0.5f};
+        return s[i < 0 || i >= kShutterCount ? 0 : i];
+    }
 
     static float num(const char* path, const char* key, float def)
     {
@@ -87,6 +100,11 @@ struct EffectSettings {
         mblurZoom = num(path, "ZoomBlur", 0);
         mblurSubject = num(path, "MotionBlurSharpSubject", 0) != 0;
         bullets = num(path, "Bullets", 1) != 0;
+        float sh = num(path, "Shutter", 0);  // seconds of game time: the nearest choice
+        shutter = 0;
+        float best = 1e9f;
+        for (int i = 1; sh > 0 && i < kShutterCount; ++i)
+            if (float d = fabsf(logf(sh / shutter_seconds(i))); d < best) best = d, shutter = i;
     }
     void save(const char* path) const
     {
@@ -118,6 +136,7 @@ struct EffectSettings {
         put(path, "ZoomBlur", mblurZoom);
         put(path, "MotionBlurSharpSubject", mblurSubject);
         put(path, "Bullets", bullets);
+        put(path, "Shutter", shutter_seconds(shutter));
     }
     bool motion_blur() const { return mblur > 0 || mblurZoom > 0; }
     bool needs_depth() const { return dof > 0 || (mblurSubject && motion_blur()); }
@@ -139,7 +158,7 @@ cbuffer P : register(b0) {
     float2 texel; float aspect, lutSize;
     float4 zp;  // projection entries 10, 11, 14, 15: depth buffer -> camera distance
     float dofAmount, dofFocus, dofRange, dofAuto;
-    float2 screen; float maxR, pad0;
+    float2 screen; float maxR, accW;  // accW: the shutter's running mean, the weight of the new picture
     float2 mbDir; float mbZoom, mbSubject;  // motion blur: streak (uv), zoom (scale), 1 = the subject stays sharp
     row_major float4x4 reproj;  // camera blur: this frame's clip space -> the last frame's
     float cbScale, cbMax, cbFade, cbCenter;  // camera blur: movement x scale (the shutter), longest streak (pixels),
@@ -324,6 +343,11 @@ float4 grade(V i) : SV_Target {
     return float4(saturate(c), 1);
 }
 float4 copy(V i) : SV_Target { return float4(scene.Sample(lin, i.uv).rgb, 1); }
+// photo mode shutter: the running mean of the pictures (t1, float) and the new one (t0)
+float4 accum(V i) : SV_Target {
+    int3 p = int3(i.pos.xy, 0);
+    return float4(lerp(bloomTex.Load(p).rgb, scene.Load(p).rgb, accW), 1);
+}
 )";
         auto ps = [&](const char* entry, ID3D11PixelShader** out, bool msaa = false) {
             ID3DBlob *b = nullptr, *e = nullptr;
@@ -347,7 +371,7 @@ float4 copy(V i) : SV_Target { return float4(scene.Sample(lin, i.uv).rgb, 1); }
         if (!ps("bright", &m_bright) || !ps("down", &m_down) || !ps("up", &m_up) || !ps("grade", &m_grade) ||
             !ps("copy", &m_copy) || !ps("dof", &m_dof) || !ps("dof", &m_dofMS, true) || !ps("mblur", &m_mb) ||
             !ps("mblur", &m_mbMS, true) || !ps("cblur", &m_cb2) || !ps("cblur", &m_cb2MS, true) ||
-            !ps("space", &m_space) || !ps("space", &m_spaceMS, true))
+            !ps("space", &m_space) || !ps("space", &m_spaceMS, true) || !ps("accum", &m_accum))
             return false;
         D3D11_BUFFER_DESC cb = {sizeof(Params), D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER, 0, 0, 0};
         dev->CreateBuffer(&cb, nullptr, &m_cb);
@@ -381,7 +405,7 @@ float4 copy(V i) : SV_Target { return float4(scene.Sample(lin, i.uv).rgb, 1); }
             if (l.tex) l.tex->Release();
         }
         m_levels.clear();
-        for (Level* l : {&m_dofOut, &m_mbOut}) {
+        for (Level* l : {&m_dofOut, &m_mbOut, &m_acc[0], &m_acc[1]}) {
             if (l->rtv) l->rtv->Release();
             if (l->srv) l->srv->Release();
             if (l->tex) l->tex->Release();
@@ -395,10 +419,12 @@ float4 copy(V i) : SV_Target { return float4(scene.Sample(lin, i.uv).rgb, 1); }
         if (w == m_w && h == m_h) return;
         release_targets();
         m_w = w, m_h = h;
-        for (Level* l : {&m_dofOut, &m_mbOut}) {  // the depth of field's and the motion blur's outputs, the scene's size
+        // the depth of field's and the motion blur's outputs, the shutter's running mean (float: 64 pictures averaged
+        // without banding), the scene's size
+        for (Level* l : {&m_dofOut, &m_mbOut, &m_acc[0], &m_acc[1]}) {
             D3D11_TEXTURE2D_DESC d = {};
             d.Width = w, d.Height = h, d.MipLevels = 1, d.ArraySize = 1;
-            d.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+            d.Format = l == &m_acc[0] || l == &m_acc[1] ? DXGI_FORMAT_R16G16B16A16_FLOAT : DXGI_FORMAT_B8G8R8A8_UNORM;
             d.SampleDesc.Count = 1;
             d.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
             if (SUCCEEDED(dev->CreateTexture2D(&d, nullptr, &l->tex))) {
@@ -563,6 +589,26 @@ float4 copy(V i) : SV_Target { return float4(scene.Sample(lin, i.uv).rgb, 1); }
         ID3D11ShaderResourceView* none = nullptr;
         ctx->PSSetShaderResources(3, 1, &none);
     }
+    // photo mode shutter: src (w x h) into the running mean with weight (1 = it replaces the mean); returns the mean
+    ID3D11ShaderResourceView* accumulate(ID3D11ShaderResourceView* src, unsigned w, unsigned h, float weight)
+    {
+        if (!ok) return src;
+        targets(w, h);
+        if (!m_acc[0].rtv || !m_acc[1].rtv) return src;
+        Params p = {};
+        p.accW = weight;
+        common();
+        ctx->OMSetRenderTargets(0, nullptr, nullptr);
+        ID3D11ShaderResourceView* prev = m_acc[m_accCur].srv;
+        ctx->PSSetShaderResources(1, 1, &prev);
+        m_accCur ^= 1;
+        pass(m_accum, src, m_acc[m_accCur], p, nullptr);
+        ctx->OMSetRenderTargets(0, nullptr, nullptr);
+        ID3D11ShaderResourceView* none[2] = {};
+        ctx->PSSetShaderResources(0, 2, none);
+        return m_acc[m_accCur].srv;
+    }
+    ID3D11ShaderResourceView* accumulated() const { return m_acc[m_accCur].srv; }
     // src into dst (dst may be multisampled: every sample gets the colour)
     void copy(ID3D11ShaderResourceView* src, ID3D11RenderTargetView* dst, unsigned w, unsigned h)
     {
@@ -585,6 +631,7 @@ float4 copy(V i) : SV_Target { return float4(scene.Sample(lin, i.uv).rgb, 1); }
                                      (ID3D11DeviceChild**)&m_mb,    (ID3D11DeviceChild**)&m_mbMS,
                                      (ID3D11DeviceChild**)&m_cb2,   (ID3D11DeviceChild**)&m_cb2MS,
                                      (ID3D11DeviceChild**)&m_space, (ID3D11DeviceChild**)&m_spaceMS,
+                                     (ID3D11DeviceChild**)&m_accum,
                                      (ID3D11DeviceChild**)&m_cb,  (ID3D11DeviceChild**)&m_lin,
                                      (ID3D11DeviceChild**)&m_add, (ID3D11DeviceChild**)&m_rs,
                                      (ID3D11DeviceChild**)&m_ds,  (ID3D11DeviceChild**)&m_lutSrv};
@@ -604,7 +651,7 @@ private:
         float texel[2], aspect, lutSize;
         float zp[4];
         float dofAmount, dofFocus, dofRange, dofAuto;
-        float screen[2], maxR, pad0;
+        float screen[2], maxR, accW;
         float mbDir[2], mbZoom, mbSubject;
         float reproj[16];
         float cbScale, cbMax, cbFade, cbCenter;
@@ -648,6 +695,9 @@ private:
     ID3D11PixelShader *m_dof = nullptr, *m_dofMS = nullptr, *m_mb = nullptr, *m_mbMS = nullptr;
     ID3D11PixelShader *m_cb2 = nullptr, *m_cb2MS = nullptr;  // camera blur
     ID3D11PixelShader *m_space = nullptr, *m_spaceMS = nullptr;  // the room reverb's measure
+    ID3D11PixelShader* m_accum = nullptr;                         // the photo mode shutter's running mean
+    Level m_acc[2];
+    int m_accCur = 0;
     ID3D11Buffer* m_cb = nullptr;
     ID3D11SamplerState* m_lin = nullptr;
     ID3D11BlendState* m_add = nullptr;

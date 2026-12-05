@@ -7,6 +7,9 @@
 #include <cstring>
 #include <vector>
 #include <map>
+#include <unordered_map>
+#include <algorithm>
+#include <cmath>
 
 #pragma comment(lib, "d3dcompiler.lib")
 
@@ -194,7 +197,172 @@ struct Renderer {
     // OPTIONAL per-pixel lighting ([Graphics] PerPixelLighting, user 2026-12-04): the T&L draws' D3D8 lights computed
     // again at each pixel (renderFFP sets FFPConst flag 0x10000)
     bool perPixelLighting = false;
+    // ---- photo mode shutter speed (2026-12-05, user): the history of every T&L object of the main scene ----
+    // While playing, each object's world matrix (P_VirtualObject object-to-world, 4x3) and bone matrices are kept
+    // with the game time (real time x game speed: bullet time stretches it), one pose per 2 ms of game time at most,
+    // only when they change (a still object keeps one pose). In photo mode (game paused) the driver asks pose_at for
+    // a past instant: the object is drawn there, or not at all if it did not exist yet (spawned or jumped since).
+    // ShutterLog study (2026-12-05): 25-90 objects, up to 77 moving, 1-6 characters of 28 bones: ~2-10 KB a frame.
+    // Jumps are not movement: the whole scene moved 46.4 units in one frame at a level start, single objects 10-45
+    // units (re-used ones): such a step cuts the history (the object did not exist before).
+    struct Pose {
+        double t = 0;
+        float w[12] = {};
+        std::vector<float> bones;  // nb x 12
+    };
+    struct Track {
+        std::vector<Pose> ring;  // up to kPoses, oldest at head once full
+        unsigned head = 0, seen = 0;
+        double since = 0, lastTime = 0;  // the history starts at since; lastTime: when last drawn
+        float speed = -1;                // units per second of game time at the last move, -1 = not moved yet
+        size_t count() const { return ring.size(); }
+        Pose& at(size_t i) { return ring[(head + i) % ring.size()]; }
+        Pose& newest() { return at(ring.size() - 1); }
+    };
+    static constexpr size_t kPoses = 1024;
+    std::unordered_map<const void*, Track> tracks;
+    bool recordPoses = false;   // photo mode and its effects on, not in photo mode
+    double gameTime = 0;        // seconds of game time (the driver advances it at each present)
+    double shutterAt = -1;      // photo mode shutter: the instant the objects are drawn at this frame (< 0: as they are)
+    unsigned poseCuts = 0;      // jumps that cut a history (log)
+    static bool same_pose(const Pose& p, const float* w, const float* const* bones, unsigned nb) {
+        if (memcmp(p.w, w, 48) || p.bones.size() != nb * 12) return false;
+        for (unsigned i = 0; i < nb; ++i)
+            if (memcmp(&p.bones[i * 12], bones[i], 48)) return false;
+        return true;
+    }
+    static void set_pose(Pose& p, double t, const float* w, const float* const* bones, unsigned nb) {
+        p.t = t;
+        memcpy(p.w, w, 48);
+        p.bones.resize(nb * 12);
+        for (unsigned i = 0; i < nb; ++i) memcpy(&p.bones[i * 12], bones[i], 48);
+    }
+    static void push(Track& tr, double t, const float* w, const float* const* bones, unsigned nb) {
+        if (tr.ring.size() < kPoses) tr.ring.emplace_back();
+        else tr.head = (tr.head + 1) % kPoses;
+        set_pose(tr.newest(), t, w, bones, nb);
+    }
+    void record_pose(const void* vo, const float* w, const float* const* bones, unsigned nb) {
+        Track& tr = tracks[vo];
+        if (tr.seen == frameNo && !tr.ring.empty()) return;  // its other primitives
+        bool known = !tr.ring.empty() && frameNo - tr.seen < 600;
+        tr.seen = frameNo;
+        if (!known) {  // new (or not drawn for long): its history starts now
+            tr.ring.clear(), tr.head = 0, tr.speed = -1;
+            push(tr, gameTime, w, bones, nb);
+            tr.since = tr.lastTime = gameTime;
+            return;
+        }
+        Pose& last = tr.newest();
+        if (same_pose(last, w, bones, nb)) {
+            tr.lastTime = gameTime;
+            return;
+        }
+        float d[3] = {w[9] - last.w[9], w[10] - last.w[10], w[11] - last.w[11]};
+        float step = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        double dt = gameTime - tr.lastTime;
+        float v = dt > 1e-6 ? (float)(step / dt) : (step > 0 ? 1e9f : 0);
+        // a jump: a long step much faster than the object went so far (a first move: only its length tells)
+        bool jump = tr.speed < 0 ? step > 5 : step > 1 && v > tr.speed * 4 + 5;
+        if (jump) {
+            ++poseCuts;
+            tr.ring.clear(), tr.head = 0, tr.speed = -1;
+            push(tr, gameTime, w, bones, nb);
+            tr.since = tr.lastTime = gameTime;
+            return;
+        }
+        if (step > 1e-5f && dt > 1e-6) tr.speed = v;
+        // still until the last frame: that pose held until then (else the move would be spread over the still time)
+        bool held = false;
+        if (tr.lastTime > last.t + 1e-9) {
+            Pose h = last;
+            push(tr, tr.lastTime, h.w, nullptr, 0);
+            tr.newest().bones = h.bones;
+            held = true;
+        }
+        if (!held && tr.count() > 1 && gameTime - tr.at(tr.count() - 2).t < 0.002)  // 2 ms: the newest is replaced
+            set_pose(tr.newest(), gameTime, w, bones, nb);
+        else
+            push(tr, gameTime, w, bones, nb);
+        tr.lastTime = gameTime;
+    }
+    // the object's pose at shutterAt: 1 = w / bones written, 0 = draw it as it is, -1 = it did not exist then
+    int pose_at(const void* vo, float* w, std::vector<float>& bones) {
+        auto it = tracks.find(vo);
+        if (it == tracks.end() || it->second.ring.empty()) return 0;
+        Track& tr = it->second;
+        double t = shutterAt;
+        if (t < tr.since - 1e-6) return -1;
+        size_t n = tr.count();
+        if (n == 1 || t >= tr.newest().t) return 0;
+        size_t lo = 0, hi = n - 1;  // at(lo).t <= t < at(hi).t
+        if (t <= tr.at(0).t) hi = 1, t = tr.at(0).t;
+        while (hi - lo > 1) {
+            size_t mid = (lo + hi) / 2;
+            (tr.at(mid).t <= t ? lo : hi) = mid;
+        }
+        const Pose &a = tr.at(lo), &b = tr.at(hi);
+        float f = b.t > a.t ? (float)((t - a.t) / (b.t - a.t)) : 1.f;
+        for (int i = 0; i < 12; ++i) w[i] = a.w[i] + (b.w[i] - a.w[i]) * f;  // small steps: matrices interpolate well
+        if (a.bones.size() == b.bones.size()) {
+            bones.resize(a.bones.size());
+            for (size_t i = 0; i < bones.size(); ++i) bones[i] = a.bones[i] + (b.bones[i] - a.bones[i]) * f;
+        } else
+            bones = f < 0.5f ? a.bones : b.bones;
+        return 1;
+    }
+    void forget_old_tracks() {
+        for (auto it = tracks.begin(); it != tracks.end();)
+            it = frameNo - it->second.seen > 2400 ? tracks.erase(it) : std::next(it);
+    }
+
+    // debug ([Debug] ShutterLog=1, 2026-12-05: study for a photo mode shutter speed, which would redraw the moving
+    // objects in their poses of the last instants): the main scene's T&L objects each frame, by their P_VirtualObject
+    struct ObjRec {
+        float w[12] = {};
+        std::vector<float> bones;
+        unsigned seen = ~0u - 1;
+    };
+    std::unordered_map<const void*, ObjRec> objs;
+    bool shutterLog = false;
+    struct ShutterFrame {
+        unsigned draws = 0, objects = 0, skinned = 0, bones = 0, moved = 0, posed = 0, posedBones = 0, fresh = 0;
+        unsigned particleSystems = 0, particles = 0;
+        float maxStep = 0;  // the longest move of an object since the last frame (game units)
+    } sframe;
+    int fastLogged = 0;
+    void note_object(const void* vo, const float* w43, const float* const* bones, unsigned nb, unsigned verts,
+                     bool sorted) {
+        ++sframe.draws;
+        ObjRec& r = objs[vo];
+        if (r.seen == frameNo) return;  // its other primitives
+        bool fresh = r.seen + 1 != frameNo;
+        ++sframe.objects;
+        if (nb) ++sframe.skinned, sframe.bones += nb;
+        float step = 0, turn = 0;
+        if (!fresh) {
+            float d[3] = {w43[9] - r.w[9], w43[10] - r.w[10], w43[11] - r.w[11]};
+            step = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+            for (int i = 0; i < 9; ++i) turn = (std::max)(turn, fabsf(w43[i] - r.w[i]));
+            if (step > 1e-4f || turn > 1e-4f) ++sframe.moved;
+            sframe.maxStep = (std::max)(sframe.maxStep, step);
+            bool posed = r.bones.size() != nb * 12;
+            for (unsigned i = 0; !posed && i < nb; ++i) posed = memcmp(bones[i], &r.bones[i * 12], 48) != 0;
+            if (posed && nb) ++sframe.posed, sframe.posedBones += nb;
+            if (step > 0.15f && fastLogged < 40) {  // fast: bullets? (log the first 40)
+                ++fastLogged;
+                logf("shutter log: fast object %p: %.3f units in a frame, %u vertices, %u bones, sorted %d, at %.2f %.2f %.2f",
+                     vo, step, verts, nb, (int)sorted, w43[9], w43[10], w43[11]);
+            }
+        } else
+            ++sframe.fresh;
+        memcpy(r.w, w43, sizeof r.w);
+        r.bones.resize(nb * 12);
+        for (unsigned i = 0; i < nb; ++i) memcpy(&r.bones[i * 12], bones[i], 48);
+        r.seen = frameNo;
+    }
     void note_particles(const void* vo, int n) {
+        if (shutterLog) ++sframe.particleSystems, sframe.particles += n > 0 ? n : 0;
         if (!drawLog) return;
         ++dstats.particleCalls, dstats.particles += n > 0 ? n : 0;
         size_t l = strlen(dstats.particleList);
@@ -204,7 +372,9 @@ struct Renderer {
     // the view matrix of the same draws (gameplay motion blur: this frame's and the last frame's camera)
     float lastFullView[16] = {};
     unsigned fullViewFrame = 0, frameNo = 0;  // the frame the view was last noted in
+    float shotView[16] = {};  // the main scene's view this frame, whatever camera (photo mode shutter: did it move?)
     void note_view(const void* s, const float* view) {
+        if (s == mainScene) memcpy(shotView, view, sizeof shotView);
         if (freeView || s != mainScene || viewport.TopLeftX != 0 || viewport.TopLeftY != 0 || viewport.Width < width ||
             viewport.Height < height)
             return;

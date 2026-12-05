@@ -345,6 +345,8 @@ public:
         if (m_swap) m_swap->Present(options().vsync ? 1 : 0, m_tearing ? DXGI_PRESENT_ALLOW_TEARING : 0);
         log_frame_stats();
         draw_log_frame();
+        shutter_log_frame();
+        shutter_frame();
         if (m_roomFn && ++m_roomTick % 6 == 0) m_roomDue = true;  // the room reverb's next measure (next frame)
         limit_frame();
         keep_exclusive();
@@ -1368,6 +1370,114 @@ private:
         s = Renderer::DrawStats();
     }
 
+    // ---- photo mode shutter speed (2026-12-05, user; panel CAMERA "Shutter", [Effects] Shutter) ----
+    // A long exposure of the paused scene: the game draws the same frame again and again; at each one the driver puts
+    // the moving objects (render.h Track) at another instant of the last shutter time (game time: in bullet time it
+    // covers more real time, as a slow-motion camera) and keeps the running mean of the pictures, before the other
+    // effects. kShutN pictures; then the mean stays as it is until the camera or the shutter changes (which restarts
+    // it). The world must be stopped (photo mode's Freeze). Objects that did not exist at an instant are left out
+    // of that picture: a bullet fired during the exposure is a streak from where it started.
+    static constexpr unsigned kShutN = 64;
+    unsigned m_shutN = 0, m_shutSeq = 0;
+    int m_shutIdx = -1;
+    bool m_shutMoved = true;
+    float m_shutView[16] = {}, m_shutProj[16] = {}, m_shutPProj[16] = {};
+    double m_gameClock = 0;  // real time of the last present (game time)
+    unsigned m_shutLogs = 0;
+    bool shutter_on() const {
+        return m_photo && options().photoFreeze && m_fxSet.enable && m_fxSet.shutter > 0 && !m_fxFailed;
+    }
+    // at each present: the game time, the recording, and the instant the next frame draws the objects at
+    void shutter_frame() {
+        double now = seconds(), dt = m_gameClock > 0 ? now - m_gameClock : 0;
+        m_gameClock = now;
+        if (dt > 0.1) dt = 0.1;  // a hitch (loading): not a tenth of a second of movement
+        uint8_t* gm = photo::game_mode();
+        if (!m_photo && gm && !gm[0x12ce]) {
+            float sp = *reinterpret_cast<const float*>(gm + 0x63);
+            g_render.gameTime += dt * (sp > 0 && sp < 4 ? sp : 1);
+        }
+        g_render.recordPoses = options().photo && m_fxSet.enable && !m_photo;
+        if (g_render.frameNo % 600 == 0) g_render.forget_old_tracks();
+        if (!shutter_on()) {
+            g_render.shutterAt = -1;
+            m_shutN = 0, m_shutMoved = true, m_shutIdx = -1;
+            return;
+        }
+        float sec = EffectSettings::shutter_seconds(m_fxSet.shutter);
+        if (m_shutMoved || m_shutN >= kShutN) g_render.shutterAt = -1;  // moving / done: the objects as they are
+        else {
+            double f = fmod(++m_shutSeq * 0.6180339887, 1.0);  // spread over the exposure in any number of pictures
+            g_render.shutterAt = g_render.gameTime - sec * f;
+        }
+    }
+    // in apply_effects (photo mode): the picture into the running mean; returns what the effects work on
+    ID3D11ShaderResourceView* shutter_mean(ID3D11ShaderResourceView* src) {
+        if (!shutter_on()) return src;
+        const float* pp = g_render.photoProj;
+        bool moved = m_fxSet.shutter != m_shutIdx || memcmp(m_shutView, g_render.shotView, 64) ||
+                     memcmp(m_shutProj, g_render.lastFullProj, 64) || memcmp(m_shutPProj, pp, 64);
+        if (moved) {
+            memcpy(m_shutView, g_render.shotView, 64), memcpy(m_shutProj, g_render.lastFullProj, 64);
+            memcpy(m_shutPProj, pp, 64);
+            if (m_fxSet.shutter != m_shutIdx && m_shutLogs++ < 20)
+                logf("photo mode shutter: %s, %u objects tracked, %u history cuts so far",
+                     EffectSettings::shutter_names()[m_fxSet.shutter], (unsigned)g_render.tracks.size(), g_render.poseCuts);
+            m_shutIdx = m_fxSet.shutter;
+            m_shutN = 0;
+        }
+        m_shutMoved = moved;
+        if (m_shutN >= kShutN) return m_fx.accumulated();
+        ++m_shutN;
+        return m_fx.accumulate(src, m_rw, m_rh, 1.f / m_shutN);
+    }
+
+    // ---- debug: [Debug] ShutterLog=1 (2026-12-05: a photo mode shutter speed would redraw the moving objects in
+    // their poses of the last instants; how many move, how many bones, how much memory a history takes). Every 2 s
+    // of real time one line: per frame averages and maxima, the game speed, the real frame time. ----
+    struct ShutterAcc {
+        unsigned frames = 0;
+        double sum[10] = {};
+        unsigned mx[10] = {};
+        float maxStep = 0, speedSum = 0;
+        double t0 = 0;
+    } m_sa;
+    void shutter_log_frame() {
+        static int on = -1;
+        if (on < 0) on = GetPrivateProfileIntA("Debug", "ShutterLog", 0, ini_path().c_str()) != 0;
+        g_render.shutterLog = on != 0;
+        if (!on) return;
+        auto& f = g_render.sframe;
+        unsigned v[10] = {f.draws, f.objects, f.skinned, f.bones, f.moved, f.posed, f.posedBones, f.fresh,
+                          f.particleSystems, f.particles};
+        LARGE_INTEGER now, freq;
+        QueryPerformanceCounter(&now), QueryPerformanceFrequency(&freq);
+        double t = (double)now.QuadPart / freq.QuadPart;
+        if (!m_sa.frames) m_sa.t0 = t;
+        ++m_sa.frames;
+        for (int i = 0; i < 10; ++i) m_sa.sum[i] += v[i], m_sa.mx[i] = (std::max)(m_sa.mx[i], v[i]);
+        m_sa.maxStep = (std::max)(m_sa.maxStep, f.maxStep);
+        uint8_t* gm = photo::game_mode();
+        m_sa.speedSum += gm ? *reinterpret_cast<const float*>(gm + 0x63) : 0;
+        f = Renderer::ShutterFrame();
+        if (t - m_sa.t0 < 2) return;
+        auto& a = m_sa;
+        double n = a.frames;
+        // a history of the moving objects: world matrix (48 bytes) + the bones of the posed ones (48 bytes each)
+        double kbFrame = (a.sum[4] * 48 + a.sum[6] * 48) / n / 1024;
+        logf("shutter log: %u frames, %.2f ms, speed %.2f, photo %d | per frame avg/max: draws %.0f/%u, objects %.0f/%u, "
+             "skinned %.0f/%u (bones %.0f/%u), moved %.1f/%u, posed %.1f/%u (bones %.0f/%u), new %.1f/%u, particle "
+             "systems %.1f/%u (particles %.0f/%u) | longest step %.3f | history %.1f KB/frame, objects tracked %zu",
+             a.frames, (t - a.t0) * 1000 / n, a.speedSum / n, (int)m_photo, a.sum[0] / n, a.mx[0], a.sum[1] / n, a.mx[1],
+             a.sum[2] / n, a.mx[2], a.sum[3] / n, a.mx[3], a.sum[4] / n, a.mx[4], a.sum[5] / n, a.mx[5], a.sum[6] / n,
+             a.mx[6], a.sum[7] / n, a.mx[7], a.sum[8] / n, a.mx[8], a.sum[9] / n, a.mx[9], a.maxStep, kbFrame,
+             g_render.objs.size());
+        a = ShutterAcc();
+        // objects not drawn for ~10 s are forgotten (levels change, bullets end)
+        for (auto it = g_render.objs.begin(); it != g_render.objs.end();)
+            it = g_render.frameNo - it->second.seen > 2400 ? g_render.objs.erase(it) : std::next(it);
+    }
+
     // ---- OPTIONAL gameplay camera blur ([Graphics] MotionBlur, 2026-12-01) ----
     // Each frame the main scene's view x projection is kept; this frame's depth, reprojected into the last frame's
     // camera, gives every pixel its screen movement. Blurred along it for a 1/60 s shutter x MotionBlur (so the same at
@@ -1761,7 +1871,7 @@ private:
         if (dof && g_render.draws != m_drawsAtClear) snapshot_depth();
         const float* pj = g_render.lastFullProj;
         float zp[4] = {pj[10], pj[11], pj[14], pj[15]};
-        m_fx.apply(m_fxSet, m_frameSrv, m_fxRtv, m_rw, m_rh, (float)fmod(seconds(), 1000.0), dof ? m_depthSrv : nullptr,
+        m_fx.apply(m_fxSet, shutter_mean(m_frameSrv), m_fxRtv, m_rw, m_rh, (float)fmod(seconds(), 1000.0), dof ? m_depthSrv : nullptr,
                    m_samples > 1, zp);
         m_ctx->OMSetRenderTargets(0, nullptr, nullptr);
         // back into what the game draws on: every sample of the multisampled target, or the frame texture itself
@@ -1931,6 +2041,11 @@ private:
         H(0);
         if (m_fovReady) F(0, "Field of view", &m_photoFov, 20, 120, 1, "%.0f deg");
         R.push_back({0, RBool, "Bullets in flight", nullptr, &s.bullets});
+        {  // photo mode shutter speed (2026-12-05): moving objects streak over that much game time
+            Row r = {0, RChoice, "Shutter"};
+            r.ip = &s.shutter, r.names = EffectSettings::shutter_names(), r.count = EffectSettings::kShutterCount;
+            R.push_back(r);
+        }
         H(1);
         F(1, "Blur", &s.dof, 0, 1, 0.05f);
         R.push_back({1, RBool, "Autofocus", nullptr, &s.dofAuto});

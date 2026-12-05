@@ -121,27 +121,52 @@ inline void P_D3D11OutputPrimitive::renderFFP(P_Material* mat, const int* ob, co
     static float wv[256][16];
     unsigned nwv = 1;
     float world[16];
-    m43(o2w(vo), world);
+    const float* o2wm = o2w(vo);  // the object's pose now (photo mode shutter: a past one, below)
     const float* view = view_matrix();
     g_render.note_view(scene, view);  // gameplay motion blur
     unsigned skinning = getD3DSkinningMatrices();
+    const float* const* bb = nullptr;
     if (skinning) {
         const uint8_t* bones = static_cast<uint8_t*>(vo) + 0x128;  // P_VirtualObject::getBoneMatrices (std::vector)
-        const float* const* bb = *reinterpret_cast<const float* const* const*>(bones + 4);
+        bb = *reinterpret_cast<const float* const* const*>(bones + 4);
         const float* const* be = *reinterpret_cast<const float* const* const*>(bones + 8);
         nwv = (bb && be > bb) ? (unsigned)(be - bb) : 0;
         if (nwv > 256) nwv = 256;
+        if (!nwv) skinning = 0;
+    }
+    bool mainScene = scene == g_render.mainScene;
+    // photo mode shutter (render.h Track): while playing every object's pose is kept; in photo mode it is drawn at
+    // the instant this frame stands for, or not drawn if it did not exist then
+    if (mainScene && g_render.recordPoses) g_render.record_pose(vo, o2wm, bb, skinning ? nwv : 0);
+    static float pastW[12];
+    static std::vector<float> pastBones;
+    static const float* pastPtr[256];
+    if (mainScene && g_render.shutterAt >= 0) {
+        int r = g_render.pose_at(vo, pastW, pastBones);
+        if (r < 0) return;
+        if (r > 0) {
+            o2wm = pastW;
+            if (skinning && pastBones.size() == nwv * 12) {
+                for (unsigned i = 0; i < nwv; ++i) pastPtr[i] = &pastBones[i * 12];
+                bb = pastPtr;
+            }
+        }
+    }
+    m43(o2wm, world);
+    if (skinning) {
         for (unsigned i = 0; i < nwv; ++i) {
             float b[12], bw[16];
-            mul43(bb[i], o2w(vo), b);
+            mul43(bb[i], o2wm, b);
             m43(b, bw);
             mul(bw, view, wv[i]);
         }
-        if (!nwv) { mul(world, view, wv[0]); nwv = 1; skinning = 0; }
     } else {
+        nwv = 1;
         mul(world, view, wv[0]);
     }
     fc.blendCount = skinning;
+    if (g_render.shutterLog && mainScene)  // debug ([Debug] ShutterLog)
+        g_render.note_object(vo, o2w(vo), bb, skinning ? nwv : 0, m_ffp.vertices, sorted);
     if (g_render.drawLog) {  // debug ([Debug] DrawLog): what the game sends, by kind
         auto& s = g_render.dstats;
         if (scene != g_render.mainScene) ++s.ffpOther;

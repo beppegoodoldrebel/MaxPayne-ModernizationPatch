@@ -117,6 +117,31 @@ int main(int argc, char** argv)
     }
     fx.apply(s, srv, rtv, W, H, 0.5f);
     fx.copy(srv, rtv, W, H);
+    {  // photo mode shutter: the running mean of the gradient (weight 1) and a white picture (weight 1/2)
+        std::vector<uint32_t> wpx(W * H, 0xffffffffu);
+        D3D11_TEXTURE2D_DESC wd = d;
+        wd.Usage = D3D11_USAGE_DEFAULT, wd.CPUAccessFlags = 0, wd.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+        D3D11_SUBRESOURCE_DATA winit = {wpx.data(), W * 4, 0};
+        ID3D11Texture2D* wt = nullptr;
+        ID3D11ShaderResourceView* wsrv = nullptr;
+        dev->CreateTexture2D(&wd, &winit, &wt);
+        dev->CreateShaderResourceView(wt, nullptr, &wsrv);
+        fx.accumulate(srv, W, H, 1.f);
+        ID3D11ShaderResourceView* mean = fx.accumulate(wsrv, W, H, 0.5f);
+        fx.copy(mean, rtv, W, H);
+        ctx->CopyResource(st, dst);
+        D3D11_MAPPED_SUBRESOURCE m;
+        if (FAILED(ctx->Map(st, 0, D3D11_MAP_READ, 0, &m))) return printf("map FAILED\n"), 1;
+        const uint8_t* p = (const uint8_t*)m.pData + (H / 2) * m.RowPitch + (W / 2) * 4;  // BGRA
+        uint32_t g = px[(H / 2) * W + W / 2];
+        int want[3] = {(int)((g & 0xff) + 255) / 2, (int)(((g >> 8) & 0xff) + 255) / 2, (int)(((g >> 16) & 0xff) + 255) / 2};
+        bool ok = abs(p[0] - want[0]) <= 2 && abs(p[1] - want[1]) <= 2 && abs(p[2] - want[2]) <= 2;
+        printf("shutter mean: got %d %d %d, want %d %d %d: %s\n", p[0], p[1], p[2], want[0], want[1], want[2],
+               ok ? "OK" : "WRONG");
+        ctx->Unmap(st, 0);
+        wsrv->Release(), wt->Release();
+        if (!ok) return 1;
+    }
     // depth of field on a depth ramp (near on the left, far on the right), projection near 0.1, far 100
     std::vector<uint32_t> dpx(W * H);
     const float n = 0.1f, f = 100, Q = f / (f - n);
