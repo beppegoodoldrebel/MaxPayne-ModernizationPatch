@@ -345,7 +345,6 @@ public:
         if (m_swap) m_swap->Present(options().vsync ? 1 : 0, m_tearing ? DXGI_PRESENT_ALLOW_TEARING : 0);
         log_frame_stats();
         draw_log_frame();
-        shutter_log_frame();
         shutter_frame();
         if (m_roomFn && ++m_roomTick % 6 == 0) m_roomDue = true;  // the room reverb's next measure (next frame)
         limit_frame();
@@ -1383,7 +1382,6 @@ private:
     bool m_shutMoved = true;
     float m_shutView[16] = {}, m_shutProj[16] = {}, m_shutPProj[16] = {};
     double m_gameClock = 0;  // real time of the last present (game time)
-    unsigned m_shutLogs = 0;
     bool shutter_on() const {
         return m_photo && options().photoFreeze && m_fxSet.enable && m_fxSet.shutter > 0 && !m_fxFailed;
     }
@@ -1398,24 +1396,24 @@ private:
             g_render.gameTime += dt * (sp > 0 && sp < 4 ? sp : 1);
         }
         g_render.recordPoses = options().photo && m_fxSet.enable && !m_photo;
-        if (g_render.recordPoses) {
-            if (g_render.frameNo % 600 == 0) g_render.forget_old_tracks();
-            // Max's position (X_Character +0x72) in game time, for the shutter following him: the last 1 s
-            if (uint8_t* c = movelog::player()) {
-                MaxAt m;
-                m.t = g_render.gameTime;
-                memcpy(m.p, c + 0x72, 12);
-                if (!m_maxHist.empty()) {  // a jump (level start, a load): his history starts again
-                    const float* b = m_maxHist.back().p;
-                    float d[3] = {m.p[0] - b[0], m.p[1] - b[1], m.p[2] - b[2]};
-                    if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > 25) m_maxHist.clear();
-                }
-                if (m_maxHist.empty() || memcmp(m_maxHist.back().p, m.p, 12) || m.t - m_maxHist.back().t > 0.05)
-                    m_maxHist.push_back(m);
-                while (m_maxHist.size() > 2 && m_maxHist.front().t < m.t - 1.0) m_maxHist.pop_front();
+        // Max's object (the panning shot): the skinned object drawn nearest to his character's place, while playing
+        if (g_render.recordPoses && g_render.playerKnown && g_render.charBest) {
+            if (g_render.charBestDist < 3) {
+                g_render.maxVo = g_render.charBest;
+            } else if (!m_maxVoFar) {
+                m_maxVoFar = true;
+                logf("photo mode shutter: no character near Max's place (nearest %.2f units): no panning shot",
+                     g_render.charBestDist);
             }
         }
-        g_render.shutterShiftOn = false;
+        g_render.charBest = nullptr, g_render.charBestDist = 1e30f;
+        {
+            uint8_t* c = movelog::player();
+            g_render.playerKnown = c != nullptr;
+            if (c) memcpy(g_render.playerPos, c + 0x72, 12);
+        }
+        if (g_render.recordPoses && g_render.frameNo % 600 == 0) g_render.forget_old_tracks();
+        g_render.panOn = false;
         if (!shutter_on()) {
             g_render.shutterAt = -1;
             m_shutN = 0, m_shutMoved = true, m_shutIdx = -1;
@@ -1426,30 +1424,43 @@ private:
         else {
             double f = fmod(++m_shutSeq * 0.6180339887, 1.0);  // spread over the exposure in any number of pictures
             g_render.shutterAt = g_render.gameTime - sec * f;
-            float then[3];
-            if (m_fxSet.shutterFollow && max_at(g_render.shutterAt, then)) {
-                const float* now = m_maxHist.back().p;
-                for (int i = 0; i < 3; ++i) g_render.shutterShift[i] = now[i] - then[i];
-                g_render.shutterShiftOn = true;
-            }
+            if (m_fxSet.shutterFollow) pan_to_max();
         }
     }
-    struct MaxAt {
-        double t;
-        float p[3];
-    };
-    std::deque<MaxAt> m_maxHist;
-    bool max_at(double t, float* p) const {  // Max's position at game time t (held at the ends of the history)
-        if (m_maxHist.empty()) return false;
-        if (t <= m_maxHist.front().t) return memcpy(p, m_maxHist.front().p, 12), true;
-        for (size_t i = 1; i < m_maxHist.size(); ++i)
-            if (m_maxHist[i].t >= t) {
-                const MaxAt &a = m_maxHist[i - 1], &b = m_maxHist[i];
-                float f = b.t > a.t ? (float)((t - a.t) / (b.t - a.t)) : 1.f;
-                for (int k = 0; k < 3; ++k) p[k] = a.p[k] + (b.p[k] - a.p[k]) * f;
-                return true;
-            }
-        return memcpy(p, m_maxHist.back().p, 12), true;
+    bool m_maxVoFar = false;  // logged once: Max not found
+    // the panning shot: Max where this picture draws him (his history, as pose_at gives it) and where he is now, both
+    // seen from the camera (the main scene's view of the last frame, not turned); the turn that takes the first onto
+    // the second (Rodrigues; row vectors: a x R = b)
+    void pan_to_max() {
+        Renderer& r = g_render;
+        if (!r.maxVo || r.frameNo - r.maxCurFrame > 2) return;
+        float w[12];
+        std::vector<float> bones;
+        int got = r.pose_at(r.maxVo, r.maxCur, w, bones);
+        if (got <= 0) return;  // drawn as he is in this picture: no turn
+        const float* V = r.shotView;
+        float pt[3], pn[3], a[3], b[3];  // his body then (this picture) and now
+        size_t nb = bones.size() / 12 == r.maxCurBones.size() / 12 ? bones.size() / 12 : 0;
+        Renderer::body_centre(w, nb ? bones.data() : nullptr, nb, pt);
+        Renderer::body_centre(r.maxCur, nb ? r.maxCurBones.data() : nullptr, nb, pn);
+        for (int j = 0; j < 3; ++j) {
+            a[j] = pt[0] * V[j] + pt[1] * V[4 + j] + pt[2] * V[8 + j] + V[12 + j];
+            b[j] = pn[0] * V[j] + pn[1] * V[4 + j] + pn[2] * V[8 + j] + V[12 + j];
+        }
+        float la = sqrtf(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]), lb = sqrtf(b[0] * b[0] + b[1] * b[1] + b[2] * b[2]);
+        if (la < 1e-4f || lb < 1e-4f) return;
+        for (int j = 0; j < 3; ++j) a[j] /= la, b[j] /= lb;
+        float v[3] = {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]};
+        float cs = a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        if (cs < 0.5f) return;  // more than 60 degrees: not a pan
+        float k = 1 / (1 + cs);
+        // column form Rc = cs I + [v]x + v v^T k; the row form is its transpose: R[kk][j] = Rc[j][kk]
+        float Rc[3][3] = {{cs + v[0] * v[0] * k, -v[2] + v[0] * v[1] * k, v[1] + v[0] * v[2] * k},
+                          {v[2] + v[1] * v[0] * k, cs + v[1] * v[1] * k, -v[0] + v[1] * v[2] * k},
+                          {-v[1] + v[2] * v[0] * k, v[0] + v[2] * v[1] * k, cs + v[2] * v[2] * k}};
+        for (int kk = 0; kk < 3; ++kk)
+            for (int j = 0; j < 3; ++j) r.panR[kk * 3 + j] = Rc[j][kk];
+        r.panOn = true;
     }
     // in apply_effects (photo mode): the picture into the running mean; returns what the effects work on
     ID3D11ShaderResourceView* shutter_mean(ID3D11ShaderResourceView* src) {
@@ -1461,12 +1472,6 @@ private:
         if (moved) {
             memcpy(m_shutView, g_render.shotView, 64), memcpy(m_shutProj, g_render.lastFullProj, 64);
             memcpy(m_shutPProj, pp, 64);
-            if (key != m_shutIdx && m_shutLogs++ < 40)
-                logf("photo mode shutter: %s following %s, %u objects tracked, %u history cuts so far, Max's history "
-                     "%u positions over %.2f s",
-                     EffectSettings::shutter_names()[m_fxSet.shutter], m_fxSet.shutterFollow ? "Max" : "the scene",
-                     (unsigned)g_render.tracks.size(), g_render.poseCuts, (unsigned)m_maxHist.size(),
-                     m_maxHist.empty() ? 0.0 : m_maxHist.back().t - m_maxHist.front().t);
             m_shutIdx = key;
             m_shutN = 0;
         }
@@ -1474,52 +1479,6 @@ private:
         if (m_shutN >= kShutN) return m_fx.accumulated();
         ++m_shutN;
         return m_fx.accumulate(src, m_rw, m_rh, 1.f / m_shutN);
-    }
-
-    // ---- debug: [Debug] ShutterLog=1 (2026-12-05: a photo mode shutter speed would redraw the moving objects in
-    // their poses of the last instants; how many move, how many bones, how much memory a history takes). Every 2 s
-    // of real time one line: per frame averages and maxima, the game speed, the real frame time. ----
-    struct ShutterAcc {
-        unsigned frames = 0;
-        double sum[10] = {};
-        unsigned mx[10] = {};
-        float maxStep = 0, speedSum = 0;
-        double t0 = 0;
-    } m_sa;
-    void shutter_log_frame() {
-        static int on = -1;
-        if (on < 0) on = GetPrivateProfileIntA("Debug", "ShutterLog", 0, ini_path().c_str()) != 0;
-        g_render.shutterLog = on != 0;
-        if (!on) return;
-        auto& f = g_render.sframe;
-        unsigned v[10] = {f.draws, f.objects, f.skinned, f.bones, f.moved, f.posed, f.posedBones, f.fresh,
-                          f.particleSystems, f.particles};
-        LARGE_INTEGER now, freq;
-        QueryPerformanceCounter(&now), QueryPerformanceFrequency(&freq);
-        double t = (double)now.QuadPart / freq.QuadPart;
-        if (!m_sa.frames) m_sa.t0 = t;
-        ++m_sa.frames;
-        for (int i = 0; i < 10; ++i) m_sa.sum[i] += v[i], m_sa.mx[i] = (std::max)(m_sa.mx[i], v[i]);
-        m_sa.maxStep = (std::max)(m_sa.maxStep, f.maxStep);
-        uint8_t* gm = photo::game_mode();
-        m_sa.speedSum += gm ? *reinterpret_cast<const float*>(gm + 0x63) : 0;
-        f = Renderer::ShutterFrame();
-        if (t - m_sa.t0 < 2) return;
-        auto& a = m_sa;
-        double n = a.frames;
-        // a history of the moving objects: world matrix (48 bytes) + the bones of the posed ones (48 bytes each)
-        double kbFrame = (a.sum[4] * 48 + a.sum[6] * 48) / n / 1024;
-        logf("shutter log: %u frames, %.2f ms, speed %.2f, photo %d | per frame avg/max: draws %.0f/%u, objects %.0f/%u, "
-             "skinned %.0f/%u (bones %.0f/%u), moved %.1f/%u, posed %.1f/%u (bones %.0f/%u), new %.1f/%u, particle "
-             "systems %.1f/%u (particles %.0f/%u) | longest step %.3f | history %.1f KB/frame, objects tracked %zu",
-             a.frames, (t - a.t0) * 1000 / n, a.speedSum / n, (int)m_photo, a.sum[0] / n, a.mx[0], a.sum[1] / n, a.mx[1],
-             a.sum[2] / n, a.mx[2], a.sum[3] / n, a.mx[3], a.sum[4] / n, a.mx[4], a.sum[5] / n, a.mx[5], a.sum[6] / n,
-             a.mx[6], a.sum[7] / n, a.mx[7], a.sum[8] / n, a.mx[8], a.sum[9] / n, a.mx[9], a.maxStep, kbFrame,
-             g_render.objs.size());
-        a = ShutterAcc();
-        // objects not drawn for ~10 s are forgotten (levels change, bullets end)
-        for (auto it = g_render.objs.begin(); it != g_render.objs.end();)
-            it = g_render.frameNo - it->second.seen > 2400 ? g_render.objs.erase(it) : std::next(it);
     }
 
     // ---- OPTIONAL gameplay camera blur ([Graphics] MotionBlur, 2026-12-01) ----

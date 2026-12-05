@@ -124,6 +124,18 @@ inline void P_D3D11OutputPrimitive::renderFFP(P_Material* mat, const int* ob, co
     const float* o2wm = o2w(vo);  // the object's pose now (photo mode shutter: a past one, below)
     const float* view = view_matrix();
     g_render.note_view(scene, view);  // gameplay motion blur
+    // photo mode shutter following Max (a panning shot): this picture's camera turned about its own place so that Max,
+    // where he was at its instant, stands where he stands now (render.h panR; the camera itself stays put)
+    static float panned[16];
+    if (scene == g_render.mainScene && g_render.panOn) {
+        const float* R = g_render.panR;
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 3; ++j)
+                panned[i * 4 + j] = view[i * 4] * R[j] + view[i * 4 + 1] * R[3 + j] + view[i * 4 + 2] * R[6 + j];
+            panned[i * 4 + 3] = view[i * 4 + 3];
+        }
+        view = panned;
+    }
     unsigned skinning = getD3DSkinningMatrices();
     const float* const* bb = nullptr;
     if (skinning) {
@@ -138,11 +150,12 @@ inline void P_D3D11OutputPrimitive::renderFFP(P_Material* mat, const int* ob, co
     // photo mode shutter (render.h Track): while playing every object's pose is kept; in photo mode it is drawn at
     // the instant this frame stands for, or not drawn if it did not exist then
     if (mainScene && g_render.recordPoses) g_render.record_pose(vo, o2wm, bb, skinning ? nwv : 0);
+    if (mainScene && skinning) g_render.note_character(vo, o2wm, bb, nwv);  // which object is Max (the panning shot)
     static float pastW[12];
     static std::vector<float> pastBones;
     static const float* pastPtr[256];
     if (mainScene && g_render.shutterAt >= 0) {
-        int r = g_render.pose_at(vo, pastW, pastBones);
+        int r = g_render.pose_at(vo, o2wm, pastW, pastBones);
         if (r < 0) return;
         if (r > 0) {
             o2wm = pastW;
@@ -151,12 +164,6 @@ inline void P_D3D11OutputPrimitive::renderFFP(P_Material* mat, const int* ob, co
                 bb = pastPtr;
             }
         }
-    }
-    static float shifted[12];
-    if (mainScene && g_render.shutterAt >= 0 && g_render.shutterShiftOn) {  // the shutter following Max
-        memcpy(shifted, o2wm, sizeof shifted);
-        for (int i = 0; i < 3; ++i) shifted[9 + i] += g_render.shutterShift[i];
-        o2wm = shifted;
     }
     m43(o2wm, world);
     if (skinning) {
@@ -171,8 +178,6 @@ inline void P_D3D11OutputPrimitive::renderFFP(P_Material* mat, const int* ob, co
         mul(world, view, wv[0]);
     }
     fc.blendCount = skinning;
-    if (g_render.shutterLog && mainScene)  // debug ([Debug] ShutterLog)
-        g_render.note_object(vo, o2w(vo), bb, skinning ? nwv : 0, m_ffp.vertices, sorted);
     if (g_render.drawLog) {  // debug ([Debug] DrawLog): what the game sends, by kind
         auto& s = g_render.dstats;
         if (scene != g_render.mainScene) ++s.ffpOther;

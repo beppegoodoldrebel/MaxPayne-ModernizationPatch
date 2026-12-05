@@ -202,7 +202,7 @@ struct Renderer {
     // with the game time (real time x game speed: bullet time stretches it), one pose per 2 ms of game time at most,
     // only when they change (a still object keeps one pose). In photo mode (game paused) the driver asks pose_at for
     // a past instant: the object is drawn there, or not at all if it did not exist yet (spawned or jumped since).
-    // ShutterLog study (2026-12-05): 25-90 objects, up to 77 moving, 1-6 characters of 28 bones: ~2-10 KB a frame.
+    // measured (2026-12-05, a debug log since removed): 25-90 objects, up to 77 moving, 1-6 characters of 28 bones: ~2-10 KB a frame.
     // Jumps are not movement: the whole scene moved 46.4 units in one frame at a level start, single objects 10-45
     // units (re-used ones): such a step cuts the history (the object did not exist before).
     struct Pose {
@@ -215,6 +215,12 @@ struct Renderer {
         unsigned head = 0, seen = 0;
         double since = 0, lastTime = 0;  // the history starts at since; lastTime: when last drawn
         float speed = -1;                // units per second of game time at the last move, -1 = not moved yet
+        // born at since (hidden before it): a jump cut, or an unskinned object already moving when first drawn (bullets,
+        // shells). Anything else only came into view (camera turned, room culled): drawn at its first pose before since
+        bool spawned = false;
+        // drawn with another world matrix in the same frame: one P_VirtualObject standing for several things (its
+        // history would mix them: every copy drawn where another one was). Never posed
+        bool shared = false;
         size_t count() const { return ring.size(); }
         Pose& at(size_t i) { return ring[(head + i) % ring.size()]; }
         Pose& newest() { return at(ring.size() - 1); }
@@ -224,7 +230,6 @@ struct Renderer {
     bool recordPoses = false;   // photo mode and its effects on, not in photo mode
     double gameTime = 0;        // seconds of game time (the driver advances it at each present)
     double shutterAt = -1;      // photo mode shutter: the instant the objects are drawn at this frame (< 0: as they are)
-    unsigned poseCuts = 0;      // jumps that cut a history (log)
     static bool same_pose(const Pose& p, const float* w, const float* const* bones, unsigned nb) {
         if (memcmp(p.w, w, 48) || p.bones.size() != nb * 12) return false;
         for (unsigned i = 0; i < nb; ++i)
@@ -244,12 +249,15 @@ struct Renderer {
     }
     void record_pose(const void* vo, const float* w, const float* const* bones, unsigned nb) {
         Track& tr = tracks[vo];
-        if (tr.seen == frameNo && !tr.ring.empty()) return;  // its other primitives
+        if (tr.seen == frameNo && !tr.ring.empty()) {  // its other primitives, or another thing drawn with it
+            if (!tr.shared && memcmp(tr.newest().w, w, 48)) tr.shared = true;
+            return;
+        }
         // game time, not frames: photo mode (no recording, the game time stopped) must not age the histories
         bool known = !tr.ring.empty() && gameTime - tr.lastTime < 2.0;
         tr.seen = frameNo;
         if (!known) {  // new (or not drawn for long): its history starts now
-            tr.ring.clear(), tr.head = 0, tr.speed = -1;
+            tr.ring.clear(), tr.head = 0, tr.speed = -1, tr.spawned = false;
             push(tr, gameTime, w, bones, nb);
             tr.since = tr.lastTime = gameTime;
             return;
@@ -266,12 +274,12 @@ struct Renderer {
         // a jump: a long step much faster than the object went so far (a first move: only its length tells)
         bool jump = tr.speed < 0 ? step > 5 : step > 1 && v > tr.speed * 4 + 5;
         if (jump) {
-            ++poseCuts;
-            tr.ring.clear(), tr.head = 0, tr.speed = -1;
+            tr.ring.clear(), tr.head = 0, tr.speed = -1, tr.spawned = true;
             push(tr, gameTime, w, bones, nb);
             tr.since = tr.lastTime = gameTime;
             return;
         }
+        if (tr.speed < 0 && !nb && gameTime - tr.since < 0.05) tr.spawned = true;  // moving from its first frame
         if (step > 1e-5f && dt > 1e-6) tr.speed = v;
         // still until the last frame: that pose held until then (else the move would be spread over the still time)
         bool held = false;
@@ -287,13 +295,59 @@ struct Renderer {
             push(tr, gameTime, w, bones, nb);
         tr.lastTime = gameTime;
     }
+    // 4x3 row-vector matrices (rotation rows 0..8, translation 9..11): r = a then b
+    static void mul43r(const float* a, const float* b, float* r) {
+        float t[12];
+        for (int i = 0; i < 4; ++i)
+            for (int j = 0; j < 3; ++j)
+                t[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j] + (i == 3 ? b[9 + j] : 0);
+        memcpy(r, t, sizeof t);
+    }
+    static bool inv43(const float* m, float* r) {
+        float c0 = m[4] * m[8] - m[5] * m[7], c1 = m[5] * m[6] - m[3] * m[8], c2 = m[3] * m[7] - m[4] * m[6];
+        float det = m[0] * c0 + m[1] * c1 + m[2] * c2;
+        if (fabsf(det) < 1e-12f) return false;
+        float k = 1 / det;
+        r[0] = c0 * k, r[1] = (m[2] * m[7] - m[1] * m[8]) * k, r[2] = (m[1] * m[5] - m[2] * m[4]) * k;
+        r[3] = c1 * k, r[4] = (m[0] * m[8] - m[2] * m[6]) * k, r[5] = (m[2] * m[3] - m[0] * m[5]) * k;
+        r[6] = c2 * k, r[7] = (m[1] * m[6] - m[0] * m[7]) * k, r[8] = (m[0] * m[4] - m[1] * m[3]) * k;
+        for (int j = 0; j < 3; ++j) r[9 + j] = -(m[9] * r[j] + m[10] * r[3 + j] + m[11] * r[6 + j]);
+        return true;
+    }
     // the object's pose at shutterAt: 1 = w / bones written, 0 = draw it as it is, -1 = it did not exist then
-    int pose_at(const void* vo, float* w, std::vector<float>& bones) {
+    // cur: its world matrix now. The game is paused in photo mode, yet an object's matrix may differ from the last
+    // one recorded (2026-12-05 retests): the engine moves the world's origin with the camera (all objects 33 units
+    // once the fly camera went through a portal: the shutter did nothing there; before, the old places were drawn:
+    // ghost walls), and an object carried by another one (Max's gun) is placed again. The history is then carried
+    // over to where the object is now: past x newest^-1 x now
+    int pose_at(const void* vo, const float* cur, float* w, std::vector<float>& bones) {
         auto it = tracks.find(vo);
         if (it == tracks.end() || it->second.ring.empty()) return 0;
         Track& tr = it->second;
+        if (tr.shared) return 0;
+        float carry[12];
+        bool carried = false;
+        {
+            // not bit for bit (the game recomputes them): rotation within 1e-3, place within 1 cm
+            const float* n = tr.newest().w;
+            float d[3] = {cur[9] - n[9], cur[10] - n[10], cur[11] - n[11]};
+            float dist = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+            bool live = dist > 0.01f;
+            for (int i = 0; i < 9 && !live; ++i) live = fabsf(cur[i] - n[i]) > 1e-3f;
+            if (live) {
+                float ni[12];
+                if (!inv43(n, ni)) return 0;
+                mul43r(ni, cur, carry);
+                carried = true;
+            }
+        }
         double t = shutterAt;
-        if (t < tr.since - 1e-6) return -1;
+        if (t < tr.since - 1e-6) {
+            // 2026-12-05 test: rooms and pillars that came into view while the camera turned were hidden in the
+            // older pictures and showed see-through, cut at the portal edges
+            if (tr.spawned) return -1;
+            t = tr.since;
+        }
         size_t n = tr.count();
         if (n == 1 || t >= tr.newest().t) return 0;
         size_t lo = 0, hi = n - 1;  // at(lo).t <= t < at(hi).t
@@ -310,6 +364,7 @@ struct Renderer {
             for (size_t i = 0; i < bones.size(); ++i) bones[i] = a.bones[i] + (b.bones[i] - a.bones[i]) * f;
         } else
             bones = f < 0.5f ? a.bones : b.bones;
+        if (carried) mul43r(w, carry, w);
         return 1;
     }
     // objects not drawn for 10 s of game time (levels change, bullets end). Not in photo mode: its game time is
@@ -318,58 +373,43 @@ struct Renderer {
         for (auto it = tracks.begin(); it != tracks.end();)
             it = gameTime - it->second.lastTime > 10 ? tracks.erase(it) : std::next(it);
     }
-    // the shutter following Max (a panning shot): at shutterAt the whole scene is drawn shifted by minus Max's travel
-    // since then, so he stays in place and the rest streaks (world translation, applied to every main-scene object)
-    float shutterShift[3] = {};
-    bool shutterShiftOn = false;
-
-    // debug ([Debug] ShutterLog=1, 2026-12-05: study for a photo mode shutter speed, which would redraw the moving
-    // objects in their poses of the last instants): the main scene's T&L objects each frame, by their P_VirtualObject
-    struct ObjRec {
-        float w[12] = {};
-        std::vector<float> bones;
-        unsigned seen = ~0u - 1;
-    };
-    std::unordered_map<const void*, ObjRec> objs;
-    bool shutterLog = false;
-    struct ShutterFrame {
-        unsigned draws = 0, objects = 0, skinned = 0, bones = 0, moved = 0, posed = 0, posedBones = 0, fresh = 0;
-        unsigned particleSystems = 0, particles = 0;
-        float maxStep = 0;  // the longest move of an object since the last frame (game units)
-    } sframe;
-    int fastLogged = 0;
-    void note_object(const void* vo, const float* w43, const float* const* bones, unsigned nb, unsigned verts,
-                     bool sorted) {
-        ++sframe.draws;
-        ObjRec& r = objs[vo];
-        if (r.seen == frameNo) return;  // its other primitives
-        bool fresh = r.seen + 1 != frameNo;
-        ++sframe.objects;
-        if (nb) ++sframe.skinned, sframe.bones += nb;
-        float step = 0, turn = 0;
-        if (!fresh) {
-            float d[3] = {w43[9] - r.w[9], w43[10] - r.w[10], w43[11] - r.w[11]};
-            step = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
-            for (int i = 0; i < 9; ++i) turn = (std::max)(turn, fabsf(w43[i] - r.w[i]));
-            if (step > 1e-4f || turn > 1e-4f) ++sframe.moved;
-            sframe.maxStep = (std::max)(sframe.maxStep, step);
-            bool posed = r.bones.size() != nb * 12;
-            for (unsigned i = 0; !posed && i < nb; ++i) posed = memcmp(bones[i], &r.bones[i * 12], 48) != 0;
-            if (posed && nb) ++sframe.posed, sframe.posedBones += nb;
-            if (step > 0.15f && fastLogged < 40) {  // fast: bullets? (log the first 40)
-                ++fastLogged;
-                logf("shutter log: fast object %p: %.3f units in a frame, %u vertices, %u bones, sorted %d, at %.2f %.2f %.2f",
-                     vo, step, verts, nb, (int)sorted, w43[9], w43[10], w43[11]);
-            }
-        } else
-            ++sframe.fresh;
-        memcpy(r.w, w43, sizeof r.w);
-        r.bones.resize(nb * 12);
-        for (unsigned i = 0; i < nb; ++i) memcpy(&r.bones[i * 12], bones[i], 48);
-        r.seen = frameNo;
+    // the shutter following Max, a panning shot (user, 2026-12-05: "the camera turns to follow him"): the camera stays
+    // where it is and each picture's view is turned (panR, row-vector 3x3, applied after the view) so that Max at
+    // shutterAt stands where he stands now; he stays sharp and the scene streaks. (Before: the whole scene moved with
+    // him, a tracking shot.)
+    float panR[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    bool panOn = false;
+    // which object is Max: the skinned main-scene object nearest to his character's place (X_Character +0x72), and
+    // his matrix as drawn this frame
+    float playerPos[3] = {};
+    bool playerKnown = false;
+    const void* charBest = nullptr;
+    float charBestDist = 1e30f;
+    const void* maxVo = nullptr;
+    float maxCur[12] = {};
+    std::vector<float> maxCurBones;  // nb x 12, his bones now (object space)
+    unsigned maxCurFrame = ~0u;
+    // where the body is: the mean of the bones' places in the world (2026-12-05 test: the object's own place, on a
+    // dive, is not where the body goes, and Max came out blurred)
+    static void body_centre(const float* w, const float* bones, size_t nb, float* c) {
+        float s[3] = {};
+        for (size_t i = 0; i < nb; ++i)
+            for (int j = 0; j < 3; ++j) s[j] += bones[i * 12 + 9] * w[j] + bones[i * 12 + 10] * w[3 + j] + bones[i * 12 + 11] * w[6 + j];
+        for (int j = 0; j < 3; ++j) c[j] = (nb ? s[j] / nb : 0) + w[9 + j];
     }
+    void note_character(const void* vo, const float* w, const float* const* bb, unsigned nb) {
+        if (vo == maxVo) {
+            memcpy(maxCur, w, sizeof maxCur), maxCurFrame = frameNo;
+            maxCurBones.resize(nb * 12);
+            for (unsigned i = 0; i < nb; ++i) memcpy(&maxCurBones[i * 12], bb[i], 48);
+        }
+        if (!playerKnown) return;
+        float d[3] = {w[9] - playerPos[0], w[10] - playerPos[1], w[11] - playerPos[2]};
+        float dist = sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        if (dist < charBestDist) charBestDist = dist, charBest = vo;
+    }
+
     void note_particles(const void* vo, int n) {
-        if (shutterLog) ++sframe.particleSystems, sframe.particles += n > 0 ? n : 0;
         if (!drawLog) return;
         ++dstats.particleCalls, dstats.particles += n > 0 ? n : 0;
         size_t l = strlen(dstats.particleList);

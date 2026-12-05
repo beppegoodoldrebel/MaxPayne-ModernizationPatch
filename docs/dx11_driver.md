@@ -691,6 +691,32 @@ Post-processing on the 3D scene only (`effects.h`, settings in `e2_d3d11.ini [Ef
   are limited by its blur (sharp foreground edges kept). Autofocus: 5 points at the centre, every frame. Keys
   `DOF`, `DOFAutofocus`, `DOFFocus`, `DOFRange`. effects_check: a depth ramp blurs the far stripes (contrast 2040 â†’
   504) and keeps the focused centre (2040).
+- Shutter speed (2026-12-05, user request; panel CAMERA "Shutter", "Shutter follows"; `[Effects] Shutter` in
+  seconds of game time, 1/250 .. 1/2 s, 0 off; `ShutterFollow` 0 scene, 1 Max). A long exposure of the last
+  instants before photo mode, from the driver's own history (render.h `Track`): while playing (photo mode and its
+  effects on in the ini, not in photo mode), every main-scene T&L object's world matrix and bones are kept with the
+  game time (real time x game speed, so bullet time stretches it), one pose per 2 ms at most, only on change; objects
+  not drawn for 10 s of game time are forgotten. In photo mode (game paused) each frame draws the objects at one
+  instant inside the exposure (golden-ratio spread) and a running mean of 64 pictures (R16G16B16A16 ping-pong, before
+  the other effects) makes the picture; it starts again when the camera, the projection or a setting changes (the
+  picture is sharp while the camera moves). The screenshot key saves what is on screen.
+  - Histories are cut on jumps (a step > 5 units on a first move, else > 1 unit and much faster than before): the
+    object is hidden before the cut. An unskinned object moving from its first frame (bullets, shells) is hidden
+    before its history starts; anything else (a room or a character that only came into view) is drawn at its first
+    pose. A P_VirtualObject drawn with two different matrices in one frame is never posed.
+  - The engine moves the world's origin with the camera (all objects 33 units once the fly camera went through a
+    portal; 46.4 at a level start), and Max's gun is placed again while paused: an object whose matrix differs from
+    the last one recorded (beyond 1 cm / 1e-3) has its history carried over to where it is now (past x newest^-1 x
+    now). Before: ghost walls cut at the portal edges, then no shutter at all past a portal.
+  - Following Max is a panning shot: the camera stays put and each picture's view is turned about the camera (a
+    rotation after the view, Rodrigues) so that Max's body (the mean of his bones' places) at that instant stands
+    where it stands now; he stays sharp, the scene streaks. Max's object: the skinned main-scene object nearest to
+    his character's place (X_Character +0x72), while playing (logged once when none is within 3 units). Measured:
+    turns of about 1 degree at 1/2 s on a dive. (First version: the whole scene moved with him, a tracking shot;
+    then the object's own place as the pivot left Max blurred on a dive.)
+  - Tried and removed: re-exposing from the start at the capture key and showing it 1 s before saving (the picture
+    on screen is already the finished exposure); `[PhotoMode] FlyCamera` (a test switch). effects_check: the mean
+    of a gradient (weight 1) and white (weight 0.5).
 
 ## OPTIONAL: graphics settings (2026-11-27, user request)
 
