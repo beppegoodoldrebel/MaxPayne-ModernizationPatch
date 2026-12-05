@@ -478,6 +478,11 @@ back buffer, when this is on.
   text with a shadow on a 55% dark box; the console's own font is a game texture the driver does not use), drawn by
   GDI into a texture (photomode.h text_texture) and blended into the back buffer bottom left (Renderer::draw_overlay)
   for 2.5 s, fading over the last 0.5 s. It is drawn after the capture, so it is never in a screenshot.
+- Only in a level (user, 2026-12-05: photo mode could be turned on in the menus): the toggle is refused unless the
+  level's character update (the level tick stub, `photo::g_levelTicks`) ran in the last 0.5 s of real time, or the
+  game's own pause flag GM+0x12ce is set (a pause by P stops the characters). Each press while off is logged ("photo
+  mode key: level update ... s ago, game pause flag ..."). Not yet verified: that the Esc menu does not set the
+  pause flag. F9 (the game's quick load, fixed key) leaves photo mode as Escape does; the game gets the key.
 
 ## OPTIONAL: effects and the photo mode's panel (2026-11-29, user request)
 

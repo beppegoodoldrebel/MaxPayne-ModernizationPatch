@@ -1179,6 +1179,9 @@ private:
         float up = (down(VK_PRIOR) ? 1.f : 0.f) - (down(VK_NEXT) ? 1.f : 0.f);
         photo::g_cam.update(side * speed, up * speed, fwd * speed, mx * 0.0025f, -my * 0.0025f);
     }
+    bool m_kF9 = false;
+    unsigned m_keyTicks = 0;
+    double m_tickSeenAt = 0;  // real time the level's character update last ran (photo mode only in a level)
     void photo_keys() {
         if (!m_photoReady) return;
         const Options& opt = options();
@@ -1209,7 +1212,19 @@ private:
         if ((padKeys & pad::Y) && m_photo) set_panel(!m_panel), m_panelOpenIn = 0;
         if (m_panel && esc) set_panel(false), esc = false;  // Escape closes the effects panel first
         bool padToggle = m_padReady && fg && m_pad.photo_toggle();  // the pad's PHOTOMODE button: like the toggle key
-        if (pressed(opt.photoToggle, m_kToggle) || (m_photo && esc) || padToggle) {
+        // photo mode only in a level (user, 2026-12-05: it could be turned on in the menus): the level's character
+        // update ran in the last 0.5 s, or the level is under the game's own pause (P: GM+0x12ce, characters stopped)
+        uint8_t* gmNow = photo::game_mode();
+        if (photo::g_levelTicks != m_keyTicks) m_keyTicks = photo::g_levelTicks, m_tickSeenAt = seconds();
+        bool inLevel = seconds() - m_tickSeenAt < 0.5 || (gmNow && gmNow[0x12ce]);
+        // F9 (the game's quick load, user 2026-12-05) also leaves photo mode: the game, no longer paused, then loads
+        bool quickLoad = pressed(VK_F9, m_kF9) && m_photo;
+        bool toggle = pressed(opt.photoToggle, m_kToggle) || (m_photo && (esc || quickLoad)) || padToggle;
+        if (toggle && !m_photo)
+            logf("photo mode key: level update %.2f s ago, game pause flag %d -> %s", seconds() - m_tickSeenAt,
+                 gmNow ? (int)gmNow[0x12ce] : -1, inLevel ? "on" : "refused (not in a level)");
+        if (toggle && !m_photo && !inLevel) toggle = false;
+        if (toggle) {
             m_photo = !m_photo;
             // the game's own fly camera when reachable (culling follows it); otherwise the driver's free camera
             if (m_photo) m_photoFly = photo::fly_camera(true);
