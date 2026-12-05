@@ -245,7 +245,8 @@ struct Renderer {
     void record_pose(const void* vo, const float* w, const float* const* bones, unsigned nb) {
         Track& tr = tracks[vo];
         if (tr.seen == frameNo && !tr.ring.empty()) return;  // its other primitives
-        bool known = !tr.ring.empty() && frameNo - tr.seen < 600;
+        // game time, not frames: photo mode (no recording, the game time stopped) must not age the histories
+        bool known = !tr.ring.empty() && gameTime - tr.lastTime < 2.0;
         tr.seen = frameNo;
         if (!known) {  // new (or not drawn for long): its history starts now
             tr.ring.clear(), tr.head = 0, tr.speed = -1;
@@ -311,10 +312,16 @@ struct Renderer {
             bones = f < 0.5f ? a.bones : b.bones;
         return 1;
     }
+    // objects not drawn for 10 s of game time (levels change, bullets end). Not in photo mode: its game time is
+    // stopped (2026-12-05 test: the histories were dropped by frame count while the player tried the shutter values)
     void forget_old_tracks() {
         for (auto it = tracks.begin(); it != tracks.end();)
-            it = frameNo - it->second.seen > 2400 ? tracks.erase(it) : std::next(it);
+            it = gameTime - it->second.lastTime > 10 ? tracks.erase(it) : std::next(it);
     }
+    // the shutter following Max (a panning shot): at shutterAt the whole scene is drawn shifted by minus Max's travel
+    // since then, so he stays in place and the rest streaks (world translation, applied to every main-scene object)
+    float shutterShift[3] = {};
+    bool shutterShiftOn = false;
 
     // debug ([Debug] ShutterLog=1, 2026-12-05: study for a photo mode shutter speed, which would redraw the moving
     // objects in their poses of the last instants): the main scene's T&L objects each frame, by their P_VirtualObject

@@ -152,6 +152,12 @@ inline void P_D3D11OutputPrimitive::renderFFP(P_Material* mat, const int* ob, co
             }
         }
     }
+    static float shifted[12];
+    if (mainScene && g_render.shutterAt >= 0 && g_render.shutterShiftOn) {  // the shutter following Max
+        memcpy(shifted, o2wm, sizeof shifted);
+        for (int i = 0; i < 3; ++i) shifted[9 + i] += g_render.shutterShift[i];
+        o2wm = shifted;
+    }
     m43(o2wm, world);
     if (skinning) {
         for (unsigned i = 0; i < nwv; ++i) {

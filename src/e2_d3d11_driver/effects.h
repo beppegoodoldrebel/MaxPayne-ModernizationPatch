@@ -46,6 +46,13 @@ struct EffectSettings {
     // photo mode shutter speed (2026-12-05, user): the moving objects drawn in their poses over the last shutter time
     // of game time and the pictures averaged, as a long exposure. Index into kShutters (0 = off, a sharp instant)
     int shutter = 0;
+    // what the camera holds still during the exposure (user, 2026-12-05): 0 the scene (moving things streak), 1 Max
+    // (a panning shot: he stays sharp, the rest streaks with his movement)
+    int shutterFollow = 0;
+    static const char* const* follow_names() {
+        static const char* const n[2] = {"Scene", "Max"};
+        return n;
+    }
     static constexpr int kShutterCount = 9;
     static const char* const* shutter_names() {
         static const char* const n[kShutterCount] = {"Off", "1/250 s", "1/125 s", "1/60 s", "1/30 s",
@@ -105,6 +112,7 @@ struct EffectSettings {
         float best = 1e9f;
         for (int i = 1; sh > 0 && i < kShutterCount; ++i)
             if (float d = fabsf(logf(sh / shutter_seconds(i))); d < best) best = d, shutter = i;
+        shutterFollow = num(path, "ShutterFollow", 0) != 0;
     }
     void save(const char* path) const
     {
@@ -137,6 +145,7 @@ struct EffectSettings {
         put(path, "MotionBlurSharpSubject", mblurSubject);
         put(path, "Bullets", bullets);
         put(path, "Shutter", shutter_seconds(shutter));
+        put(path, "ShutterFollow", (float)shutterFollow);
     }
     bool motion_blur() const { return mblur > 0 || mblurZoom > 0; }
     bool needs_depth() const { return dof > 0 || (mblurSubject && motion_blur()); }

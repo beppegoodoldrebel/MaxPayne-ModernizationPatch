@@ -1398,7 +1398,24 @@ private:
             g_render.gameTime += dt * (sp > 0 && sp < 4 ? sp : 1);
         }
         g_render.recordPoses = options().photo && m_fxSet.enable && !m_photo;
-        if (g_render.frameNo % 600 == 0) g_render.forget_old_tracks();
+        if (g_render.recordPoses) {
+            if (g_render.frameNo % 600 == 0) g_render.forget_old_tracks();
+            // Max's position (X_Character +0x72) in game time, for the shutter following him: the last 1 s
+            if (uint8_t* c = movelog::player()) {
+                MaxAt m;
+                m.t = g_render.gameTime;
+                memcpy(m.p, c + 0x72, 12);
+                if (!m_maxHist.empty()) {  // a jump (level start, a load): his history starts again
+                    const float* b = m_maxHist.back().p;
+                    float d[3] = {m.p[0] - b[0], m.p[1] - b[1], m.p[2] - b[2]};
+                    if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > 25) m_maxHist.clear();
+                }
+                if (m_maxHist.empty() || memcmp(m_maxHist.back().p, m.p, 12) || m.t - m_maxHist.back().t > 0.05)
+                    m_maxHist.push_back(m);
+                while (m_maxHist.size() > 2 && m_maxHist.front().t < m.t - 1.0) m_maxHist.pop_front();
+            }
+        }
+        g_render.shutterShiftOn = false;
         if (!shutter_on()) {
             g_render.shutterAt = -1;
             m_shutN = 0, m_shutMoved = true, m_shutIdx = -1;
@@ -1409,21 +1426,48 @@ private:
         else {
             double f = fmod(++m_shutSeq * 0.6180339887, 1.0);  // spread over the exposure in any number of pictures
             g_render.shutterAt = g_render.gameTime - sec * f;
+            float then[3];
+            if (m_fxSet.shutterFollow && max_at(g_render.shutterAt, then)) {
+                const float* now = m_maxHist.back().p;
+                for (int i = 0; i < 3; ++i) g_render.shutterShift[i] = now[i] - then[i];
+                g_render.shutterShiftOn = true;
+            }
         }
+    }
+    struct MaxAt {
+        double t;
+        float p[3];
+    };
+    std::deque<MaxAt> m_maxHist;
+    bool max_at(double t, float* p) const {  // Max's position at game time t (held at the ends of the history)
+        if (m_maxHist.empty()) return false;
+        if (t <= m_maxHist.front().t) return memcpy(p, m_maxHist.front().p, 12), true;
+        for (size_t i = 1; i < m_maxHist.size(); ++i)
+            if (m_maxHist[i].t >= t) {
+                const MaxAt &a = m_maxHist[i - 1], &b = m_maxHist[i];
+                float f = b.t > a.t ? (float)((t - a.t) / (b.t - a.t)) : 1.f;
+                for (int k = 0; k < 3; ++k) p[k] = a.p[k] + (b.p[k] - a.p[k]) * f;
+                return true;
+            }
+        return memcpy(p, m_maxHist.back().p, 12), true;
     }
     // in apply_effects (photo mode): the picture into the running mean; returns what the effects work on
     ID3D11ShaderResourceView* shutter_mean(ID3D11ShaderResourceView* src) {
         if (!shutter_on()) return src;
         const float* pp = g_render.photoProj;
-        bool moved = m_fxSet.shutter != m_shutIdx || memcmp(m_shutView, g_render.shotView, 64) ||
+        int key = m_fxSet.shutter * 2 + (m_fxSet.shutterFollow ? 1 : 0);
+        bool moved = key != m_shutIdx || memcmp(m_shutView, g_render.shotView, 64) ||
                      memcmp(m_shutProj, g_render.lastFullProj, 64) || memcmp(m_shutPProj, pp, 64);
         if (moved) {
             memcpy(m_shutView, g_render.shotView, 64), memcpy(m_shutProj, g_render.lastFullProj, 64);
             memcpy(m_shutPProj, pp, 64);
-            if (m_fxSet.shutter != m_shutIdx && m_shutLogs++ < 20)
-                logf("photo mode shutter: %s, %u objects tracked, %u history cuts so far",
-                     EffectSettings::shutter_names()[m_fxSet.shutter], (unsigned)g_render.tracks.size(), g_render.poseCuts);
-            m_shutIdx = m_fxSet.shutter;
+            if (key != m_shutIdx && m_shutLogs++ < 40)
+                logf("photo mode shutter: %s following %s, %u objects tracked, %u history cuts so far, Max's history "
+                     "%u positions over %.2f s",
+                     EffectSettings::shutter_names()[m_fxSet.shutter], m_fxSet.shutterFollow ? "Max" : "the scene",
+                     (unsigned)g_render.tracks.size(), g_render.poseCuts, (unsigned)m_maxHist.size(),
+                     m_maxHist.empty() ? 0.0 : m_maxHist.back().t - m_maxHist.front().t);
+            m_shutIdx = key;
             m_shutN = 0;
         }
         m_shutMoved = moved;
@@ -2045,6 +2089,11 @@ private:
             Row r = {0, RChoice, "Shutter"};
             r.ip = &s.shutter, r.names = EffectSettings::shutter_names(), r.count = EffectSettings::kShutterCount;
             R.push_back(r);
+            if (s.shutter > 0) {  // what the camera holds still: the scene, or Max (a panning shot)
+                Row f = {0, RChoice, "Shutter follows"};
+                f.ip = &s.shutterFollow, f.names = EffectSettings::follow_names(), f.count = 2;
+                R.push_back(f);
+            }
         }
         H(1);
         F(1, "Blur", &s.dof, 0, 1, 0.05f);
