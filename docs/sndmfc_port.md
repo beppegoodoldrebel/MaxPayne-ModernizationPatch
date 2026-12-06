@@ -187,3 +187,24 @@ no load failures and no exceptions. The new sndmfc.dll stays installed; `sndmfc(
 - User test (2026-12-04): rooms measured 2.4..8.7 m indoors, no sky (the first call, before a level camera, was
   all sky); "too weak" even at Amount 2. The reverb submix now plays at +6 dB (SetVolume 2) and Amount goes to 4.
 - Taken back the same day (user: now too strong): no +6 dB base, Amount 0..2 again.
+
+## OPTIONAL headphones: binaural 3D (2026-12-06, user: Steam Audio instead of / besides XAudio2)
+- `sndmfc.ini [Output] Speakers=binaural`: stereo output; every 3D buffer's source voice gets an XAPO (binaural.h
+  `BinauralXAPO`, CXAPOParametersBase, xapobase.lib) as its effect chain: 1 / 2 channels in, 2 out, not in place.
+  It runs Steam Audio 4.8.1's binaural effect (default HRTF, bilinear interpolation, no normalization) on each
+  XAudio2 quantum. Measured: effects run at the output rate after the voice's resampling (48000 Hz, 480-sample
+  frames), so Doppler / frequency changes do not change the frame size.
+- Buffer::apply() keeps the DirectSound model's gain (distance, cone) on SetVolume and its Doppler on the frequency
+  ratio; the left / right pan is replaced by the HRTF: SetEffectParameters with the direction (DirectSound +z front
+  -> Steam Audio -z ahead) and a spatial blend of min(1, distance) (a sound on the listener stays centred). The output
+  matrix is then 2 -> 2 (ears to L / R); the reverb send uses 2 source channels.
+- After 8 silent quanta the XAPO outputs silence without processing (the HRTF's tail is a few ms).
+- phonon.dll (x86, 46 MB, ~16 MB in the zip) is loaded from sndmfc.dll's folder only in this mode (GetProcAddress,
+  plain or `_name@bytes` names); missing or failing -> plain stereo, logged ("binaural: NOT available (...)"). The
+  headers are vendored in third_party/steamaudio/include; make_release.bat takes phonon.dll and THIRDPARTY.md from
+  the SDK (out\steamaudio\sdk or STEAMAUDIO_DIR) and adds third_party/steamaudio/NOTICE.txt and LICENSE.txt (Steam Audio's LICENSE.md, Apache 2.0).
+- Offline check (silent, metered submix): noise at 5 units: front L/R 0.95, right 0.26, behind 1.02, left 3.71,
+  above 0.81, on the listener 1.00; no failed effects, no odd frames. The log's 10 s stats add the voice count.
+  UNVERIFIED in game.
+- tools/hrtf_check.cpp (+ build_hrtf_check.bat): the earlier offline listening test (WAVs, cost ~2.4 us / voice /
+  512 samples).

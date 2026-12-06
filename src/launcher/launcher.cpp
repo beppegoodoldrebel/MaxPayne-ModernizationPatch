@@ -103,7 +103,7 @@ struct Config {
     // [Gamepad]
     pad::Settings pad;
     // sndmfc.ini [Output]
-    int speakers = 0;  // 0 stereo, 1 auto, 2 5.1, 3 7.1
+    int speakers = 0;  // 0 stereo, 1 auto, 2 5.1, 3 7.1, 4 binaural (headphones)
     bool reverb = false;      // sndmfc.ini [Reverb] Enable: the room echo (not in the original)
     float reverbAmount = 1;   // [Reverb] Amount
     // launcher: -nodialog (the startup dialog; exe 0x40b470) and -skipstartup (the intro screens; exe 0x416786)
@@ -146,7 +146,7 @@ struct Config {
         panelKey = ini_int(f, "PhotoMode", "PanelKey", VK_INSERT);
         pad.load(f.c_str());
         std::string sp = ini_str(g_sndIni, "Output", "Speakers", "stereo");
-        speakers = !_stricmp(sp.c_str(), "auto") ? 1 : sp == "5.1" ? 2 : sp == "7.1" ? 3 : 0;
+        speakers = !_stricmp(sp.c_str(), "auto") ? 1 : sp == "5.1" ? 2 : sp == "7.1" ? 3 : !_stricmp(sp.c_str(), "binaural") ? 4 : 0;
         reverb = ini_int(g_sndIni, "Reverb", "Enable", 0) != 0;
         reverbAmount = ini_float(g_sndIni, "Reverb", "Amount", 1);
         skipStartup = ini_int(f, "Launcher", "SkipStartupDialog", 1) != 0;
@@ -186,7 +186,7 @@ struct Config {
         put(f, "PhotoMode", "CaptureKey", captureKey);
         put(f, "PhotoMode", "PanelKey", panelKey);
         pad.save(f.c_str());
-        static const char* sp[] = {"stereo", "auto", "5.1", "7.1"};
+        static const char* sp[] = {"stereo", "auto", "5.1", "7.1", "binaural"};
         WritePrivateProfileStringA("Output", "Speakers", sp[speakers], g_sndIni.c_str());
         put(g_sndIni, "Reverb", "Enable", reverb);
         putf(g_sndIni, "Reverb", "Amount", reverbAmount);
@@ -931,10 +931,11 @@ static void tab_game(Config& c)
 static void tab_audio(Config& c)
 {
     static const char* sp[] = {"Stereo (recommended, as the original)", "Auto: the Windows device's speakers (experimental)",
-                               "5.1 (experimental)", "7.1 (experimental)"};
-    ImGui::Combo("Speakers", &c.speakers, sp, 4);
+                               "5.1 (experimental)", "7.1 (experimental)", "Headphones: 3D (Steam Audio HRTF)"};
+    ImGui::Combo("Speakers", &c.speakers, sp, 5);
     help("The game's sound was made for stereo. Surround places the sounds around you, but the mix was never meant "
-         "for it.");
+         "for it. Headphones: 3D = stereo where the sounds in the world are heard from their direction, in front, "
+         "behind, above or below (Steam Audio's HRTF, phonon.dll); for headphones only, on speakers it sounds odd.");
     ImGui::Checkbox("Room reverb", &c.reverb);
     help("Not in the original game (its sound has no EAX): an echo on the sounds in the world (shots, steps), guessed "
          "from the space you see: small rooms, halls, streets. Music and menus stay as they are. Needs the DirectX 11 "

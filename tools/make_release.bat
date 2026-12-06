@@ -24,6 +24,13 @@ mkdir "%REL%\e2driver\luts" || exit /b 1
 copy /y "%ROOT%\out\build\launcher\MaxPayneLauncher.exe" "%REL%\" >nul || exit /b 1
 copy /y "%ROOT%\out\build\sndmfc\sndmfc.dll" "%REL%\" >nul || exit /b 1
 copy /y "%ROOT%\dist\sndmfc.ini" "%REL%\" >nul || exit /b 1
+rem Steam Audio (Valve, Apache 2.0) for the OPTIONAL headphone mode: phonon.dll from the SDK (steamaudio_4.8.1.zip,
+rem github.com/ValveSoftware/steam-audio/releases) extracted in out\steamaudio\sdk, or STEAMAUDIO_DIR
+if not defined STEAMAUDIO_DIR set "STEAMAUDIO_DIR=%ROOT%\out\steamaudio\sdk\steamaudio"
+copy /y "%STEAMAUDIO_DIR%\lib\windows-x86\phonon.dll" "%REL%\" >nul || (echo Steam Audio SDK not found: STEAMAUDIO_DIR & exit /b 1)
+copy /y "%STEAMAUDIO_DIR%\THIRDPARTY.md" "%REL%\phonon_THIRDPARTY.md" >nul || exit /b 1
+copy /y "%ROOT%\third_party\steamaudio\NOTICE.txt" "%REL%\phonon_NOTICE.txt" >nul || exit /b 1
+copy /y "%ROOT%\third_party\steamaudio\LICENSE.txt" "%REL%\phonon_LICENSE.txt" >nul || exit /b 1
 rem rlmfc.dll with the CPU-check fix, made from the game's own copy (never kept in the repository)
 python -I "%ROOT%\tools\patch_rlmfc.py" "%MAXPAYNE_DIR%\rlmfc.dll" "%REL%\rlmfc.dll" || exit /b 1
 copy /y "%ROOT%\out\build\driver\e2_d3d11_driver_mfc.dll" "%REL%\e2driver\" >nul || exit /b 1

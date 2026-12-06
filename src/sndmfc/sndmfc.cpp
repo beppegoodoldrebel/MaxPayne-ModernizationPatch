@@ -505,6 +505,13 @@ static void log_stats()  // diagnostics, every 10 s: sounds, playing, on channel
     logf("stats: %d sounds, %d playing, %d on channels (%d 2D, %d music; %d channels busy), %u files, output peak %.3f",
          n, playing, onCh, d2, music, busy, (unsigned)shared_files().size(), maxPeak);
     maxPeak = 0;
+    if (output().binaural) {
+        static bool rateShown = false;
+        if (!rateShown && !phonon().hrtfs.empty())
+            rateShown = true, logf("  binaural: HRTF at %u Hz, %u-sample frames", phonon().hrtfs[0].rate, phonon().hrtfs[0].frame);
+        logf("  binaural: %ld voices, %ld effects failed, %ld odd-sized frames", phonon().voices, phonon().failedEffects,
+             phonon().oddFrames);
+    }
     for (Ctx* c : g_ctxs)  // music: playing position against its length (streaming check)
         for (u8* s : c->sounds)
             if ((F<unsigned>(s, 0x120) & 2) && F<u8>(s, 0x18d))
@@ -1027,6 +1034,10 @@ static void system_init()  // the first listener: FUN_10001950 (device) + the ch
     if (g_output)
         logf("output: %u speakers (mask 0x%lx)%s", output().channels, output().channelMask,
              output().channels > 2 ? ", 3D sounds panned by X3DAudio" : "");
+    if (g_output && output().binauralWanted)
+        logf(output().binaural ? "binaural: 3D sounds through Steam Audio's HRTF (headphones)"
+                               : "binaural: NOT available (%s): plain stereo",
+             phonon().error);
     if (g_mechanism == 0) start_thread();
 }
 static void system_shutdown()

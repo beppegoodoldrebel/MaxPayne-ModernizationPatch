@@ -8,7 +8,10 @@ call "%VS%\VC\Auxiliary\Build\vcvarsall.bat" x86 >nul || exit /b 1
 set "ROOT=%~dp0.."
 set "OUT=%ROOT%\out\build\sndmfc"
 if not exist "%OUT%" mkdir "%OUT%"
-cl /nologo /c /std:c++17 /O2 /MT /EHsc /W3 /wd4996 /GR /Fo"%OUT%\sndmfc.obj" "%ROOT%\src\sndmfc\sndmfc.cpp" || exit /b 1
+rem third_party\steamaudio\include: Steam Audio 4.8.1's headers (Apache 2.0) for the OPTIONAL binaural mode; its
+rem phonon.dll is loaded at run time, so nothing of it is linked
+cl /nologo /c /std:c++17 /O2 /MT /EHsc /W3 /wd4996 /GR /I"%ROOT%\third_party\steamaudio\include" ^
+   /Fo"%OUT%\sndmfc.obj" "%ROOT%\src\sndmfc\sndmfc.cpp" || exit /b 1
 python "%ROOT%\tools\make_sndmfc_def.py" "%OUT%\sndmfc.obj" "%OUT%\sndmfc.def" || exit /b 1
-link /NOLOGO /DLL /MACHINE:X86 /OUT:"%OUT%\sndmfc.dll" /DEF:"%OUT%\sndmfc.def" "%OUT%\sndmfc.obj" user32.lib xaudio2.lib || exit /b 1
+link /NOLOGO /DLL /MACHINE:X86 /OUT:"%OUT%\sndmfc.dll" /DEF:"%OUT%\sndmfc.def" "%OUT%\sndmfc.obj" user32.lib xaudio2.lib xapobase.lib ole32.lib || exit /b 1
 exit /b 0

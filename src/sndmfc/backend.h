@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <vector>
+#include "binaural.h"
 
 // DirectSound 3D parameters as the original sets them (all deferred, applied at commit)
 struct Params3D {
@@ -50,6 +51,8 @@ struct Output {
     // the DX11 driver's measure of the visible space (sndmfc_room), blended between I3DL2 presets
     IXAudio2SubmixVoice* reverb = nullptr;
     float reverbSend = 1.0f;
+    // OPTIONAL headphones (Speakers=binaural, binaural.h): the 3D sounds through Steam Audio's HRTF, stereo output
+    bool binauralWanted = false, binaural = false;
 };
 inline Output& output()
 {
@@ -59,8 +62,10 @@ inline Output& output()
 // sndmfc.ini next to the DLL, [Output] Speakers=stereo (default: 2 channels, the original's output).
 // EXPERIMENTAL, not in the original game: auto (the device's channels: 5.1 / 7.1 / Windows Sonic / Dolby Atmos for
 // Headphones present 7.1), 5.1 / 7.1 (that layout whatever the device). The game's mix was made for stereo.
-inline unsigned speakers_setting(DWORD* mask)  // 0 = the device's
+// binaural = stereo for headphones with the 3D sounds through an HRTF (binaural.h).
+inline unsigned speakers_setting(DWORD* mask, bool* binaural)  // 0 = the device's
 {
+    *binaural = false;
     char path[MAX_PATH], v[32] = "stereo";
     GetModuleFileNameA(GetModuleHandleA("sndmfc.dll"), path, MAX_PATH);
     char* slash = strrchr(path, '\\');
@@ -71,6 +76,7 @@ inline unsigned speakers_setting(DWORD* mask)  // 0 = the device's
     if (!_stricmp(v, "auto")) return 0;
     if (!_stricmp(v, "5.1")) return *mask = SPEAKER_5POINT1, 6;
     if (!_stricmp(v, "7.1")) return *mask = SPEAKER_7POINT1_SURROUND, 8;
+    if (!_stricmp(v, "binaural")) *binaural = true;
     return *mask = SPEAKER_STEREO, 2;  // stereo, or anything else
 }
 // sndmfc.ini [Reverb] Enable=1 (default 0), Amount 0..2 (how much of the 3D sounds goes to the room, default 1)
@@ -139,7 +145,8 @@ inline bool output_init(unsigned rate)
     if (o.xa) return true;
     if (FAILED(XAudio2Create(&o.xa, 0, XAUDIO2_DEFAULT_PROCESSOR))) return o.xa = nullptr, false;
     DWORD forcedMask = 0;
-    unsigned forced = speakers_setting(&forcedMask);
+    unsigned forced = speakers_setting(&forcedMask, &o.binauralWanted);
+    o.binaural = o.binauralWanted && phonon_load();  // without phonon.dll: plain stereo (the log says why)
     if (FAILED(o.xa->CreateMasteringVoice(&o.master, forced ? forced : XAUDIO2_DEFAULT_CHANNELS, rate))) {
         o.xa->Release();
         o.xa = nullptr;
@@ -191,6 +198,8 @@ inline void output_shutdown()
     if (o.reverb) o.reverb->DestroyVoice(), o.reverb = nullptr;
     if (o.master) o.master->DestroyVoice(), o.master = nullptr;
     if (o.xa) o.xa->Release(), o.xa = nullptr;
+    phonon_unload();
+    o.binaural = false;
 }
 
 struct Buffer {
@@ -210,6 +219,7 @@ struct Buffer {
     bool submitted = false;
     unsigned submitFrame = 0;       // the ring frame the submitted buffer starts at
     bool toReverb = false;          // the voice also sends to the OPTIONAL room reverb
+    bool binaural = false;          // OPTIONAL: a 3D voice through the HRTF (BinauralXAPO): 2 channels out
 
     unsigned frameBytes() const { return channels * (bits / 8); }
     unsigned frames() const { return bytes / frameBytes(); }
@@ -249,10 +259,18 @@ struct Buffer {
         // a 3D sound also feeds the OPTIONAL room reverb (music, menus and voices stay dry)
         XAUDIO2_SEND_DESCRIPTOR sends[2] = {{0, o.master}, {0, o.reverb}};
         XAUDIO2_VOICE_SENDS vs = {d3 && o.reverb ? 2u : 1u, sends};
-        if (FAILED(o.xa->CreateSourceVoice(&voice, &wf, 0, 20.0f, nullptr, &vs))) {
+        // OPTIONAL headphones: a 3D sound goes through the HRTF effect, which makes it 2 channels (the ears)
+        BinauralXAPO* hrtf = d3 && o.binaural ? new BinauralXAPO : nullptr;
+        XAUDIO2_EFFECT_DESCRIPTOR fx = {(IXAPO*)hrtf, TRUE, 2};
+        XAUDIO2_EFFECT_CHAIN chain = {1, &fx};
+        HRESULT hr = o.xa->CreateSourceVoice(&voice, &wf, 0, 20.0f, nullptr, &vs, hrtf ? &chain : nullptr);
+        if (FAILED(hr) && hrtf) hr = o.xa->CreateSourceVoice(&voice, &wf, 0, 20.0f, nullptr, &vs), hrtf->Release(), hrtf = nullptr;
+        if (hrtf) hrtf->Release();  // the voice holds it now
+        if (FAILED(hr)) {
             voice = nullptr;
             return;
         }
+        binaural = hrtf != nullptr;
         toReverb = vs.SendCount == 2;
         apply();
     }
@@ -427,7 +445,26 @@ struct Buffer {
         m[0] = 1, m[channels * 1 + (channels - 1)] = 1;  // 2D: mono to both fronts (DirectSound's centre pan), stereo as is
         if (channels == 1) m[1] = 1;
         float ratio = (float)freq / (float)rate;
-        if (is3D) {
+        unsigned src = channels;  // the voice's output channels (2 after the HRTF effect)
+        if (binaural) {
+            // the HRTF places the sound; the voice keeps the distance / cone gain and the Doppler. Direction in Steam
+            // Audio's space: DirectSound's +z front is its -z. Within 1 unit (a sound on Max) the HRTF fades out
+            // towards the plain sound on both ears, so nothing jumps sideways as it passes through the head.
+            Out3D o = model3D();
+            amp *= o.gain;
+            ratio *= o.doppler;
+            const float* q = p3d.pos;
+            float d = len3(q);
+            BinauralParams bp = {{0, 0, -1}, 0};
+            if (d > 1e-4f) {
+                bp.dir[0] = q[0] / d, bp.dir[1] = q[1] / d, bp.dir[2] = -q[2] / d;
+                bp.blend = d >= 1 ? 1.0f : d;
+            }
+            voice->SetEffectParameters(0, &bp, sizeof bp);
+            src = 2;
+            m[0] = 1, m[1] = 0, m[2] = 0, m[3] = 1;  // left ear -> left, right ear -> right (the output is stereo)
+            dst = 2;
+        } else if (is3D) {
             Out3D o = model3D();
             amp *= o.gain;
             ratio *= o.doppler;
@@ -440,12 +477,12 @@ struct Buffer {
         if (ratio > 20) ratio = 20;
         if (ratio < 1.0f / 1024) ratio = 1.0f / 1024;
         Output& out = output();
-        voice->SetOutputMatrix(out.master, channels, dst, m);
+        voice->SetOutputMatrix(out.master, src, dst, m);
         if (toReverb && out.reverb) {  // the room: the sound's level (the volume below: distance too), no pan
             float r[2 * 2];
             for (unsigned d = 0; d < 2; d++)
-                for (unsigned s = 0; s < channels; s++) r[channels * d + s] = out.reverbSend / channels;
-            voice->SetOutputMatrix(out.reverb, channels, 2, r);
+                for (unsigned s = 0; s < src; s++) r[src * d + s] = out.reverbSend / src;
+            voice->SetOutputMatrix(out.reverb, src, 2, r);
         }
         voice->SetVolume(amp);
         voice->SetFrequencyRatio(ratio);
